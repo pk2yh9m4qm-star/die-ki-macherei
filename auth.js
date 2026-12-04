@@ -625,8 +625,9 @@
     v.querySelectorAll('[data-satz]').forEach(function (x) { var t = satz(x.getAttribute('data-satz'), { mail: mail }); if (t !== null) { x.textContent = t; x.hidden = false; } });
   }
   var MAILFORM = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
-  function redirectZiel() { return location.origin + '/mein-bereich'; }                      // Google; R248: immer „Mein Bereich“
-  function redirectWillkommen() { return location.origin + '/mein-bereich?willkommen'; }     // Bestätigung nach „Konto anlegen“
+  function hierEinreichen() { return /^\/einreichen(\.html)?$/.test(location.pathname); }   // Einreichen-Ablauf (04.12.2026): nach dem Anmelden bleibt man beim Entwurf
+  function redirectZiel() { return location.origin + (hierEinreichen() ? '/einreichen' : '/mein-bereich'); }                      // Google; R248: immer „Mein Bereich“
+  function redirectWillkommen() { return location.origin + (hierEinreichen() ? '/einreichen?willkommen' : '/mein-bereich?willkommen'); }     // Bestätigung nach „Konto anlegen“
   function redirectPasswort() { return location.origin + '/mein-bereich?passwort'; }        // Link für ein neues Passwort; R248: auf „Mein Bereich“
 
   /* ——— Aufrufe an Supabase ——— */
@@ -751,7 +752,7 @@
         mv('angemeldet', { einstieg: 'passwort' });
         wechselnZu({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (jetzt() + (j.expires_in || 3600)), email: (j.user && j.user.email) || m, vorname: '', pw: true }).then(function (alt) {
           var ab = userHolen().then(function (u) { return u && sitzung() ? abgleichen(u, true, alt) : null; }).then(anzeigen);
-          if (/\/mein-bereich(\.html)?$/.test(location.pathname)) { dlg.close(); anzeigen(); }
+          if (/\/mein-bereich(\.html)?$/.test(location.pathname) || hierEinreichen()) { dlg.close(); anzeigen(); }
           else {   // R248 (Yannis 07.11.2026): nach der Anmeldung „Mein Bereich“; erst abgleichen (höchstens 5 s), damit gemerkte Ideen mitkommen
             knopf.disabled = true;
             var los = function () { location.assign('/mein-bereich'); };
@@ -1285,6 +1286,7 @@
 
   stand();
   window.KIAuth = { eingeloggt: function () { return !!sitzung(); }, abmelden: abmelden, oeffnen: oeffnen, nutzerUrl: URL_, r193: true, r195: true };
+  window.KIAuth.einreichen = { key: KEY, google: googleStarten, user: userHolen, meta: metaSchreiben, token: frischerToken, vorname: function () { var s = sitzung(); return s && s.vorname || ''; }, id: function () { var s = sitzung(); return s && s.id || ''; } };   // Einreichen-Ablauf (04.12.2026)
   window.KIAuth.r258Artikel = artikelGeaendert;   // R258: wissen.html meldet gemerkte Artikel (schreibt an KI.schreib vorbei)
   if (!KI) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
