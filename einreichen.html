@@ -503,7 +503,7 @@ html.ki-abgemeldet .ki-kopf.ki-kopf nav a.nav-mein[aria-current]:not(:hover) { b
     { art: "bewertungen", id: "fotos", n: 3, d: vor(1, 5) }
   ];
   var NACHRICHT = { t: "Du kannst jetzt eigene Ideen einreichen", x: "Zeig, wie du KI im Alltag nutzt. Andere können es nachmachen, bewerten und kommentieren.",
-    link: { text: "Eigene Ideen ansehen", ziel: "eigene" }, beispiel: true };
+    link: { text: "Meine Ideen ansehen", ziel: "eigene" }, beispiel: true };
   /* Für Konten ohne eigene Ideen: eine Nachricht, die nichts vom Einreichen voraussetzt. */
   var NACHRICHT_OHNE = { t: "Neue Ideen rund um den Berufseinstieg", x: "Vom passenden Anschreiben bis zur Frage, welches Gehalt angemessen ist.",
     link: { text: "Neue Ideen ansehen", ziel: "neu" }, beispiel: true };
@@ -1214,7 +1214,7 @@ html.ki-abgemeldet .ki-kopf.ki-kopf nav a.nav-mein[aria-current]:not(:hover) { b
     $("#ueber").textContent = freigabeModus() || nurLesen() ? "Einreichung prüfen" : st === "online" || st === "aenderung" ? "Deine Idee ändern" : "Dein Entwurf";
     $("#unter").textContent = freigabeModus() ? "Lies die Seite, pass den Text an und gib sie frei. Online steht sie nach dem nächsten Live-Gang."
       : nurLesen() ? "Die Idee ist freigegeben."
-      : gesperrt() ? "In „Mein Bereich“ unter „Eigene Ideen“ siehst du, wann deine Seite online ist."
+      : gesperrt() ? "In „Mein Bereich“ unter „Meine Ideen“ siehst du, wann deine Seite online ist."
       : st === "online" ? "Deine Änderung geht wieder zur Freigabe. Bis dahin bleibt die Fassung online, wie sie ist."
       : "Den siehst erst mal nur du. Hier kannst du noch alles anpassen.";
     $("#status").innerHTML = st && st !== "entwurf" ? '<span class="tag ' + (st === "online" ? "online" : "wartet") + '">' + STAT[st] + "</span>" : "";
@@ -1245,7 +1245,7 @@ html.ki-abgemeldet .ki-kopf.ki-kopf nav a.nav-mein[aria-current]:not(:hover) { b
       .normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
   }
   function hinweis(html) { var h = $("#hinweis"); h.innerHTML = html || ""; h.hidden = !html; }
-  var STANDTEXT = { "": "", sichert: "Wird gespeichert …", gut: "Gespeichert in „Eigene Ideen“", lokal: "Auf diesem Gerät gespeichert", fehler: "Nicht gespeichert. Ich versuche es gleich noch einmal." };
+  var STANDTEXT = { "": "", sichert: "Wird gespeichert …", gut: "Gespeichert in „Meine Ideen“", lokal: "Auf diesem Gerät gespeichert", fehler: "Nicht gespeichert. Ich versuche es gleich noch einmal." };
   function stand(s) { var el = $("#stand"); el.textContent = STANDTEXT[s] || s || ""; el.classList.toggle("fehler", s === "fehler"); }
 
   /* ---------- Speichern ---------- */
@@ -1325,20 +1325,30 @@ html.ki-abgemeldet .ki-kopf.ki-kopf nav a.nav-mein[aria-current]:not(:hover) { b
       });
     }).catch(fehlschlag).then(function () { h.disabled = false; leiste(); });
   }
-  /* Nach dem Einreichen (Yannis 04.12.2026): Haken mit Nachfedern, Dank, was jetzt passiert, dann weiter nach
-     „Mein Bereich → Eigene Ideen“, wo die Idee mit „Wartet auf Freigabe“ steht. Kein Konfetti. Schließen führt auch dorthin.
-     Die Teilen-Seite fängt beim nächsten Besuch wieder vorne an. */
+  /* Nach dem Einreichen (Yannis 04.12.2026): erst weiter nach „Mein Bereich → Meine Ideen“, dort erscheint, sobald die Idee
+     mit „Wartet auf Freigabe“ in der Liste steht, das Fenster mit Haken (Nachfedern, kein Konfetti), Dank und was jetzt passiert.
+     Nur einmal: Die Marke liegt im Tab (sessionStorage) und wird beim Zeigen gelöscht. Die Teilen-Seite fängt danach wieder vorne an. */
+  var GESCHAFFT = "ki-eingereicht";
   function geschafft(aenderung) {
-    if (!EIN) { LS.del(STUFE); LS.del(LOKAL); }
-    fenster('<div class="geschafft" tabindex="-1"><svg class="okhaken" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>' +
-      '<h2 id="ft">' + (aenderung ? "Danke, deine Änderung ist eingereicht" : "Danke fürs Teilen!") + "</h2>" +
-      "<p>" + (aenderung ? "Sobald die KI-Macherei sie freigibt, ist sie online."
-        : "Deine Idee ist eingereicht. Die KI-Macherei schaut sie sich an und gibt sie frei. Dann ist sie für alle online.") + "</p>" +
-      '<a class="btn gross haupt" href="' + ZUR_LISTE + '" data-weiter>Zu „Eigene Ideen“</a></div>');
-    var g = FIN.querySelector(".geschafft"), weiter = function () { F.removeEventListener("close", weiter); if (EIN) location.hash = "#eigene-ideen"; else location.href = ZUR_LISTE; };
-    requestAnimationFrame(function () { g.classList.add("spielt"); g.focus({ preventScroll: true }); });
-    FIN.querySelector("[data-weiter]").addEventListener("click", function (e) { e.preventDefault(); F.close(); });
-    F.addEventListener("close", weiter);
+    try { sessionStorage.setItem(GESCHAFFT, JSON.stringify({ id: zeile && zeile.id, aend: !!aenderung, zeit: Date.now() })); } catch (e) { /* dann ohne Fenster */ }
+    if (!EIN) { LS.del(STUFE); LS.del(LOKAL); location.href = ZUR_LISTE; return; }
+    location.hash = "#eigene-ideen"; geschafftZeigen();
+  }
+  function geschafftZeigen() {
+    var m = null; try { m = JSON.parse(sessionStorage.getItem(GESCHAFFT) || "null"); } catch (e) { m = null; }
+    if (!m || Date.now() - m.zeit > 10 * 60e3) { try { sessionStorage.removeItem(GESCHAFFT); } catch (e) { /* egal */ } return; }
+    var bis = Date.now() + 8000;
+    (function warten() {
+      var liste = document.querySelector('[data-bereich="eigene"]'), da = liste && (!m.id || liste.querySelector('[data-eid="' + m.id + '"]'));
+      if (!(da && !/^#[^/]+\/./.test(location.hash)) && Date.now() < bis) { setTimeout(warten, 150); return; }
+      try { sessionStorage.removeItem(GESCHAFFT); } catch (e) { /* egal */ }
+      fenster('<div class="geschafft" tabindex="-1"><svg class="okhaken" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>' +
+        '<h2 id="ft">Danke fürs Teilen!</h2>' +
+        "<p>" + (m.aend ? "Deine Änderung" : "Deine Idee") + " ist eingereicht und wartet auf Freigabe. Verfolge den Status in deinem Bereich.</p>" +
+        '<button class="btn gross haupt" type="button" data-zu>Zu „Meine Ideen“</button></div>');   /* Wortlaut von Yannis 04.12.2026; man ist schon dort, der Knopf schließt */
+      var g = FIN.querySelector(".geschafft");
+      requestAnimationFrame(function () { g.classList.add("spielt"); g.focus({ preventScroll: true }); });
+    })();
   }
   function fehlschlag(e) {
     var g = e && e.grund;
@@ -1637,7 +1647,7 @@ html.ki-abgemeldet .ki-kopf.ki-kopf nav a.nav-mein[aria-current]:not(:hover) { b
   /* ---------- Start ---------- */
   function ladeFehler(text) {
     V.className = "";
-    V.innerHTML = '<div class="innen"><p class="leer">' + esc(text) + '</p><p class="reihe2" style="padding-bottom:16px"><button class="btn" type="button" data-neu-laden>Noch einmal</button><a class="link" href="' + ZUR_LISTE + '">Zu „Eigene Ideen“</a></p></div>';
+    V.innerHTML = '<div class="innen"><p class="leer">' + esc(text) + '</p><p class="reihe2" style="padding-bottom:16px"><button class="btn" type="button" data-neu-laden>Noch einmal</button><a class="link" href="' + ZUR_LISTE + '">Zu „Meine Ideen“</a></p></div>';
     $("#haupt").hidden = true; stufe = 2; $("#teilen").hidden = true; $("#seite").hidden = false;
   }
   function start() {
@@ -1793,6 +1803,7 @@ html.ki-abgemeldet .ki-kopf.ki-kopf nav a.nav-mein[aria-current]:not(:hover) { b
       },
       offen: function () { return aktiv; }
     };
+    geschafftZeigen();
   } else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script> </main> </div> <style id="r187-css">

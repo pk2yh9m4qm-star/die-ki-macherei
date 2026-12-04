@@ -1212,7 +1212,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
     { art: "bewertungen", id: "fotos", n: 3, d: vor(1, 5) }
   ];
   var NACHRICHT = { t: "Du kannst jetzt eigene Ideen einreichen", x: "Zeig, wie du KI im Alltag nutzt. Andere können es nachmachen, bewerten und kommentieren.",
-    link: { text: "Eigene Ideen ansehen", ziel: "eigene" }, beispiel: true };
+    link: { text: "Meine Ideen ansehen", ziel: "eigene" }, beispiel: true };
   /* Für Konten ohne eigene Ideen: eine Nachricht, die nichts vom Einreichen voraussetzt. */
   var NACHRICHT_OHNE = { t: "Neue Ideen rund um den Berufseinstieg", x: "Vom passenden Anschreiben bis zur Frage, welches Gehalt angemessen ist.",
     link: { text: "Neue Ideen ansehen", ziel: "neu" }, beispiel: true };
@@ -2332,7 +2332,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
     $("#ueber").textContent = freigabeModus() || nurLesen() ? "Einreichung prüfen" : st === "online" || st === "aenderung" ? "Deine Idee ändern" : "Dein Entwurf";
     $("#unter").textContent = freigabeModus() ? "Lies die Seite, pass den Text an und gib sie frei. Online steht sie nach dem nächsten Live-Gang."
       : nurLesen() ? "Die Idee ist freigegeben."
-      : gesperrt() ? "In „Mein Bereich“ unter „Eigene Ideen“ siehst du, wann deine Seite online ist."
+      : gesperrt() ? "In „Mein Bereich“ unter „Meine Ideen“ siehst du, wann deine Seite online ist."
       : st === "online" ? "Deine Änderung geht wieder zur Freigabe. Bis dahin bleibt die Fassung online, wie sie ist."
       : "Den siehst erst mal nur du. Hier kannst du noch alles anpassen.";
     $("#status").innerHTML = st && st !== "entwurf" ? '<span class="tag ' + (st === "online" ? "online" : "wartet") + '">' + STAT[st] + "</span>" : "";
@@ -2363,7 +2363,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
       .normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
   }
   function hinweis(html) { var h = $("#hinweis"); h.innerHTML = html || ""; h.hidden = !html; }
-  var STANDTEXT = { "": "", sichert: "Wird gespeichert …", gut: "Gespeichert in „Eigene Ideen“", lokal: "Auf diesem Gerät gespeichert", fehler: "Nicht gespeichert. Ich versuche es gleich noch einmal." };
+  var STANDTEXT = { "": "", sichert: "Wird gespeichert …", gut: "Gespeichert in „Meine Ideen“", lokal: "Auf diesem Gerät gespeichert", fehler: "Nicht gespeichert. Ich versuche es gleich noch einmal." };
   function stand(s) { var el = $("#stand"); el.textContent = STANDTEXT[s] || s || ""; el.classList.toggle("fehler", s === "fehler"); }
 
   /* ---------- Speichern ---------- */
@@ -2443,20 +2443,30 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
       });
     }).catch(fehlschlag).then(function () { h.disabled = false; leiste(); });
   }
-  /* Nach dem Einreichen (Yannis 04.12.2026): Haken mit Nachfedern, Dank, was jetzt passiert, dann weiter nach
-     „Mein Bereich → Eigene Ideen“, wo die Idee mit „Wartet auf Freigabe“ steht. Kein Konfetti. Schließen führt auch dorthin.
-     Die Teilen-Seite fängt beim nächsten Besuch wieder vorne an. */
+  /* Nach dem Einreichen (Yannis 04.12.2026): erst weiter nach „Mein Bereich → Meine Ideen“, dort erscheint, sobald die Idee
+     mit „Wartet auf Freigabe“ in der Liste steht, das Fenster mit Haken (Nachfedern, kein Konfetti), Dank und was jetzt passiert.
+     Nur einmal: Die Marke liegt im Tab (sessionStorage) und wird beim Zeigen gelöscht. Die Teilen-Seite fängt danach wieder vorne an. */
+  var GESCHAFFT = "ki-eingereicht";
   function geschafft(aenderung) {
-    if (!EIN) { LS.del(STUFE); LS.del(LOKAL); }
-    fenster('<div class="geschafft" tabindex="-1"><svg class="okhaken" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>' +
-      '<h2 id="ft">' + (aenderung ? "Danke, deine Änderung ist eingereicht" : "Danke fürs Teilen!") + "</h2>" +
-      "<p>" + (aenderung ? "Sobald die KI-Macherei sie freigibt, ist sie online."
-        : "Deine Idee ist eingereicht. Die KI-Macherei schaut sie sich an und gibt sie frei. Dann ist sie für alle online.") + "</p>" +
-      '<a class="btn gross haupt" href="' + ZUR_LISTE + '" data-weiter>Zu „Eigene Ideen“</a></div>');
-    var g = FIN.querySelector(".geschafft"), weiter = function () { F.removeEventListener("close", weiter); if (EIN) location.hash = "#eigene-ideen"; else location.href = ZUR_LISTE; };
-    requestAnimationFrame(function () { g.classList.add("spielt"); g.focus({ preventScroll: true }); });
-    FIN.querySelector("[data-weiter]").addEventListener("click", function (e) { e.preventDefault(); F.close(); });
-    F.addEventListener("close", weiter);
+    try { sessionStorage.setItem(GESCHAFFT, JSON.stringify({ id: zeile && zeile.id, aend: !!aenderung, zeit: Date.now() })); } catch (e) { /* dann ohne Fenster */ }
+    if (!EIN) { LS.del(STUFE); LS.del(LOKAL); location.href = ZUR_LISTE; return; }
+    location.hash = "#eigene-ideen"; geschafftZeigen();
+  }
+  function geschafftZeigen() {
+    var m = null; try { m = JSON.parse(sessionStorage.getItem(GESCHAFFT) || "null"); } catch (e) { m = null; }
+    if (!m || Date.now() - m.zeit > 10 * 60e3) { try { sessionStorage.removeItem(GESCHAFFT); } catch (e) { /* egal */ } return; }
+    var bis = Date.now() + 8000;
+    (function warten() {
+      var liste = document.querySelector('[data-bereich="eigene"]'), da = liste && (!m.id || liste.querySelector('[data-eid="' + m.id + '"]'));
+      if (!(da && !/^#[^/]+\/./.test(location.hash)) && Date.now() < bis) { setTimeout(warten, 150); return; }
+      try { sessionStorage.removeItem(GESCHAFFT); } catch (e) { /* egal */ }
+      fenster('<div class="geschafft" tabindex="-1"><svg class="okhaken" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>' +
+        '<h2 id="ft">Danke fürs Teilen!</h2>' +
+        "<p>" + (m.aend ? "Deine Änderung" : "Deine Idee") + " ist eingereicht und wartet auf Freigabe. Verfolge den Status in deinem Bereich.</p>" +
+        '<button class="btn gross haupt" type="button" data-zu>Zu „Meine Ideen“</button></div>');   /* Wortlaut von Yannis 04.12.2026; man ist schon dort, der Knopf schließt */
+      var g = FIN.querySelector(".geschafft");
+      requestAnimationFrame(function () { g.classList.add("spielt"); g.focus({ preventScroll: true }); });
+    })();
   }
   function fehlschlag(e) {
     var g = e && e.grund;
@@ -2755,7 +2765,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
   /* ---------- Start ---------- */
   function ladeFehler(text) {
     V.className = "";
-    V.innerHTML = '<div class="innen"><p class="leer">' + esc(text) + '</p><p class="reihe2" style="padding-bottom:16px"><button class="btn" type="button" data-neu-laden>Noch einmal</button><a class="link" href="' + ZUR_LISTE + '">Zu „Eigene Ideen“</a></p></div>';
+    V.innerHTML = '<div class="innen"><p class="leer">' + esc(text) + '</p><p class="reihe2" style="padding-bottom:16px"><button class="btn" type="button" data-neu-laden>Noch einmal</button><a class="link" href="' + ZUR_LISTE + '">Zu „Meine Ideen“</a></p></div>';
     $("#haupt").hidden = true; stufe = 2; $("#teilen").hidden = true; $("#seite").hidden = false;
   }
   function start() {
@@ -2911,10 +2921,11 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
       },
       offen: function () { return aktiv; }
     };
+    geschafftZeigen();
   } else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script> <script>/* „Mein Bereich“ als Regal (Yannis, 24.11.2026): Mein Bereich ist ein Regal mit Fächern.
-   Seit 03.12.2026: „Eigene Ideen“ sind die eigenen Ideen (eingereicht, in Freigabe, Entwürfe; Daten aus einreichungen.js),
+   Seit 03.12.2026 (Name seit 04.12.2026 „Meine Ideen“, Adresse bleibt #eigene-ideen, #meine-ideen geht auch): „Eigene Ideen“ sind die eigenen Ideen (eingereicht, in Freigabe, Entwürfe; Daten aus einreichungen.js),
    davor für den Admin „Freigabe“. Jedes angemeldete Konto sieht „Eigene Ideen“, auch leer. Der Editor öffnet sich darin
    (#eigene-ideen/neu, #eigene-ideen/<id>, für den Admin #freigabe/<id>), die Navigation bleibt stehen. Die gemerkten Ideen heißen „Gespeicherte Ideen“, die Sammlungen gehören dazu.
    Jeder Bereich zeigt sich allein (Adresse #gespeichert usw.), offen als Raster bzw. am Handy als Spalte.
@@ -2935,10 +2946,10 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 
   /* ---------- Bereiche (Yannis, 03.12.2026): immer genau einer sichtbar, die Adresse merkt ihn ---------- */
   var ANSICHT = { "": "start", uebersicht: "start", gespeichert: "gespeichert", neu: "neu", angesehen: "angesehen", artikel: "artikel", wissen: "artikel",
-    freigabe: "freigabe", "eigene-ideen": "eigene", "deine-ideen": "eigene", konto: "konto" };
+    freigabe: "freigabe", "eigene-ideen": "eigene", "meine-ideen": "eigene", "deine-ideen": "eigene", konto: "konto" };
   var ADRESSE = { start: "uebersicht", gespeichert: "gespeichert", neu: "neu", angesehen: "angesehen", artikel: "artikel", freigabe: "freigabe", eigene: "eigene-ideen", konto: "konto" };
   var TITEL = { start: "Übersicht", gespeichert: "Gespeicherte Ideen", neu: "Neu dazugekommen", angesehen: "Zuletzt angesehen", artikel: "Gemerkte Artikel",
-    freigabe: "Freigabe", eigene: "Eigene Ideen", konto: "Konto" };
+    freigabe: "Freigabe", eigene: "Meine Ideen", konto: "Konto" };
   var hashWert = function () { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ""; } };
   /* Die Adresse hat zwei Teile: Bereich und, im Editor, die Einreichung („eigene-ideen/neu“, „freigabe/abc“). */
   var teil = function () { var h = hashWert(), i = h.indexOf("/"); return i < 0 ? [h, ""] : [h.slice(0, i), h.slice(i + 1)]; };
@@ -3096,11 +3107,11 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
   function fachEigene() {
     var l = E().eigene, on = l.filter(istOnline), liste;
     var summe = function (f) { return on.reduce(function (a, x) { return a + (x[f] || 0); }, 0); };
-    if (!l.length) return bereich("eigene", "Eigene Ideen", "",
+    if (!l.length) return bereich("eigene", "Meine Ideen", "",
       '<div class="ea-ein-leer-start"><p>Zeig, wobei dir KI geholfen hat. Andere können es nachmachen, bewerten und kommentieren.</p>' +
       '<button class="knopf g-klein" type="button" data-ein="neu" data-fokus="neue-idee">' + MB.symbol("plus") + "Neue Idee</button></div>");
     liste = l.filter(function (x) { return filterE === "alle" || (filterE === "online" ? istOnline(x) : filterE === "wartet" ? x.s === "wartet" || x.s === "aend" : x.s === filterE); });
-    return bereich("eigene", "Eigene Ideen", String(l.length),
+    return bereich("eigene", "Meine Ideen", String(l.length),
       '<div class="ea-ein-kopf"><p>' + teile(l) + '</p><button class="knopf g-klein" type="button" data-ein="neu" data-fokus="neue-idee">' + MB.symbol("plus") + "Neue Idee</button></div>" +
       /* Zahlen erst, wenn eine Idee online ist: nur zeigen, wo es etwas zu erzählen gibt. */
       (on.length ? '<div class="ea-summen"><p><b>' + zahl(on.reduce(function (a, x) { return a + (x.a30 || 0); }, 0)) + "</b><span>Aufrufe in 30 Tagen</span></p>" +
@@ -3187,7 +3198,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
       z.push('<li class="ea-wart"><div><b>„' + esc(x.t) + "“</b><span>Entwurf, noch nicht eingereicht</span></div>" +
         '<button class="knopf hell g-klein" type="button" data-ein="bearbeiten" data-eid="' + x.id + '">Weiter bearbeiten</button></li>');
     });
-    if (ent.length > 2) z.push('<li class="ea-wart-mehr"><a class="g-link" href="#eigene-ideen">' + MB.anzahl(ent.length - 2, "weiterer Entwurf", "weitere Entwürfe") + " in „Eigene Ideen“</a></li>");
+    if (ent.length > 2) z.push('<li class="ea-wart-mehr"><a class="g-link" href="#eigene-ideen">' + MB.anzahl(ent.length - 2, "weiterer Entwurf", "weitere Entwürfe") + " in „Meine Ideen“</a></li>");
     return { frei: E().rolle === "admin" ? f.length : 0, ent: ent.length, html: z.join("") };
   }
   function block(id, titel, innen, marke) {
@@ -3209,7 +3220,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
     if (!reihen.length) reihen.push(fach("w-neu", "Neu dazugekommen", MB.neu.slice(0, 3).map(function (id) { return platz(ideenkarte(id, false, "h4")); }).join(""),
       { h: "h3", link: { text: "Alle ansehen", href: "#neu" } }));
     teile.push('<section class="ea-weiter" aria-labelledby="ea-b-weiter"><h2 class="ea-block-t" id="ea-b-weiter">Weitermachen</h2>' + reihen.join("") + "</section>");
-    if (on.length) teile.push(block("zahlen", "Eigene Ideen in Zahlen", '<a class="ea-summen ea-summen-link" href="#eigene-ideen">' +
+    if (on.length) teile.push(block("zahlen", "Meine Ideen in Zahlen", '<a class="ea-summen ea-summen-link" href="#eigene-ideen">' +
       "<span><b>" + zahl(on.reduce(function (a, x) { return a + (x.a30 || 0); }, 0)) + "</b><span>Aufrufe in 30 Tagen</span></span>" +
       "<span><b>" + zahl(summe("bew")) + "</b><span>" + (summe("bew") === 1 ? "Bewertung" : "Bewertungen") + "</span></span>" +
       "<span><b>" + zahl(summe("kom")) + "</b><span>" + (summe("kom") === 1 ? "Kommentar" : "Kommentare") + "</span></span></a>"));
@@ -3258,7 +3269,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 
     if (!an) innen = einladung() + '<div class="ea-faecher">' + fachNeu() + "</div>";
     else if (ed) innen = navigation() + '<div class="ea-faecher ea-allein ea-editor"><p class="ea-zurueck"><a class="g-link" href="#' + ADRESSE[ansicht] + '" data-ea-liste data-fokus="zur-liste">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' + (ansicht === "freigabe" ? "Zurück zur Freigabe" : "Zurück zu „Eigene Ideen“") + '</a></p><div data-editor-platz></div></div>';
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' + (ansicht === "freigabe" ? "Zurück zur Freigabe" : "Zurück zu „Meine Ideen“") + '</a></p><div data-editor-platz></div></div>';
     else innen = navigation() + '<div class="ea-faecher' + (imBereich() ? " ea-allein ea-allein-" + ansicht : " ea-start") + '">' + (ue ? ue.html : bereichAllein(ansicht)) + "</div>";
     ordnung = MB.sammlungen.map(function (x) { return x.id; });
     var buehne = w.querySelector('[data-platz="inhalt"]');
