@@ -1105,10 +1105,13 @@ html .ki-admin .ki-admin__link:focus-visible { outline: 3px solid #ffe9a8 !impor
       if (teil === "IDEE") { if (!z) zu(); else abs.push(z); return; }
       if (!z) return;
       if (teil === "ZUTATEN") {
-        if (z.charAt(0) === "-") { var p = z.slice(1).split("|").map(function (x) { return x.trim(); }); if (p[0]) d.zutaten.push({ n: p[0], u: p[1] || "", k: (p[2] || "").toLowerCase() }); }
+        /* Neue Zutat: Zeile mit Aufzählungszeichen (-, •, *, –) oder, wenn beim Kopieren die Zeichen verloren gingen, mit „|“. */
+        var zm = z.match(/^[-•*–]\s*(.*)$/);
+        if (zm || z.indexOf("|") > -1) { var p = (zm ? zm[1] : z).split("|").map(function (x) { return x.trim(); }); if (p[0]) d.zutaten.push({ n: p[0], u: p[1] || "", k: (p[2] || "").toLowerCase() }); }
         else if (d.zutaten.length) an(d.zutaten[d.zutaten.length - 1], "u", z);
       } else if (teil === "ZUBEREITUNG") {
-        s = z.match(/^\d+[.)]\s*(.+)$/); l = d.schritte[d.schritte.length - 1];
+        /* Ohne Nummer (beim Kopieren verloren) zählt eine Zeile „Kurztitel | Schritt“ auch als neuer Schritt. */
+        s = z.match(/^\d+[.)]\s*(.+)$/) || (z.charAt(0) !== ">" && /^[^|]{1,60}?\s*\|\s*\S/.test(z) ? [z, z.replace(/^[-•*–]\s*/, "")] : null); l = d.schritte[d.schritte.length - 1];
         if (s) { var kt = s[1].match(/^([^|]{1,60}?)\s*\|\s*(.+)$/); d.schritte.push({ t: kt ? kt[2] : s[1], b: null, k: kt ? kt[1].replace(/\*\*/g, "").trim() : "", ph: phase || null }); phase = ""; } else if (!l) return; else if (z.charAt(0) === ">") an(l, "b", z.slice(1).trim()); else an(l, "t", z);
       } else if (teil === "GEPRUEFT") {
         l = d.pruef[d.pruef.length - 1];
