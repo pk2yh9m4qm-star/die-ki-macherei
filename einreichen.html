@@ -723,7 +723,11 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       method: body ? "POST" : "GET", credentials: "omit", referrerPolicy: "no-referrer",
       headers: Object.assign({ apikey: DIENST.key, Authorization: "Bearer " + token, Accept: "application/json" }, body ? { "Content-Type": "application/json" } : {}),
       body: body ? JSON.stringify(body) : undefined
-    }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+    }).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      /* Funktionen ohne Rückgabe (etwa nachricht_gelesen) antworten mit 204 und leerem Inhalt. Das ist Erfolg, kein Fehler (Yannis 08.12.2026, 15:42). */
+      return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    });
   }
 
   /* ---------- Schreiben ---------- */
@@ -903,16 +907,19 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }).catch(function () { /* Tabellen noch nicht da oder kein Netz: bleibt leer wie bisher */ fertig(); });
   }
   /* Nachricht gelesen / ungelesen: sofort hier, dann im Speicher. Klappt das Speichern nicht, gilt wieder der alte Stand. */
+  function postZahl() {
+    try { window.dispatchEvent(new CustomEvent("ki-postfach", { detail: MBE.nachrichten.filter(function (y) { return !y.gelesen; }).length })); } catch (e) { /* bleibt */ }
+  }
   MBE.gelesen = function (id, an) {
     var x = MBE.nachrichten.filter(function (y) { return y.id === id; })[0];
     if (!x || x.gelesen === an) return;
     x.gelesen = an;
-    try { window.dispatchEvent(new CustomEvent("ki-postfach", { detail: MBE.nachrichten.filter(function (y) { return !y.gelesen; }).length })); } catch (e) { /* bleibt */ }
+    postZahl();
     if (MBE.beispiel) return;
-    var s2 = sitzung();
-    if (!s2 || !DIENST) return;
-    frage(s2.access_token, "/rest/v1/rpc/nachricht_gelesen", { p_id: id, p_gelesen: an }).catch(function () {
-      x.gelesen = !an; if (window.MB && MB.zeichne) MB.zeichne();
+    if (!sitzung() || !DIENST) return;
+    /* Über rufe wie alles Schreiben: erneuert einen abgelaufenen Zugang und nimmt die leere Antwort (204) als Erfolg. */
+    rpc("nachricht_gelesen", { p_id: id, p_gelesen: an }).catch(function () {
+      x.gelesen = !an; postZahl(); if (window.MB && MB.zeichne) MB.zeichne();
     });
   };
   /* Admin-Leiste im Kopf (Kopf.astro): merkt, ob dieses Konto Admin ist. Nur Anzeige; was ein Admin darf, entscheidet der Speicher. */

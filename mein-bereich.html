@@ -1513,7 +1513,11 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       method: body ? "POST" : "GET", credentials: "omit", referrerPolicy: "no-referrer",
       headers: Object.assign({ apikey: DIENST.key, Authorization: "Bearer " + token, Accept: "application/json" }, body ? { "Content-Type": "application/json" } : {}),
       body: body ? JSON.stringify(body) : undefined
-    }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+    }).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      /* Funktionen ohne Rückgabe (etwa nachricht_gelesen) antworten mit 204 und leerem Inhalt. Das ist Erfolg, kein Fehler (Yannis 08.12.2026, 15:42). */
+      return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    });
   }
 
   /* ---------- Schreiben ---------- */
@@ -1693,16 +1697,19 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }).catch(function () { /* Tabellen noch nicht da oder kein Netz: bleibt leer wie bisher */ fertig(); });
   }
   /* Nachricht gelesen / ungelesen: sofort hier, dann im Speicher. Klappt das Speichern nicht, gilt wieder der alte Stand. */
+  function postZahl() {
+    try { window.dispatchEvent(new CustomEvent("ki-postfach", { detail: MBE.nachrichten.filter(function (y) { return !y.gelesen; }).length })); } catch (e) { /* bleibt */ }
+  }
   MBE.gelesen = function (id, an) {
     var x = MBE.nachrichten.filter(function (y) { return y.id === id; })[0];
     if (!x || x.gelesen === an) return;
     x.gelesen = an;
-    try { window.dispatchEvent(new CustomEvent("ki-postfach", { detail: MBE.nachrichten.filter(function (y) { return !y.gelesen; }).length })); } catch (e) { /* bleibt */ }
+    postZahl();
     if (MBE.beispiel) return;
-    var s2 = sitzung();
-    if (!s2 || !DIENST) return;
-    frage(s2.access_token, "/rest/v1/rpc/nachricht_gelesen", { p_id: id, p_gelesen: an }).catch(function () {
-      x.gelesen = !an; if (window.MB && MB.zeichne) MB.zeichne();
+    if (!sitzung() || !DIENST) return;
+    /* Über rufe wie alles Schreiben: erneuert einen abgelaufenen Zugang und nimmt die leere Antwort (204) als Erfolg. */
+    rpc("nachricht_gelesen", { p_id: id, p_gelesen: an }).catch(function () {
+      x.gelesen = !an; postZahl(); if (window.MB && MB.zeichne) MB.zeichne();
     });
   };
   /* Admin-Leiste im Kopf (Kopf.astro): merkt, ob dieses Konto Admin ist. Nur Anzeige; was ein Admin darf, entscheidet der Speicher. */
@@ -3555,7 +3562,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   var ordnung = [];        /* Reihenfolge der Sammlungen beim letzten Zeichnen (für den Fokus nach dem Löschen) */
   var geloescht = null;    /* zuletzt gelöschte Sammlung, falls sie offen war (für „Rückgängig“) */
   var filterE = "alle";     /* Filter in „Eigene Ideen“ */
-  var zahlenAuf = null;     /* id der eigenen Idee, deren „Zahlen“ offen sind */
+  var zahlenAuf = null;     /* id der eigenen Idee, deren „Statistiken“ offen sind */
   var esc = MB.esc, S = window.MB_SEITE, ALLE = S.basis + "/ideen", WISSEN = S.basis + "/wissen";
   var SCHMAL = window.matchMedia("(max-width: 599px)");
 
@@ -3707,7 +3714,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (x.s === "wartet") tun = '<button class="knopf hell g-klein" type="button" data-ein="ansehen" data-eid="' + x.id + '">Ansehen</button>' +
       '<button class="g-link" type="button" data-ein="zurueck" data-eid="' + x.id + '">Zurückziehen</button>';
     if (on) tun = (x.adr ? '<a class="knopf hell g-klein" href="' + esc(x.adr) + '">Ansehen</a>' : '<button class="knopf hell g-klein" type="button" data-ein="ansehen" data-eid="' + x.id + '">Ansehen</button>') +
-      '<button class="g-link" type="button" data-ein="zahlen" data-eid="' + x.id + '" data-fokus="zahlen-' + x.id + '" aria-expanded="' + offen + '" aria-controls="ea-z-' + x.id + '">Zahlen</button>' +
+      '<button class="g-link" type="button" data-ein="zahlen" data-eid="' + x.id + '" data-fokus="zahlen-' + x.id + '" aria-expanded="' + offen + '" aria-controls="ea-z-' + x.id + '">Statistiken</button>' +
       (x.s === "online" ? '<button class="g-link" type="button" data-ein="aendern" data-eid="' + x.id + '">Bearbeiten</button>' : "");
     var mehr = "";
     if (on && offen) mehr = '<div class="ea-mehr" id="ea-z-' + x.id + '"><div><h4>Aufrufe</h4><div class="ea-drei"><p><b>' + zahl(x.a7) + "</b><span>in 7 Tagen</span></p><p><b>" + zahl(x.a30) + "</b><span>in 30 Tagen</span></p><p><b>" + zahl(x.auf) + "</b><span>insgesamt</span></p></div></div>" +
@@ -3876,7 +3883,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (MB.gemerkt.length) reihen.push(fach("w-gespeichert", "Gespeicherte Ideen", MB.gemerkt.slice(0, 3).map(function (id, i) { return platz(ideenkarte(id, false, "h4", i < 3)); }).join(""),
       { h: "h3", link: { text: "Alle ansehen", href: "#gespeichert" } }));
     if (reihen.length) teile.push('<section class="ea-weiter" aria-labelledby="ea-b-weiter"><h2 class="ea-block-t" id="ea-b-weiter">Weitermachen</h2>' + reihen.join("") + "</section>");
-    if (on.length) teile.push(block("zahlen", "Meine Ideen in Zahlen", '<a class="ea-summen ea-summen-link" href="#eigene-ideen">' +
+    if (on.length) teile.push(block("zahlen", "Statistiken zu deinen Ideen", '<a class="ea-summen ea-summen-link" href="#eigene-ideen">' +
       "<span><b>" + zahl(on.reduce(function (a, x) { return a + (x.a30 || 0); }, 0)) + "</b><span>Aufrufe in 30 Tagen</span></span>" +
       "<span><b>" + zahl(summe("bew")) + "</b><span>" + (summe("bew") === 1 ? "Bewertung" : "Bewertungen") + "</span></span>" +
       "<span><b>" + zahl(summe("kom")) + "</b><span>" + (summe("kom") === 1 ? "Kommentar" : "Kommentare") + "</span></span></a>"));
