@@ -175,7 +175,7 @@
   var EMO = KI && Array.isArray(KI.EMOJIS) && KI.EMOJIS.length ? KI.EMOJIS : ['⭐'];
   var MAX_S = 30, MAX_I = 71, MAX_N = 40;
   var STEUER = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;   // Steuer- und Richtungszeichen
-  function ideeOk(id) { return typeof id === 'string' && (IDEEN ? IDEEN[id] === 1 : /^[a-z][a-z0-9-]{0,30}$/.test(id)); }
+  function ideeOk(id) { return typeof id === 'string' && (IDEEN ? IDEEN[id] === 1 || /^i-[a-z0-9-]{1,28}$/.test(id) : /^[a-z][a-z0-9-]{0,30}$/.test(id)); }   // /idee/ (08.12.2026): Kennung aus der Adresse, lib/bestand.ts rezeptKennung; so ändert eine neue Freigabe keine andere Seite
   function textRein(x, max, leer) {
     var t = (typeof x === 'string' ? x : '').replace(STEUER, '').trim();
     t = Array.from(t).slice(0, max).join('').trim();   // Zeichen wie char_length in der Tabelle

@@ -543,7 +543,7 @@ html .ki-admin .ki-admin__link:focus-visible { outline: 3px solid #ffe9a8 !impor
 .ein-fenster .namefeld .btn { margin-top: 6px; }
 /* KI-Button (Yannis 07.12.2026): Prompt-Fläche wie auf der Rezeptseite (zugeklappt), im Bearbeiten mit Wahl, wo die Idee läuft. */
 .ein .schritte > li.startli { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; position: relative; padding-left: 44px; }   /* bündig mit dem Text der Schritte, nicht mit den Zahlen (Yannis 08.12., 13:49), wie auf der Ideenseite */
-@media (max-width: 520px) { .ein .schritte > li.startli { padding-left: 0; } }   /* am Handy wie auf der Ideenseite (Start.astro) ohne Einzug */
+/* auch am Handy bündig mit dem Text, wie auf der Ideenseite (Start.astro, Yannis 08.12.2026, 14:38) */
 /* i zum fertigen Prompt (Creator): Erklärung bei Hover, Tippen oder Tastatur. */
 .ein .pinfo-k { width: 28px; height: 28px; margin-left: -6px; border: 1.5px solid var(--muted); border-radius: 50%; background: none; display: grid; place-items: center; font: 700 14px/1 var(--f); color: var(--muted); }
 .ein .pinfo-k:hover { color: var(--ink); border-color: var(--ink); }
@@ -808,6 +808,14 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       });
     }
   };
+  /* Bild einer Idee (Yannis 08.12.2026, 14:32): Die eine Stelle, die aus dem Feld „bild“ die Adresse macht. Der Bau legt jedes
+     Bild einer Online-Idee unter /idee-bilder/<Name>.jpg ab (werkzeug/rezepte_holen.mjs); Meine Ideen, Freigabe und Editor
+     nehmen es von dort. Volle Adressen (https, /pfad) bleiben, wie sie sind. Gibt es die Datei noch nicht, zeigt die Stelle ihren Platzhalter. */
+  MBE.bildAdresse = function (b) {
+    if (typeof b !== "string" || !b) return "";
+    if (/^https:\/\/[^\s"'<>]+$/.test(b) || /^\/[\w\/.-]+$/.test(b)) return b;
+    return /^[a-z0-9][a-z0-9._-]*\.(jpe?g|png|webp)$/.test(b) ? B + "/idee-bilder/" + b.replace(/\.(jpe?g|png|webp)$/, "") + ".jpg" : "";
+  };
   var liste = function (l) { return "(" + l.map(function (x) { return '"' + String(x).replace(/["\\]/g, "") + '"'; }).join(",") + ")"; };
   var tagMonat = function (iso) { return iso ? new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }).replace(/\.?$/, ".") : ""; };
   var uhr = function (iso) { return iso ? new Date(iso).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
@@ -853,7 +861,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         MBE.eigene = eig.map(function (x) {
           var s2 = STATUS[x.status] || "entwurf", z = zahlen[x.adresse] || {}, a = auf[x.adresse] || {}, on = s2 === "online" || s2 === "aend";
           return {
-            id: x.id, t: x.titel || "Ohne Titel", s: s2, bild: x.bild || "", adr: on && x.adresse ? B + "/idee/" + x.adresse : "",
+            id: x.id, t: x.titel || "Ohne Titel", s: s2, bild: MBE.bildAdresse(x.bild), adr: on && x.adresse ? B + "/idee/" + x.adresse : "",
             sterne: Number(z.schnitt) || 0, bew: z.anzahl || 0, kom: z.kommentare || 0, fav: merk[x.adresse] || 0, auf: a.alle || 0, a7: a.a7 || 0, a30: a.a30 || 0,
             vert: [z.s5 || 0, z.s4 || 0, z.s3 || 0, z.s2 || 0, z.s1 || 0], k: (komm[x.adresse] || []).slice(0, 2),
             info: s2 === "entwurf" ? "Zuletzt bearbeitet am " + tagMonat(x.geaendert_am) + " Noch nicht eingereicht."
@@ -1449,9 +1457,13 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   }
   var offenerVorschlag = function () { return !!(d && !T(d.thema) && T(d.vorschlag)); };
   function platz() {
-    if (zeile && bildOk(zeile.bild)) return '<div class="platz hat"><img src="' + esc(zeile.bild) + '" alt=""></div>';
+    /* Hat die Idee ein Bild, zeigt der Editor es (Yannis 08.12.2026, 14:32), Adresse aus MBE.bildAdresse wie überall.
+       Fehlt die Datei noch (Idee noch nicht gebaut), wird daraus der Platzhalter. */
+    var leer = freigabeModus() ? "Das Bild fehlt noch" : "Das Bild kommt von der KI-Macherei dazu";
+    var u = zeile && zeile.bild ? (window.MBE && MBE.bildAdresse ? MBE.bildAdresse(zeile.bild) : zeile.bild) : "";
+    if (u && bildOk(u)) return '<div class="platz hat"><img src="' + esc(u) + '" alt="" onerror="var p=this.parentNode;p.classList.remove(\'hat\');p.textContent=\'' + leer + '\'"></div>';
     if (freigabeModus() && ed()) return '<button class="platz knopf2" type="button" data-akt="bild">Bild erstellen lassen</button>';
-    return '<div class="platz">' + (freigabeModus() ? "Das Bild fehlt noch" : "Das Bild kommt von der KI-Macherei dazu") + "</div>";
+    return '<div class="platz">' + leer + "</div>";
   }
   function zeigen(fokus) {
     var p = $("#pruef"), tp = d ? tippPos(d) : 0, tippHtml = d && d.tipp != null && (ed() || d.tipp) ? '<li class="tipp">' + I(L.birne) + '<span class="vers">Tipp</span>' + X("deltipp", "Tipp entfernen") +
@@ -1757,8 +1769,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       if (!(da && !/^#[^/]+\/./.test(location.hash)) && Date.now() < bis) { setTimeout(warten, 150); return; }
       try { sessionStorage.removeItem(GESCHAFFT); } catch (e) { /* egal */ }
       fenster('<div class="geschafft" tabindex="-1"><svg class="okhaken" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>' +
-        '<h2 id="ft">Danke fürs Teilen!</h2>' +
-        "<p>" + (m.aend ? "Deine Änderung" : "Deine Idee") + " ist eingereicht und wartet auf Freigabe. Verfolge den Status in deinem Bereich.</p>" +
+        (m.aend   /* Änderung (Yannis 08.12.2026, 14:32): eigener Titel, Text sagt, wann sie online gehen */
+          ? '<h2 id="ft">Änderungen eingereicht</h2><p>Sie gehen online, sobald sie freigegeben sind. Den Status siehst du in deinem Bereich.</p>'
+          : '<h2 id="ft">Danke fürs Teilen!</h2><p>Deine Idee ist eingereicht und wartet auf Freigabe. Verfolge den Status in deinem Bereich.</p>') +
         '<button class="btn gross haupt" type="button" data-zu>Zu „Meine Ideen“</button></div>');   /* Wortlaut von Yannis 04.12.2026; man ist schon dort, der Knopf schließt */
       var g = FIN.querySelector(".geschafft");
       requestAnimationFrame(function () { g.classList.add("spielt"); g.focus({ preventScroll: true }); });
