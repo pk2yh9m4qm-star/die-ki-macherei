@@ -2763,7 +2763,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var h = $("#haupt"), az = $("#aktz"), at = $("#aktt"), ad = $("#adresse-feld");
     var st = zeile && zeile.status;
     $("#ueber").textContent = freigabeModus() || nurLesen() ? "Einreichung prüfen" : st === "online" || st === "aenderung" ? "Deine Idee ändern" : "Dein Entwurf";
-    $("#unter").textContent = freigabeModus() ? "Lies die Seite, pass den Text an und gib sie frei. Online steht sie nach dem nächsten Live-Gang."
+    $("#unter").textContent = freigabeModus() ? "Lies die Seite, pass den Text an und gib sie frei. Ein paar Minuten danach ist sie online."
       : nurLesen() ? "Die Idee ist freigegeben."
       : gesperrt() ? "In „Mein Bereich“ unter „Meine Ideen“ siehst du, wann deine Seite online ist."
       : st === "online" ? "Deine Änderung geht wieder zur Freigabe. Bis dahin bleibt die Fassung online, wie sie ist."
@@ -2874,7 +2874,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       if (freigabeModus()) return SP.freigeben(zeile.id, zeile.adresse ? null : adr, null).then(function () {
         zeile.status = "online"; zeile.adresse = zeile.adresse || adr; zeile.fassung_online = zuFassung(d);
         modus = "view"; $("#mEdit").setAttribute("aria-pressed", "false"); $("#mView").setAttribute("aria-pressed", "true");
-        toast("Freigegeben."); hinweis("<p><b>Freigegeben.</b> Beim nächsten Live-Gang erscheint sie unter /idee/" + esc(zeile.adresse) + ".</p>" +
+        toast("Freigegeben."); hinweis("<p><b>Freigegeben.</b> Ist in ein paar Minuten online unter /idee/" + esc(zeile.adresse) + ".</p>" +
           '<a class="btn" href="' + ZUR_FREIGABE + '">Zur Freigabe</a>');
         zeigen();
       });
@@ -4054,7 +4054,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }
   }
 
-  /* Freigeben aus der Liste (Yannis 08.12.2026): kurze Rückfrage, weil die Idee beim nächsten Live-Gang online geht.
+  /* Freigeben aus der Liste (Yannis 08.12.2026): kurze Rückfrage, weil die Idee danach von selbst online geht (werkzeug/freigabe_live.py, alle 2 Minuten).
      Was der Editor sonst prüft, prüft auch diese Rückfrage; fehlt etwas (Titel, Idee, Schritt, Kategorie), geht es mit einem Knopf in den Editor.
      Die Adresse kommt aus dem Titel und lässt sich hier ändern, wie im Editor. Ohne Bild geht es, die Seite zeigt dann die Kategoriefarbe. */
   function adresseAusTitel(t) {
@@ -4094,7 +4094,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }
     var neu = !x.adresse;
     FIN.innerHTML = '<div class="o"><h2 id="ft">„' + esc(x.t) + '“ freigeben?</h2>' + ZU + "</div>" +
-      "<p>" + (neu ? "Sie geht beim nächsten Live-Gang online." : "Die Änderung geht beim nächsten Live-Gang online.") + (x.bild ? "" : " Ein Bild hat sie noch nicht, die Seite zeigt dann die Farbe der Kategorie.") + "</p>" +
+      "<p>" + (neu ? "Sie ist dann in ein paar Minuten online." : "Die Änderung ist dann in ein paar Minuten online.") + (x.bild ? "" : " Ein Bild hat sie noch nicht, die Seite zeigt dann die Farbe der Kategorie.") + "</p>" +
       (neu ? '<label class="ea-fg-adr">Adresse der Seite<span><i>/idee/</i><input id="fg-adresse" autocomplete="off" spellcheck="false" value="' + esc(adresseAusTitel(x.f.titel || x.t)) + '"></span><small>Lässt sich später nicht ändern.</small></label>' : "") +
       '<div class="ea-frage-k"><button class="btn gross haupt" type="button" data-fg-ok>Freigeben</button><button class="g-link" type="button" data-zu>Abbrechen</button></div>';
     var ok = FIN.querySelector("[data-fg-ok]");
@@ -4103,7 +4103,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       if (neu && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(adr)) { MB.toast("Die Adresse braucht Kleinbuchstaben, Ziffern und Bindestriche."); FIN.querySelector("#fg-adresse").focus(); return; }
       if (bsp || !sp) { l.splice(l.indexOf(x), 1); F.close(); MB.zeichne(); MB.toast("„" + x.t + "“ ist freigegeben."); return; }
       ok.disabled = true;
-      sp.freigeben(id, adr, null).then(function () { F.close(); neuLaden(); MB.toast("„" + x.t + "“ ist freigegeben. Online beim nächsten Live-Gang."); },
+      sp.freigeben(id, adr, null).then(function () { F.close(); neuLaden(); MB.toast("„" + x.t + "“ ist freigegeben. In ein paar Minuten ist sie online."); },
         function (e) { ok.disabled = false; MB.toast(/Adresse|duplicate|23505/.test(String(e && (e.message || e.text || ""))) ? "Die Adresse ist schon vergeben. Nimm eine andere." : "Das hat nicht geklappt. Versuch es gleich noch einmal."); });
     });
     F.showModal(); (FIN.querySelector("#fg-adresse") || ok).focus();

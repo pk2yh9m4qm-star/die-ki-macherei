@@ -1616,7 +1616,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var h = $("#haupt"), az = $("#aktz"), at = $("#aktt"), ad = $("#adresse-feld");
     var st = zeile && zeile.status;
     $("#ueber").textContent = freigabeModus() || nurLesen() ? "Einreichung prüfen" : st === "online" || st === "aenderung" ? "Deine Idee ändern" : "Dein Entwurf";
-    $("#unter").textContent = freigabeModus() ? "Lies die Seite, pass den Text an und gib sie frei. Online steht sie nach dem nächsten Live-Gang."
+    $("#unter").textContent = freigabeModus() ? "Lies die Seite, pass den Text an und gib sie frei. Ein paar Minuten danach ist sie online."
       : nurLesen() ? "Die Idee ist freigegeben."
       : gesperrt() ? "In „Mein Bereich“ unter „Meine Ideen“ siehst du, wann deine Seite online ist."
       : st === "online" ? "Deine Änderung geht wieder zur Freigabe. Bis dahin bleibt die Fassung online, wie sie ist."
@@ -1727,7 +1727,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       if (freigabeModus()) return SP.freigeben(zeile.id, zeile.adresse ? null : adr, null).then(function () {
         zeile.status = "online"; zeile.adresse = zeile.adresse || adr; zeile.fassung_online = zuFassung(d);
         modus = "view"; $("#mEdit").setAttribute("aria-pressed", "false"); $("#mView").setAttribute("aria-pressed", "true");
-        toast("Freigegeben."); hinweis("<p><b>Freigegeben.</b> Beim nächsten Live-Gang erscheint sie unter /idee/" + esc(zeile.adresse) + ".</p>" +
+        toast("Freigegeben."); hinweis("<p><b>Freigegeben.</b> Ist in ein paar Minuten online unter /idee/" + esc(zeile.adresse) + ".</p>" +
           '<a class="btn" href="' + ZUR_FREIGABE + '">Zur Freigabe</a>');
         zeigen();
       });
