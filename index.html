@@ -3750,7 +3750,7 @@ html .ki-kopf.ki-kopf a:focus-visible, html .ki-kopf.ki-kopf button:focus-visibl
 
 /* Am Computer: die Wörter offen in der Zeile */
 html .ki-kopf.ki-kopf .ki-kopf__breit { display: none !important; gap: 4px !important; }
-html .ki-kopf.ki-kopf .ki-kopf__breit a { padding: 10px 14px !important; border-radius: 999px !important; }
+html .ki-kopf.ki-kopf .ki-kopf__breit a { padding: 10px 14px !important; border-radius: 12px !important; }
 
 /* Am Handy: drei Striche, darunter klappt die Liste auf */
 html .ki-kopf.ki-kopf .ki-kopf__menue { display: block !important; position: relative !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
@@ -3790,11 +3790,11 @@ html .ki-admin {
   box-shadow: 0 1px 0 rgb(0 0 0 / .2) !important;
 }
 html .ki-admin .ki-admin__in { display: flex !important; align-items: center !important; gap: 10px !important; box-sizing: border-box !important; max-width: var(--kopf-breite, calc(1220px + 2 * clamp(20px, 4vw, 40px))) !important; min-height: 40px !important; margin: 0 auto !important; padding: 0 var(--kopf-rand, clamp(20px, 4vw, 40px)) !important; }
-html .ki-admin .ki-admin__marke { flex: none !important; padding: 2px 10px !important; border-radius: 999px !important; background: #ffe9a8 !important; color: #23201c !important; font: 700 13px/18px "Figtree", system-ui, sans-serif !important; letter-spacing: .02em !important; }
+html .ki-admin .ki-admin__marke { flex: none !important; padding: 2px 8px !important; border-radius: 6px !important; background: #ffe9a8 !important; color: #23201c !important; font: 700 13px/18px "Figtree", system-ui, sans-serif !important; letter-spacing: .02em !important; }
 html .ki-admin .ki-admin__text { flex: 1 1 auto !important; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; color: #fbf7f0 !important; }
-html .ki-admin .ki-admin__link { flex: none !important; display: inline-flex !important; align-items: center !important; min-height: 32px !important; padding: 0 12px !important; border-radius: 999px !important;
-  color: #fbf7f0 !important; background: rgb(255 255 255 / .1) !important; border: 1px solid rgb(255 255 255 / .22) !important; font: 600 14px/20px "Figtree", system-ui, sans-serif !important; text-decoration: none !important; white-space: nowrap !important; }
-html .ki-admin .ki-admin__link:hover { background: rgb(255 255 255 / .18) !important; }
+html .ki-admin .ki-admin__link { flex: none !important; display: inline-flex !important; align-items: center !important; min-height: 32px !important; padding: 0 4px !important; border-radius: 6px !important;
+  color: #fbf7f0 !important; background: none !important; border: 0 !important; font: 600 14px/20px "Figtree", system-ui, sans-serif !important; text-decoration: underline !important; text-underline-offset: 3px !important; white-space: nowrap !important; }
+html .ki-admin .ki-admin__link:hover { color: #ffe9a8 !important; }
 html .ki-admin .ki-admin__link:focus-visible { outline: 3px solid #ffe9a8 !important; outline-offset: 2px !important; }
 @media (max-width: 420px) { html .ki-admin .ki-admin__text { font-size: 13px !important; } }
 </style><style>:root{--kopf-breite:calc(1220px + 2 * clamp(20px, 4vw, 40px));--kopf-rand:clamp(20px, 4vw, 40px)}</style></head>
