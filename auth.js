@@ -647,11 +647,24 @@
   }
 
   /* ——— Konto anlegen ——— */
+  /* Namen eindeutig (Yannis 08.12.2026, 16:00): beim Tippen und vor dem Anlegen fragen, ob der Name frei ist (rpc name_frei,
+     werkzeug/supabase/namen-eindeutig.sql). Ohne Antwort gilt er als frei; die Datenbank prüft beim Speichern noch einmal. */
+  var NAME_VERGEBEN = 'Diesen Namen hat schon jemand. Probier einen anderen.', namePruefung = { frei: '', uhr: 0 };
+  function nameFrei(n) { return api('POST', '/rest/v1/rpc/name_frei', { p_name: n }).then(function (r) { return !(r.ok && r.json === false); }); }
+  document.addEventListener('input', function (e) {
+    var i = feld('anlegen', 'vorname'); if (!i || e.target !== i) return;
+    clearTimeout(namePruefung.uhr); var v = i.value.trim(); if (!v) return;
+    namePruefung.uhr = setTimeout(function () { nameFrei(v).then(function (frei) { if (i.value.trim() !== v) return; if (frei) namePruefung.frei = v; else feldFehler('anlegen', 'vorname', NAME_VERGEBEN); }); }, 450);
+  });
   function absendenAnlegen(e) {
     e.preventDefault();
     var f = e.currentTarget, v = wertVon('anlegen', 'vorname').trim(), pw = wertVon('anlegen', 'passwort');
     meldungWeg();
     if (!v) { feldFehler('anlegen', 'vorname', satz('anlegen.fehlerVorname')); return; }
+    if (namePruefung.frei !== v) {
+      nameFrei(v).then(function (frei) { if (!frei) { feldFehler('anlegen', 'vorname', NAME_VERGEBEN); return; } namePruefung.frei = v; absendenAnlegen({ currentTarget: f, preventDefault: function () {} }); });
+      return;
+    }
     var m = mailPruefen('anlegen'); if (!m) return;
     var pf = passwortFehler(pw, 'anlegen');
     if (pf) { feldFehler('anlegen', 'passwort', pf); return; }
