@@ -2113,7 +2113,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   var GESCHAFFT = "ki-eingereicht";
   function geschafft(aenderung) {
     try { sessionStorage.setItem(GESCHAFFT, JSON.stringify({ id: zeile && zeile.id, aend: !!aenderung, zeit: Date.now() })); } catch (e) { /* dann ohne Fenster */ }
-    if (!EIN) { LS.del(STUFE); LS.del(LOKAL); location.href = ZUR_LISTE; return; }
+    LS.del(LOKAL);   /* eingereicht: Im Browser bleibt kein Entwurf zurück, aus dem später ein zweiter würde. */
+    if (!EIN) { LS.del(STUFE); location.href = ZUR_LISTE; return; }
     location.hash = "#eigene-ideen"; geschafftZeigen();
   }
   function geschafftZeigen() {
@@ -2627,6 +2628,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (!angemeldet() || !SP) {
       rolle = "gast"; zeile = null;
       if (id && !ANSICHT) {
+        d = null;   /* die Idee gehört einem Konto: nichts davon im Browser behalten (sonst wurde sie beim nächsten Anmelden zum zweiten Entwurf, Fehler 09.12.) */
         hinweis("<p><b>Melde dich an, um deine Idee zu öffnen.</b></p><button class=\"btn\" type=\"button\" data-anmelden>Anmelden</button>");
         V.innerHTML = '<p class="leer innen">Deine Idee erscheint hier nach dem Anmelden.</p>'; $("#haupt").hidden = true;
         stufe = 2; $("#teilen").hidden = true; $("#seite").hidden = false; $("#wegklein").hidden = true; return;
@@ -2742,7 +2744,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (an === warAn) return;
     warAn = an;
     if (!aktiv) return;
-    if (an && d && !leerD(d) && !zeile) try { localStorage.setItem(LOKAL, JSON.stringify(zuFassung(d))); } catch (e) { /* bleibt */ }
+    if (an && d && !leerD(d) && !zeile && !adresseId() && rolle === "gast") try { localStorage.setItem(LOKAL, JSON.stringify(zuFassung(d))); } catch (e) { /* bleibt */ }
     if (an) schmutzig = false;
     if (F.open) F.close();
     hinweis(ANSICHT && !EIN ? beispielSchalter() : ""); start();
