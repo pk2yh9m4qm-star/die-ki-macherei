@@ -470,6 +470,20 @@ html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
     });
   }
 
+  /* „Anderes Tier“ (Yannis 09.12.2026): zufällige Reihenfolge ohne Wiederholung. Jedes Tier kommt einmal, erst dann beginnt
+     eine neue gemischte Runde. Die Runde steht im Browser (ki-tierbeutel), damit sie auch nach dem Schließen des Fensters weiterläuft. */
+  function naechstesTier(jetzt) {
+    var beutel = [];
+    try { beutel = JSON.parse(localStorage.getItem("ki-tierbeutel") || "[]"); } catch (e) { beutel = []; }
+    beutel = (Array.isArray(beutel) ? beutel : []).filter(function (n) { return n !== jetzt && n >= 0 && n < TIERE.length && TIERE[n]; });
+    if (!beutel.length) {
+      for (var i = 0; i < TIERE.length; i++) if (i !== jetzt) beutel.push(i);
+      for (var j = beutel.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)), t = beutel[j]; beutel[j] = beutel[k]; beutel[k] = t; }
+    }
+    var n = beutel.shift();
+    try { localStorage.setItem("ki-tierbeutel", JSON.stringify(beutel)); } catch (e) { /* ohne Speicher: neue Runde beim nächsten Mal */ }
+    return n;
+  }
   /* Auswahl im Fenster: Bild, „Profilbild hochladen“ (so benannt, damit es niemand mit dem Bild der Idee verwechselt, Yannis 04.12.2026), „Anderes Tier“. box bekommt den Block; neu(p) meldet jede Änderung.
      Für den Ausschnitt übernimmt zuschneiden() das Fenster und ruft danach zurueck(). */
   function waehler(box, p, neu, zuschneidenIn, zurueck) {
@@ -478,7 +492,7 @@ html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
       '<label class="btn" for="' + id + '">Profilbild hochladen</label><input type="file" id="' + id + '" accept="image/png,image/jpeg,image/webp" hidden>' +
       '<button class="link" type="button" data-tier style="padding:10px 0;display:block">Anderes Tier</button></div></div>';
     box.querySelector("[data-tier]").addEventListener("click", function () {
-      p.foto = ""; p.tier = (p.tier + 1 + Math.floor(Math.random() * (TIERE.length - 1))) % TIERE.length;   /* zufällig ein anderes, nicht der Reihe nach */ box.querySelector("[data-pbild]").innerHTML = avatar(p); neu(p);
+      p.foto = ""; p.tier = naechstesTier(p.tier); box.querySelector("[data-pbild]").innerHTML = avatar(p); neu(p);
     });
     box.querySelector("#" + id).addEventListener("change", function (e) {
       var f = e.target.files && e.target.files[0]; if (!f) return;

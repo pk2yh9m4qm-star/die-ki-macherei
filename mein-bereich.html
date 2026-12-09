@@ -1476,6 +1476,15 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .auf-pille path { fill: none; stroke: #23201c; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; }
 .auf-pille.an path { animation: auf-haken .35s .15s ease-out forwards; }
 .auf-pille b { font-weight: 600; }
+/* Hinweis aufs Ändern (Yannis 09.12.2026): Pille wechselt den Satz, die Textfelder leuchten einmal nacheinander auf. */
+.auf-pille b, .auf-pille svg { transition: opacity .2s; }
+.auf-pille.tausch b, .auf-pille.tausch svg { opacity: 0; }
+.auf-pille .stiftz { fill: none; animation: none; }
+.auf-pille .stiftz path { stroke: #fbf7f0; stroke-width: 1.9; stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+.ein .edit .e.auf-zeig { animation: auf-feld 1.3s ease-in-out; }
+@keyframes auf-feld { 0%, 100% { background: transparent; box-shadow: 0 0 0 0 transparent; } 35% { background: rgb(255 255 255 / .9); box-shadow: 0 0 0 2px rgb(59 90 154 / .35); } }
+/* Am Handy gibt es kein Darüberfahren: dort sind die Textfelder immer ganz leicht hinterlegt. */
+@media (hover: none) { .ein .edit .e { background: rgb(60 45 30 / .045); } .ein .edit .e:focus { background: var(--white); } }
 @keyframes auf-plopp { 0% { transform: scale(.5); } 100% { transform: scale(1); } }
 @keyframes auf-haken { to { stroke-dashoffset: 0; } }
 
@@ -1518,7 +1527,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 
 @media (prefers-reduced-motion: reduce) {
   .js .ein .st { opacity: 1; transform: none; transition: none; }
-  .ein .st *, .ein .stift, .auf-pille svg { animation: none !important; }
+  .ein .st *, .ein .stift, .auf-pille svg, .ein .edit .e.auf-zeig { animation: none !important; }
   .auf-pille path { stroke-dashoffset: 0; animation: none !important; }
   .ein .szene, .ein .szene .ok { transition: none; }
 }
@@ -1779,6 +1788,20 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     });
   }
 
+  /* „Anderes Tier“ (Yannis 09.12.2026): zufällige Reihenfolge ohne Wiederholung. Jedes Tier kommt einmal, erst dann beginnt
+     eine neue gemischte Runde. Die Runde steht im Browser (ki-tierbeutel), damit sie auch nach dem Schließen des Fensters weiterläuft. */
+  function naechstesTier(jetzt) {
+    var beutel = [];
+    try { beutel = JSON.parse(localStorage.getItem("ki-tierbeutel") || "[]"); } catch (e) { beutel = []; }
+    beutel = (Array.isArray(beutel) ? beutel : []).filter(function (n) { return n !== jetzt && n >= 0 && n < TIERE.length && TIERE[n]; });
+    if (!beutel.length) {
+      for (var i = 0; i < TIERE.length; i++) if (i !== jetzt) beutel.push(i);
+      for (var j = beutel.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)), t = beutel[j]; beutel[j] = beutel[k]; beutel[k] = t; }
+    }
+    var n = beutel.shift();
+    try { localStorage.setItem("ki-tierbeutel", JSON.stringify(beutel)); } catch (e) { /* ohne Speicher: neue Runde beim nächsten Mal */ }
+    return n;
+  }
   /* Auswahl im Fenster: Bild, „Profilbild hochladen“ (so benannt, damit es niemand mit dem Bild der Idee verwechselt, Yannis 04.12.2026), „Anderes Tier“. box bekommt den Block; neu(p) meldet jede Änderung.
      Für den Ausschnitt übernimmt zuschneiden() das Fenster und ruft danach zurueck(). */
   function waehler(box, p, neu, zuschneidenIn, zurueck) {
@@ -1787,7 +1810,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       '<label class="btn" for="' + id + '">Profilbild hochladen</label><input type="file" id="' + id + '" accept="image/png,image/jpeg,image/webp" hidden>' +
       '<button class="link" type="button" data-tier style="padding:10px 0;display:block">Anderes Tier</button></div></div>';
     box.querySelector("[data-tier]").addEventListener("click", function () {
-      p.foto = ""; p.tier = (p.tier + 1 + Math.floor(Math.random() * (TIERE.length - 1))) % TIERE.length;   /* zufällig ein anderes, nicht der Reihe nach */ box.querySelector("[data-pbild]").innerHTML = avatar(p); neu(p);
+      p.foto = ""; p.tier = naechstesTier(p.tier); box.querySelector("[data-pbild]").innerHTML = avatar(p); neu(p);
     });
     box.querySelector("#" + id).addEventListener("change", function (e) {
       var f = e.target.files && e.target.files[0]; if (!f) return;
@@ -3763,7 +3786,27 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     p.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b>Deine Ideenseite steht</b>';
     document.body.appendChild(p);
     requestAnimationFrame(function () { p.classList.add("an"); });
-    setTimeout(function () { p.classList.remove("an"); setTimeout(function () { p.remove(); }, 400); }, 2600);
+    /* Danach (Yannis 09.12.2026): zeigen, dass man direkt in die Texte klicken kann. Die Felder leuchten einmal nacheinander auf,
+       die Pille wechselt zu einem kurzen Satz. Nur wenn man hier wirklich ändern darf. */
+    var lang = ed() && V.querySelector(".e[contenteditable]");
+    if (lang) setTimeout(function () {
+      if (!p.isConnected) return;
+      p.classList.add("tausch");
+      setTimeout(function () {
+        p.innerHTML = '<svg class="stiftz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg><b>' +
+          (matchMedia("(hover: hover) and (pointer: fine)").matches ? "Klick in einen Text, um ihn zu ändern" : "Tippe in einen Text, um ihn zu ändern") + "</b>";
+        p.classList.remove("tausch");
+        felderZeigen();
+      }, 200);
+    }, 1800);
+    setTimeout(function () { p.classList.remove("an"); setTimeout(function () { p.remove(); }, 400); }, lang ? 5600 : 2600);
+  }
+  function felderZeigen() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var f = Array.prototype.filter.call(V.querySelectorAll(".e[contenteditable]"), function (e) { var r = e.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight; });
+    f.forEach(function (e, i) {
+      setTimeout(function () { e.classList.add("auf-zeig"); setTimeout(function () { e.classList.remove("auf-zeig"); }, 1300); }, Math.min(i * 70, 900));
+    });
   }
   function aufbau() {
     if (aufLauf) aufLauf(true);
