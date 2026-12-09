@@ -1137,6 +1137,12 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ea .ea-gang + .ea-ein-liste { margin-top: 0; }
 .ea .ea-st-gang::before { display: none; }
 
+/* Aus „Zuletzt angesehen“ entfernen (Yannis 09.12.2026): kleines X oben rechts, über dem Link der ganzen Karte. */
+.ea .ea-flach { padding-right: 40px; }
+.ea .ea-flach-weg { position: absolute; z-index: 1; top: 4px; right: 4px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--muted); cursor: pointer; }
+.ea .ea-flach-weg:hover { background: var(--inset); color: var(--ink); }
+.ea .ea-flach-weg svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
 /* Editor „Deine Idee teilen“ (src/pages/einreichen.astro). Die Vorschau sieht aus wie die Rezeptseite
    (Werte aus src/pages/rezepte/[slug].astro), dazu die Bausteine des Editors aus dem Prototyp vom 03.12.2026.
    Alles gilt nur innerhalb von .ein. */
@@ -2874,6 +2880,23 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     MB.toast(n ? "Sammlung „" + s.name + "“ mit " + MB.anzahl(n, "Idee", "Ideen") + " gelöscht. " + (n === 1 ? "Die Idee bleibt" : "Die Ideen bleiben") + " gemerkt."
                : "Leere Sammlung „" + s.name + "“ gelöscht.", { rueckgaengig: zurueck });
   };
+  /* Aus „Zuletzt angesehen“ entfernen (Yannis 09.12.2026): nimmt jeden Eintrag der Idee aus dem Verlauf (localStorage „angesehen“). */
+  MB.angesehenWeg = function (id) {
+    var i = MB.angesehen.indexOf(id); if (i < 0) return;
+    var alt = null;
+    try { alt = localStorage.getItem("angesehen"); var g = JSON.parse(alt || "[]");
+      localStorage.setItem("angesehen", JSON.stringify((Array.isArray(g) ? g : []).filter(function (a) { return String(a).split("/ideen/")[1] !== id; })));
+    } catch (e) { /* Vorschau oder kein Speicher: nur hier entfernen */ }
+    var vorher = MB.angesehen.slice();
+    MB.angesehen.splice(i, 1);
+    zeichne();
+    var w = wurzel(), naechst = w && (w.querySelectorAll('[data-aktion="angesehenWeg"]')[i] || w.querySelectorAll('[data-aktion="angesehenWeg"]')[i - 1]);
+    if (naechst) naechst.focus();
+    MB.toast("Aus dem Verlauf entfernt", { rueckgaengig: function () {
+      try { if (alt != null) localStorage.setItem("angesehen", alt); } catch (e) { /* egal */ }
+      MB.angesehen = vorher; zeichne();
+    } });
+  };
   MB.artikelEntmerken = function (id) {
     if (MB.artikel.indexOf(id) < 0) return;
     var zurueck = rueck();
@@ -2888,6 +2911,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     neueSammlung: function () { MB.neueSammlung(); }, inSammlung: function (b) { MB.inSammlung(b.id); },
     ausSammlung: function (b) { MB.ausSammlung(b.sid, b.id); }, loescheSammlung: function (b) { MB.loescheSammlung(b.sid); },
     umbenennen: function (b) { MB.umbenennen(b.sid); }, artikelEntmerken: function (b) { MB.artikelEntmerken(b.id); },
+    angesehenWeg: function (b) { MB.angesehenWeg(b.id); },
     anmelden: function () { MB.anmelden(); }, einloggen: function () { MB.einloggen(); }, abmelden: function () { MB.abmelden(); }
   };
   document.addEventListener("click", function (e) {
@@ -4540,7 +4564,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   /* Flaches Kärtchen für „Zuletzt angesehen“: kleines Bild links, Titel daneben, ohne Herz. */
   function flach(id) {
     var d = MB.idee(id);
-    return '<article class="ea-flach" data-flaeche>' + MB.vorschau(id, { breite: 64 }) + '<h3><a href="' + esc(d.adr) + '">' + esc(d.name) + "</a></h3></article>";
+    return '<article class="ea-flach" data-flaeche>' + MB.vorschau(id, { breite: 64 }) + '<h3><a href="' + esc(d.adr) + '">' + esc(d.name) + "</a></h3>" +
+      '<button class="ea-flach-weg" type="button" data-aktion="angesehenWeg" data-id="' + esc(id) + '" aria-label="„' + esc(d.name) + '“ aus dem Verlauf entfernen" title="Aus dem Verlauf entfernen">' + MB.symbol("zu") + "</button></article>";
   }
   var NEUE_SAMMLUNG = '<button class="ea-kachel" type="button" data-aktion="neueSammlung" data-fokus="neue-sammlung"><span class="g-icon" aria-hidden="true">' + MB.symbol("plus") + "</span>Neue Sammlung</button>";
 
