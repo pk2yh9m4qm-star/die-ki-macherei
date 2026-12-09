@@ -1443,10 +1443,32 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ein .x { position: relative; } .ein .x::after { content: ""; position: absolute; inset: -8px; }
 .ein.eingebettet .kopfmitte, .ein.eingebettet .erk { display: none; }
 .ein.eingebettet .los { margin-top: 12px; }
-/* Papierschnipsel beim Einfügen */
-.schnipsel { position: fixed; left: 50%; top: 30%; width: 0; height: 0; pointer-events: none; z-index: 30; }
-.schnipsel i { position: absolute; width: 10px; height: 14px; border-radius: 2px; animation: ein-fall 1.1s cubic-bezier(.2,.7,.4,1) forwards; }
-@keyframes ein-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+/* Aufbau nach dem Einfügen (Yannis 09.12.2026): Licht hinter der Karte, Seite baut sich in Lesereihenfolge auf (editor.js, aufbau). */
+#vor.auf-lauf .auf-b { opacity: 0; }
+#vor.auf-lauf :not(.auf-b):not(:has(.auf-b)):not(.auf-b *) { opacity: 0; }
+#vor.auf-ende :not(.auf-b):not(:has(.auf-b)):not(.auf-b *) { transition: opacity .5s; }
+#vor.auf-lauf .auf-b.auf-an { opacity: 1; }
+#vor.auf-lauf .auf-rein { animation: auf-rein .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes auf-rein { from { opacity: 0; transform: translateY(12px); filter: blur(7px); } to { opacity: 1; transform: none; filter: none; } }
+.auf-w { display: inline-block; white-space: nowrap; animation: auf-wort .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes auf-wort { from { opacity: 0; transform: translateY(.45em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.auf-eltern { position: relative; }
+.auf-vorn { position: relative; z-index: 1; }
+.auf-hauch { position: absolute; z-index: 0; pointer-events: none; }
+.auf-hauch i { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform, opacity; }
+.auf-hauch b { position: absolute; inset: 0; border-radius: 24px; opacity: 0; box-shadow: 0 0 20px 3px rgb(242 173 142 / .6), 0 0 44px 8px rgb(237 171 178 / .42), 0 0 80px 14px rgb(187 185 221 / .34); }
+.auf-hauch b.an { animation: auf-nachglut 2.2s ease-out both; }
+@keyframes auf-nachglut { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+.auf-pille { position: fixed; z-index: 60; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 14px; background: #23201c; color: #fbf7f0; font: 600 15px/20px var(--font, Figtree, sans-serif); border-radius: 26px; white-space: nowrap; transform: translate(-50%, 24px); opacity: 0; transition: opacity .25s, transform .35s cubic-bezier(.34,1.4,.64,1); box-shadow: 0 2px 3px rgb(96 72 46 / .18), 0 10px 18px -8px rgb(96 72 46 / .4); }
+.auf-pille.an { opacity: 1; transform: translate(-50%, 0); }
+.auf-pille svg { width: 24px; height: 24px; flex: none; }
+.auf-pille.an svg { animation: auf-plopp .5s cubic-bezier(.34,1.56,.64,1); }
+.auf-pille circle { fill: #e3ecd9; }
+.auf-pille path { fill: none; stroke: #23201c; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; }
+.auf-pille.an path { animation: auf-haken .35s .15s ease-out forwards; }
+.auf-pille b { font-weight: 600; }
+@keyframes auf-plopp { 0% { transform: scale(.5); } 100% { transform: scale(1); } }
+@keyframes auf-haken { to { stroke-dashoffset: 0; } }
 
 /* Fenster: Knöpfe, Konto anlegen, Profilbild mit Ausschnitt, Kategorie */
 .ein-fenster { --f: var(--font); --line2: rgb(60 45 30 / .26); --white: #fff; --ctl: #857b70; --soft: #4a443c; --ondark: #fbf7f0;
@@ -1487,7 +1509,8 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 
 @media (prefers-reduced-motion: reduce) {
   .js .ein .st { opacity: 1; transform: none; transition: none; }
-  .ein .st *, .ein .stift, .schnipsel i { animation: none !important; }
+  .ein .st *, .ein .stift, .auf-pille svg { animation: none !important; }
+  .auf-pille path { stroke-dashoffset: 0; animation: none !important; }
   .ein .szene, .ein .szene .ok { transition: none; }
 }
 @media (min-width: 960px) {   /* wie die Seite: erst ab 960 px ist die Spalte breit (darunter 480 px), sonst überlappen die vier Schritte (Fehler 09.12.) */
@@ -3694,20 +3717,102 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     b.hidden = !f.length; if (f.length) b.textContent = "Im Idee-Entwurf fehlt noch: " + f.join(", ") + ". Du kannst es direkt in der Seite ergänzen.";
     stufe = 2; modus = "edit"; $("#mEdit").setAttribute("aria-pressed", "true"); $("#mView").setAttribute("aria-pressed", "false");
     zeigen(); weg(); geaendertJetzt(); $("#ein").value = "";
-    if (!still) { $("#seite").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); schnipsel(); }
+    if (!still) { $("#seite").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setTimeout(aufbau, 260); }
     return true;
   }
-  function schnipsel() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var b = document.createElement("div"), f = ["#e8cba3", "#a8c2d1", "#f2ad8e", "#d6d6a8", "#bbb9dd", "#d6aab6"];
-    b.className = "schnipsel"; b.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 22; i++) {
-      var p = document.createElement("i");
-      p.style.background = f[i % f.length]; p.style.setProperty("--x", (Math.random() * 320 - 160) + "px");
-      p.style.setProperty("--y", (Math.random() * 260 + 40) + "px"); p.style.setProperty("--r", (Math.random() * 540 - 270) + "deg");
-      p.style.animationDelay = (Math.random() * .15) + "s"; b.appendChild(p);
+  /* Aufbau nach dem Einfügen (Yannis 09.12.2026, Fassung D): Hinter der Karte läuft ein weiches Licht die linke Kante hinauf, dann glimmt der
+     ganze Rand einmal auf. Eine halbe Sekunde nach dem Licht baut sich die Seite in Lesereihenfolge auf, der Titel Wort für Wort.
+     Jede Berührung, Taste oder jedes Scrollen beendet den Aufbau sofort. Bei „Bewegung reduzieren“ gibt es nur die Bestätigung. */
+  var aufLauf = null;
+  function aufPille() {
+    var p = document.createElement("div"); p.className = "auf-pille"; p.setAttribute("role", "status");
+    p.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b>Deine Ideenseite steht</b>';
+    document.body.appendChild(p);
+    requestAnimationFrame(function () { p.classList.add("an"); });
+    setTimeout(function () { p.classList.remove("an"); setTimeout(function () { p.remove(); }, 400); }, 2600);
+  }
+  function aufbau() {
+    if (aufLauf) aufLauf(true);
+    var S = $("#seite"), R = S && S.querySelector(".vorschau");
+    if (!S || S.hidden || !R || !V.querySelector(".innen")) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { aufPille(); return; }
+    var uhren = [], fertig = false, h1 = V.querySelector("h1"), h1Alt = h1 ? h1.innerHTML : null, ha = null;
+    var in_ = function (ms, f) { uhren.push(setTimeout(function () { if (!fertig) f(); }, ms)); };
+    var alle = Array.prototype.filter.call(V.querySelectorAll(".titel > *, .gesch > .ich, .gesch > .anf, .gesch > [data-k], .gtext > *, .rechts > .platz, .eck > div, .oben2 > .allg2, section > h2, .zut > li, .schritte > li"), function (b) { return !b.hidden && b.offsetHeight > 0; });
+    /* Kleine Zusätze unter einer Zeile (Zähler „Noch 2 Zeichen“) gehören zur Zeile davor und kommen mit ihr. */
+    alle.forEach(function (b) { var n = b.nextElementSibling; if (n && n.classList.contains("tzahl") && alle.indexOf(n) < 0) { n.classList.add("auf-b"); b.aufMit = n; } });
+    alle.forEach(function (b) { b.classList.add("auf-b"); });
+    V.classList.add("auf-lauf");
+    /* Was beim Start unter dem Bildrand liegt, kommt am Ende gemeinsam. */
+    var kopf = S.getBoundingClientRect().top, oben = alle.filter(function (b) { return b.getBoundingClientRect().top - kopf < innerHeight - 30; });
+    var an = function (b) { [b, b.aufMit].forEach(function (q) { if (q) q.classList.add("auf-an", "auf-rein"); }); };
+    function ende(sofort) {
+      if (fertig) return; fertig = true;
+      uhren.forEach(clearTimeout);
+      if (ha) { if (sofort) weg(); else setTimeout(weg, 1900); }
+      if (h1 && h1Alt != null && h1.querySelector(".auf-w")) h1.innerHTML = h1Alt;
+      V.classList.add("auf-ende"); V.classList.remove("auf-lauf");
+      alle.forEach(function (b) { [b, b.aufMit].forEach(function (q) { if (!q) return; q.classList.remove("auf-b", "auf-an", "auf-rein"); if (!q.className) q.removeAttribute("class"); }); b.aufMit = null; });
+      setTimeout(function () { V.classList.remove("auf-ende"); }, 600);
+      ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (e) { removeEventListener(e, ab, true); });
+      aufLauf = null;
+      if (!sofort) aufPille();
     }
-    document.body.appendChild(b); setTimeout(function () { b.remove(); }, 1500);
+    function ab() { ende(true); }
+    aufLauf = ende;
+    /* Erst nach dem Start scharf, damit der Klick auf „Einfügen“ selbst nicht abbricht. */
+    setTimeout(function () { if (!fertig) ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (e) { addEventListener(e, ab, { capture: true, passive: true }); }); }, 300);
+
+    /* Licht: weiche Flecken hinter der Karte, so dicht, dass sie ineinanderlaufen. Sie kommen links unten herein und laufen die linke Kante hinauf. */
+    var El = R.parentNode, r = R.getBoundingClientRect(), k2 = kopf > 0 ? kopf : 0;
+    El.classList.add("auf-eltern"); R.classList.add("auf-vorn");
+    function weg() { if (ha) ha.remove(); ha = null; El.classList.remove("auf-eltern"); R.classList.remove("auf-vorn"); }
+    var W = R.offsetWidth, H = Math.min(R.offsetHeight, innerHeight - (r.top - k2) + 10), UM = 2 * (W + H);
+    ha = document.createElement("div"); ha.className = "auf-hauch"; ha.setAttribute("aria-hidden", "true");
+    ha.style.left = R.offsetLeft + "px"; ha.style.top = R.offsetTop + "px"; ha.style.width = W + "px"; ha.style.height = H + "px";
+    /* Punkt auf dem Rand nach zurückgelegtem Weg (im Uhrzeigersinn ab oben links). */
+    var punkt = function (s) { s = ((s % UM) + UM) % UM; return s < W ? [s, 0] : s < W + H ? [W, s - W] : s < 2 * W + H ? [W - (s - W - H), H] : [0, H - (s - 2 * W - H)]; };
+    var F = ["234 212 123", "242 173 142", "237 171 178", "187 185 221", "168 194 209"], flecken = [];
+    var SCHWEIF = Math.min(H * .7, 520), N = Math.round(SCHWEIF / 9);
+    for (var i = 0; i < N; i++) {
+      var a = i / (N - 1), gr = 74 - 30 * a + Math.random() * 8, deck = .2 * Math.pow(1 - a, 1.1) + .02, farbe = F[Math.floor(a * 4.99) % 5], fl = document.createElement("i");
+      fl.style.width = fl.style.height = gr + "px"; fl.style.margin = -gr / 2 + "px 0 0 " + -gr / 2 + "px";
+      fl.style.background = "radial-gradient(circle, rgb(" + farbe + " / " + deck + ") 0%, rgb(" + farbe + " / " + deck * .5 + ") 35%, rgb(" + farbe + " / 0) 70%)";
+      ha.appendChild(fl); flecken.push({ el: fl, rueck: a * SCHWEIF, wackel: 2 + 3 * a, ph: Math.random() * 6.3 });
+    }
+    var gl = document.createElement("b"); ha.appendChild(gl);
+    El.insertBefore(ha, R);
+    var LICHT = 1100, t0 = performance.now(), s0 = 2 * W + H - 30, strecke = H + 90 + Math.random() * 40;
+    (function bild(jetzt) {
+      if (!ha || !ha.isConnected) return;
+      var x = Math.min(1, (jetzt - t0) / LICHT), kopfS = s0 + (1 - Math.pow(1 - x, 2.2)) * strecke;
+      var sicht = Math.min(1, x / .1) * (x > .7 ? 1 - (x - .7) / .3 : 1);
+      flecken.forEach(function (q) {
+        var s = kopfS - q.rueck, p = punkt(s);
+        q.el.style.transform = "translate(" + (p[0] + Math.sin(jetzt / 280 + q.ph) * q.wackel) + "px," + (p[1] + Math.cos(jetzt / 330 + q.ph) * q.wackel) + "px)";
+        q.el.style.opacity = sicht * (s < s0 ? Math.max(0, 1 - (s0 - s) / 160) : 1);
+      });
+      if (x < 1) requestAnimationFrame(bild);
+    })(t0);
+    in_(LICHT - 550, function () { gl.classList.add("an"); });
+
+    /* Lesereihenfolge: Eine Zeile ist nur, was nebeneinander steht (zwei Spalten). Was untereinander steht, bleibt von oben nach unten. */
+    var lage = oben.map(function (b) { var q = b.getBoundingClientRect(); return { b: b, t: q.top, l: q.left }; }).sort(function (x, y) { return x.t - y.t; });
+    var zeileT = -1e9, zeileL = 0, zn = -1; lage.forEach(function (x) { if (x.t > zeileT + 28 || Math.abs(x.l - zeileL) < 120) { zeileT = x.t; zeileL = x.l; zn++; } x.z = zn; });
+    lage.sort(function (x, y) { return x.z - y.z || x.l - y.l; });
+    var t = 720, schritt = Math.max(35, Math.min(80, 1200 / Math.max(lage.length, 1)));
+    lage.forEach(function (x) {
+      if (x.b === h1 && h1.textContent.trim() && !h1.children.length) {
+        var text = h1.textContent, n = 0; h1.textContent = "";
+        text.split(/(\s+)/).forEach(function (w) {
+          if (!w.trim()) { h1.appendChild(document.createTextNode(w)); return; }
+          var sp = document.createElement("span"); sp.className = "auf-w"; sp.textContent = w; sp.style.animationDelay = (t + n++ * 45) + "ms"; h1.appendChild(sp);
+        });
+        h1.classList.add("auf-an"); t += n * 45 + 60; return;
+      }
+      (function (tt) { in_(tt, function () { an(x.b); }); })(t); t += schritt;
+    });
+    in_(Math.max(t + 450, LICHT + 200), function () { ende(); });
   }
 
   /* ---------- Bearbeiten (Tastatur, Einfügen, Knöpfe), wie im Prototyp ---------- */
