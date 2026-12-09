@@ -2584,7 +2584,10 @@ html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
   }
   function stufeLaden() {
     var s = +(LS.get(STUFE) || 0), hatD = !!(d && !leerD(d));
+    /* Schritt „Fertig erzählt?“ nur nach ChatGPT, Claude oder Kopieren wieder öffnen. Ohne diese Nachricht (alter Stand der
+       früheren Seite, „Idee-Entwurf schon fertig?“) fängt die Seite beim Prompt an, sonst fehlen Prompt und Buttons (Fehler 10.12.2026). */
     stufe = EIN ? (hatD || zeile ? 2 : 0) : s === 1 ? 1 : hatD ? 2 : s === 2 ? 1 : 0;
+    if (!EIN && stufe === 1 && !GESENDET[LS.get(APP)]) stufe = 0;
   }
   /* Nach ChatGPT, Claude oder Kopieren: die gesendete Nachricht und darunter das Feld zum Einfügen. */
   function gestartet(app) {
