@@ -532,6 +532,7 @@
     if (!schritte[name]) name = 'anlegen';
     aktuell = name;
     Object.keys(schritte).forEach(function (k) { schritte[k].hidden = k !== name; });
+    setTimeout(gisKnoepfe, 0);
     var h = schritte[name].querySelector('h2');
     if (h) dlg.setAttribute('aria-labelledby', eineId(h, 'r193-h-'));
     dlg.scrollTop = 0;
@@ -879,6 +880,70 @@
     var k = v.querySelector('[data-nochmal]'); if (k) { k.textContent = satz(g + 'knopf', null, k.textContent); k.disabled = false; }
     var i = feld('abgelaufen', 'email'); if (i) i.value = '';
     fokus('abgelaufen');
+  }
+  /* ——— Google mit Googles eigenem Button (Yannis 09.12.2026: „lass uns den Weg gehen“) ———
+     Beim Weg über Supabase zeigt Google die Adresse fcjadwdzcuqgzddwrrzl.supabase.co an. Mit Google Identity Services meldet man sich
+     auf unserer Seite an, Google zeigt unsere Adresse, und Supabase prüft das Google-Token (grant_type=id_token).
+     Das Skript von Google lädt erst, wenn das Anmeldefenster aufgeht, nicht bei jedem Seitenaufruf (Datenschutzerklärung).
+     Lädt es nicht oder fehlt Krypto im Browser, bleibt der bisherige Button mit dem Weg über Supabase. */
+  var GIS_ID = '376101064514-vb5a8pnktgogd3jo5j547jbps0a23l3u.apps.googleusercontent.com';
+  var gisLaden = null, gisRoh = '';
+  function hex(a) { return Array.prototype.map.call(new Uint8Array(a), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function gisBereit() {
+    if (gisLaden) return gisLaden;
+    if (!window.crypto || !crypto.subtle || !window.Promise) return (gisLaden = Promise.reject(new Error('ohne Krypto')));
+    gisLaden = new Promise(function (ok, nein) {
+      var sk = document.createElement('script');
+      sk.src = 'https://accounts.google.com/gsi/client'; sk.async = true; sk.referrerPolicy = 'no-referrer';
+      sk.onload = function () { if (window.google && google.accounts && google.accounts.id) ok(); else nein(new Error('ohne GIS')); };
+      sk.onerror = function () { nein(new Error('GIS nicht geladen')); };
+      document.head.appendChild(sk);
+    }).then(function () {
+      gisRoh = hex(crypto.getRandomValues(new Uint8Array(24)));
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(gisRoh)).then(function (h) {
+        google.accounts.id.initialize({ client_id: GIS_ID, callback: gisAntwort, nonce: hex(h), ux_mode: 'popup', context: 'signin', itp_support: true, use_fedcm_for_button: true });
+      });
+    });
+    gisLaden.catch(function () { /* bisheriger Weg bleibt */ });
+    return gisLaden;
+  }
+  function gisKnoepfe() {
+    if (!dlg) return;
+    gisBereit().then(function () {
+      dlg.querySelectorAll('[data-google]').forEach(function (b) {
+        if (b.getAttribute('data-gis') || b.getAttribute('data-gis-nein') || !b.offsetWidth) return;   // versteckter Schritt: beim Zeigen noch einmal
+        var box = document.createElement('div'); box.className = 'ki-gis';
+        box.style.cssText = 'display:flex;justify-content:center;min-height:44px;width:100%';
+        b.parentNode.insertBefore(box, b.nextSibling);
+        google.accounts.id.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with',
+          logo_alignment: 'center', width: Math.max(200, Math.min(400, Math.round(b.offsetWidth))), locale: 'de' });
+        b.setAttribute('data-gis', '1'); b.style.display = 'none';
+        // Zeigt Google keinen Button (Adresse nicht freigegeben, Sperre im Browser), kommt der bisherige zurück.
+        setTimeout(function () {
+          var f = box.querySelector('iframe');
+          if (f && f.offsetHeight > 20) return;
+          box.remove(); b.style.display = ''; b.removeAttribute('data-gis'); b.setAttribute('data-gis-nein', '1');
+        }, 3000);
+      });
+    }, function () { /* bisheriger Weg bleibt */ });
+  }
+  function gisAntwort(antwort) {
+    if (!antwort || !antwort.credential) return;
+    api('POST', '/auth/v1/token?grant_type=id_token', { provider: 'google', id_token: antwort.credential, nonce: gisRoh }).then(function (r) {
+      var j = r.json || {};
+      if (!(r.ok && j.access_token && j.refresh_token)) {
+        mv('anmeldung_fehler', { einstieg: 'google', grund: r.netz ? 'netz' : 'stoerung-' + (r.status || 0) });
+        meldungZeigen(aktuell, satz(r.netz ? 'meldungen.netz' : 'meldungen.stoerung', null, ''), null, true);
+        return;
+      }
+      var u = j.user || {}, neu = u.created_at && Date.now() - Date.parse(u.created_at) < 120000;
+      mv(neu ? 'konto_bestaetigt' : 'angemeldet', { einstieg: 'google' });
+      wechselnZu({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (jetzt() + (j.expires_in || 3600)), email: u.email || '', vorname: '', pw: false }).then(function (alt) {
+        var ab = userHolen().then(function (x) { return x && sitzung() ? abgleichen(x, true, alt) : null; }).then(anzeigen);
+        if (/\/mein-bereich(\.html)?$/.test(location.pathname)) { if (dlg && dlg.open) dlg.close(); anzeigen(); }
+        else { var los = function () { location.assign('/mein-bereich'); }; Promise.race([ab, new Promise(function (x) { setTimeout(x, 5000); })]).then(los, los); }
+      });
+    });
   }
   function googleStarten() {
     var a = document.createElement('a');
