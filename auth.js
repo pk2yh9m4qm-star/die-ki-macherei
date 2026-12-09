@@ -1146,7 +1146,11 @@
   function loeschen() {
     var d = document.getElementById('r186-loeschen'), knopf = d.querySelector('[data-ja]');
     knopf.disabled = true;
-    mitSitzung('POST', '/rest/v1/rpc/konto_loeschen', {}).then(function (r) {
+    /* Erst das eigene Profilfoto aus dem Eimer „profilbilder“ (Datei <Konto-Id>.jpg), dann das Konto. Ideen, Kommentare und Bewertungen
+       bleiben ohne Namen stehen (konto-loeschen-behalten.sql, Yannis 09.12.2026). Fehlt das Foto, ist das kein Fehler. */
+    var kid = null; try { var tk = (sitzung() || {}).access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); kid = JSON.parse(atob(tk)).sub; } catch (e) { kid = null; }
+    var foto = kid && /^[0-9a-f-]{36}$/.test(kid) ? mitSitzung('DELETE', '/storage/v1/object/profilbilder/' + kid + '.jpg').catch(function () { return null; }) : Promise.resolve(null);
+    foto.then(function () { return mitSitzung('POST', '/rest/v1/rpc/konto_loeschen', {}); }).then(function (r) {
       knopf.disabled = false;
       if (r.ok || r.status === 204) {
         lokalAbmelden(); anzeigen(); d.close();

@@ -5064,7 +5064,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var MB = window.MB || {}, ni = (MB.gemerkt || []).length, ns = (MB.sammlungen || []).length, na = (MB.artikel || []).length, n = MB.anzahl;
     d.querySelector("[data-loeschen-folgen]").textContent = (ni + ns + na && n
       ? "Damit werden gelöscht: " + n(ni, "gemerkte Idee", "gemerkte Ideen") + ", " + n(ns, "Sammlung", "Sammlungen") + " und " + n(na, "gemerkter Artikel", "gemerkte Artikel") + ", dazu deine E-Mail-Adresse."
-      : "Damit werden dein Konto und deine E-Mail-Adresse gelöscht.") + " Das lässt sich nicht rückgängig machen.";
+      : "Damit werden dein Konto und deine E-Mail-Adresse gelöscht.") + " Geteilte Ideen und Kommentare bleiben ohne deinen Namen erhalten. Das lässt sich nicht rückgängig machen.";
   }, true);
   /* Download im Fenster: derselbe Weg wie im Konto-Block, die Meldung erscheint auch hier. */
   laden.addEventListener("click", function () {
