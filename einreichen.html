@@ -1217,20 +1217,23 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       var adressen = eig.filter(function (x) { return x.adresse && (x.status === "online" || x.status === "aenderung"); }).map(function (x) { return x.adresse; });
       var seit30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), seit7 = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
       var leer = Promise.resolve([]);
+      var offeneId = function () { var m = /^#freigabe\/([0-9a-f-]{36})/.exec(location.hash); return m ? m[1] : null; };
+      /* Reinschauen ohne Ändern (Yannis 09.12.2026, ohne-aenderung.sql): Ideen, an denen nach „Bearbeiten“ nichts geändert wurde, sind wieder einfach online. */
+      var auf = admin ? frage(token, "/rest/v1/rpc/admin_ohne_aenderung", { p_ausser: offeneId() }).catch(function () { return 0; }) : leer;
       return Promise.all([
-        admin ? frage(token, "/rest/v1/einreichungen?select=id,titel,status,autor,eingereicht_am,papierkorb_seit,adresse,bild,fassung_neu&status=in.(wartet,aenderung)&order=eingereicht_am.asc") : leer,
+        admin ? auf.then(function () { return frage(token, "/rest/v1/einreichungen?select=id,titel,status,autor,eingereicht_am,papierkorb_seit,adresse,bild,fassung_neu&status=in.(wartet,aenderung)&order=eingereicht_am.asc"); }) : leer,
         admin ? frage(token, "/rest/v1/rpc/postfach", {}).catch(function () { return []; }) : leer,   /* fehlt die Tabelle noch, bleibt das Postfach leer */
         adressen.length ? frage(token, "/rest/v1/rezept_zahlen?rezept=in." + encodeURIComponent(liste(adressen))) : leer,
         adressen.length ? frage(token, "/rest/v1/kommentare_oeffentlich?select=rezept,name,text,am&rezept=in." + encodeURIComponent(liste(adressen)) + "&order=am.desc&limit=50") : leer,
         adressen.length ? frage(token, "/rest/v1/aufrufe?select=rezept,tag,anzahl&rezept=in." + encodeURIComponent(liste(adressen))) : leer,
         adressen.length ? frage(token, "/rest/v1/merk_zahlen?select=rezept,anzahl&rezept=in." + encodeURIComponent(liste(adressen))) : leer,
         /* Live-Ideen (Yannis 09.12.2026): alle Ideen, die online sind, mit allen Zahlen. Fehlt etwas, bleibt die Tabelle leer. */
-        admin ? Promise.all([
+        admin ? auf.then(function () { return Promise.all([
           frage(token, "/rest/v1/einreichungen?select=id,titel,autor,adresse,status,online_seit,bild,thema:fassung_online->>thema&status=in.(online,aenderung)&adresse=not.is.null&order=online_seit.desc"),
           frage(token, "/rest/v1/rezept_zahlen?select=rezept,anzahl,schnitt,kommentare"),
           frage(token, "/rest/v1/aufrufe?select=rezept,tag,anzahl"),
           frage(token, "/rest/v1/merk_zahlen?select=rezept,anzahl")
-        ]).catch(function () { return [[], [], [], []]; }) : leer,
+        ]); }).catch(function () { return [[], [], [], []]; }) : leer,
         /* Nutzer (Yannis 09.12.2026, werkzeug/supabase/nutzer-admin.sql): fehlt die Funktion noch, bleibt die Tabelle leer. */
         admin ? frage(token, "/rest/v1/rpc/admin_nutzer", {}).catch(function () { return []; }) : leer
         /* Neuigkeiten: lädt und merkt sich jetzt die Glocke in der Kopfzeile (src/lib/glocke.js, window.KIGlocke). */
