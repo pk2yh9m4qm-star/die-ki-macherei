@@ -1318,7 +1318,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var hin = function (h) { MBE.laedt = false; history.replaceState(null, "", location.pathname + location.search + h); window.dispatchEvent(new HashChangeEvent("hashchange")); };
     if (!x) { hin("#live-ideen"); return true; }
     if (x.aend) { hin("#freigabe/" + x.id); return true; }
-    MBE.speicher.adminBearbeiten(x.id).then(function () { if (n !== ladeNr) return; MBE.laden(); hin("#freigabe/" + x.id); },
+    /* Danach neu laden, damit die Idee als Änderung in der Freigabe steht (MBE.laden leert sonst Rolle und Listen mitten im Wechsel). */
+    MBE.speicher.adminBearbeiten(x.id).then(function () { history.replaceState(null, "", location.pathname + location.search + "#freigabe/" + x.id); location.reload(); },
       function () { hin("#live-ideen"); });
     return true;
   }
