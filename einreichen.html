@@ -1853,7 +1853,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var ich = "ich", jetzt = new Date().toISOString();
     var reihe = function (id, status, wer, f, online) {
       return { id: id, user_id: wer, status: status, titel: f ? f.titel : "", autor: f ? f.name : "", fassung_neu: f ? tief(f) : {}, fassung_online: online ? tief(online) : null,
-        adresse: online ? "downloads-ordner-automatisch-aufraeumen" : null, bild: null, eingereicht_am: status === "wartet" || status === "aenderung" ? jetzt : null };
+        adresse: online ? "downloads-ordner-automatisch-aufraeumen" : null, bild: online ? "jobsuche-und-bewerbungen-automatisieren.jpg" : null, eingereicht_am: status === "wartet" || status === "aenderung" ? jetzt : null };
     };
     var admin = ANSICHT === "admin", wer = admin ? "jemand" : ich;
     var Z = {
@@ -1959,6 +1959,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var leer = freigabeModus() ? "Das Bild fehlt noch" : "Das Bild kommt von der KI-Macherei dazu";
     var u = zeile && zeile.bild ? (window.MBE && MBE.bildAdresse ? MBE.bildAdresse(zeile.bild) : zeile.bild) : "";
     if (freigabeModus() && ed() && bildA) return bildPlatz();
+    /* Yannis 09.12.2026: Auch eine Idee, die schon ein Bild hat, bekommt im Editor die Bildauswahl: das jetzige Bild als erster
+       Vorschlag, mit Notiz und „Neue Vorschläge“ wie bei neuen Ideen. */
+    if (freigabeModus() && ed() && u && bildOk(u)) { bildA = { status: "fertig", vorschlaege: [], lokal: true }; return bildPlatz(); }
     if (u && bildOk(u)) return '<div class="platz hat"><img src="' + esc(u) + '" alt="" onerror="var p=this.parentNode;p.classList.remove(\'hat\');p.textContent=\'' + leer + '\'"></div>';
     if (freigabeModus() && ed()) return '<button class="platz knopf2" type="button" data-akt="bild">Bild erstellen lassen</button>';
     return '<div class="platz">' + leer + "</div>";
@@ -1968,7 +1971,11 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
      „Dieses Bild nehmen“ setzt es als Bild der Einreichung, „Freigeben“ bringt die Idee damit online. */
   var bildA = null, bildI = 0, bildZeit = null, bildNotiz = "";
   function bildPlatz() {
-    var a = bildA, v = a.vorschlaege || [];
+    var a = bildA, v = (a.vorschlaege || []).slice();
+    /* Das jetzige Bild bleibt in der Auswahl, auch wenn es aus keinem Auftrag stammt. */
+    var jetzt = zeile && zeile.bild && window.MBE && MBE.bildAdresse ? MBE.bildAdresse(zeile.bild) : "";
+    if (a.status === "fertig" && jetzt && !v.some(function (y) { return y.name === zeile.bild; })) v.push({ name: zeile.bild, url: jetzt, art: "jetziges Bild" });
+    a.liste = v;
     if (a.status === "wartet" || a.status === "laeuft")
       return '<div class="platz bv-warten" role="status"><span><span class="bv-kreis" aria-hidden="true"></span>Neue Bildvorschläge entstehen.<small>Das dauert ein paar Minuten. Du kannst so lange weiterprüfen.</small></span></div>';
     if (a.status === "fehler" || !v.length)
@@ -1982,7 +1989,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     return '<div class="platz hat bv" role="group" aria-roledescription="Bildauswahl" aria-label="Bildvorschlag ' + (bildI + 1) + " von " + v.length + '">' +
       '<button class="bv-gross" type="button" data-akt="bildgross" aria-label="Bild groß ansehen"><img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + (x.art ? ", " + esc(x.art) : "") + '"></button>' +
       (v.length > 1 ? pf("vor", "Voriger Vorschlag") + pf("nach", "Nächster Vorschlag") : "") +
-      '<span class="bv-zahl">' + (bildI + 1) + " von " + v.length + "</span>" +
+      (v.length > 1 ? '<span class="bv-zahl">' + (bildI + 1) + " von " + v.length + "</span>" : "") +
       (gewaehlt ? '<span class="bv-wahl bv-gewaehlt" role="img" aria-label="Gewählt" title="Gewählt">' + I(L.ok) + "</span>"
         : '<button class="bv-wahl" type="button" data-akt="bildnehmen" aria-label="Dieses Bild nehmen" title="Dieses Bild nehmen">' + I(L.ok) + "</button>") + "</div>" +
       '<div class="bv-unter"><label class="bv-notiz"><span>Notiz zu diesem Motiv</span><textarea data-bild-notiz rows="2" placeholder="Zum Beispiel: weniger Gegenstände, wärmeres Licht">' + esc(bildNotiz) + "</textarea></label>" +
@@ -2005,13 +2012,13 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (!SP || !SP.bildAnfordern || !zeile) { toast("Bildvorschläge gibt es hier gerade nicht."); return; }
     /* Yannis 09.12.2026: Das Bild bekommt die Farbe der Kategorie. Ohne feste Kategorie gäbe es eine falsche Farbe. */
     if (!d || !T(d.thema) || !THEMEN[T(d.thema).toLowerCase()]) { toast("Wähl zuerst eine Kategorie. Das Bild bekommt ihre Farbe."); return; }
-    var alt = bildA, x = alt && alt.vorschlaege && alt.vorschlaege[bildI], notiz = bildNotiz.trim(), basis = notiz && x ? x.name : null;
+    var alt = bildA, x = alt && alt.liste && alt.liste[bildI], notiz = bildNotiz.trim(), basis = notiz && x ? x.name : null;
     bildA = { status: "wartet", vorschlaege: [] }; zeigen();
     sichern().then(function () { return SP.bildAnfordern(zeile.id, notiz, basis); })
       .then(function () { bildNotiz = ""; bildZeit = setTimeout(bildLaden, 8000); }, function (e) { bildA = alt; zeigen(); fehlschlag(e); });
   }
   function bildGross() {
-    var x = bildA && bildA.vorschlaege[bildI]; if (!x) return;
+    var x = bildA && bildA.liste && bildA.liste[bildI]; if (!x) return;
     var dl = document.createElement("dialog");
     dl.className = "bv-voll"; dl.setAttribute("aria-label", "Bildvorschlag groß");
     dl.innerHTML = '<img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + '"><button class="bv-voll-zu" type="button" aria-label="Schließen">' +
@@ -2021,7 +2028,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     document.body.appendChild(dl); dl.showModal();
   }
   function bildNehmen() {
-    var x = bildA && bildA.vorschlaege[bildI]; if (!x || !zeile) return;
+    var x = bildA && bildA.liste && bildA.liste[bildI]; if (!x || !zeile) return;
     SP.bildWaehlen(zeile.id, x.name).then(function () { zeile.bild = x.name; zeigen(); toast("Bild gewählt"); }, fehlschlag);
   }
   function zeigen(fokus) {
@@ -2772,7 +2779,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (a === "bild") { bildAnfordern(); return; }
     if (a === "bildnehmen") { bildNehmen(); return; }
     if (a === "bildgross") { bildGross(); return; }
-    if (a === "bildblatt") { var nv = bildA && bildA.vorschlaege.length || 1; bildI = (bildI + i + nv) % nv; zeigen(); var bp = V.querySelector('[data-akt="bildblatt:' + i + '"]'); if (bp) bp.focus(); return; }
+    if (a === "bildblatt") { var nv = bildA && bildA.liste && bildA.liste.length || 1; bildI = (bildI + i + nv) % nv; zeigen(); var bp = V.querySelector('[data-akt="bildblatt:' + i + '"]'); if (bp) bp.focus(); return; }
     if (!ed()) return;
     merk();
     if (a === "addz") { d.zutaten.push({ n: "", u: "", k: "" }); zeigen("zutaten." + (d.zutaten.length - 1) + ".n"); }
