@@ -1193,6 +1193,23 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ein .platz.knopf2 { width: 100%; border: 0; text-decoration: underline; text-underline-offset: 3px; }
 .ein .platz.hat { padding: 0; position: relative; overflow: hidden; }
 .ein .platz.hat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ein .bv-warten > span { display: grid; justify-items: center; gap: 8px; max-width: 32ch; }
+.ein .bv-warten small { font: 400 14px/20px var(--f); color: var(--k3); }
+.ein .bv-warten .btn { margin-top: 8px; }
+.ein .bv-kreis { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .55); border-top-color: var(--k3); animation: bv-dreh 1s linear infinite; }
+@keyframes bv-dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ein .bv-kreis { animation-duration: 3s; } }
+.ein .bv-pfeil { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgb(255 255 255 / .88); box-shadow: var(--rl); color: var(--ink); cursor: pointer; }
+.ein .bv-pfeil svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ein .bv-pfeil:hover { background: var(--white); }
+.ein .bv-vor { left: 12px; } .ein .bv-nach { right: 12px; }
+.ein .bv-leiste { position: absolute; left: 12px; right: 12px; bottom: 12px; pointer-events: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ein .bv-zahl, .ein .bv-ok { height: 32px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font: 600 14px/20px var(--f); background: rgb(255 255 255 / .88); color: var(--ink); }
+.ein .bv-zahl { position: absolute; left: 12px; top: 12px; }
+.ein .bv-ok .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.ein .bv-leiste > * { pointer-events: auto; }
+.ein .bv-nehmen { height: 40px; }
+.ein .bv-neu { margin-left: auto; height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: rgb(255 255 255 / .88); font: 600 14px/20px var(--f); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .ein .eck { display: flex; flex-wrap: wrap; gap: 20px 24px; padding-top: 24px; }
 .ein .eck > div { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 8px; align-items: center; color: var(--muted); }
 .ein .eck svg { grid-row: span 2; }
@@ -2082,6 +2099,13 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     wiederherstellen: function (id) { return rpc("wiederherstellen", { p_id: id }); },
     papierkorbLeeren: function () { return rpc("papierkorb_leeren", {}); },
     freigeben: function (id, adresse, bild) { return rpc("freigeben", { p_id: id, p_adresse: adresse || null, p_bild: bild || null }); },
+    /* Bildvorschläge (werkzeug/supabase/bild-vorschlaege.sql): nur Admin. Fehlt die Tabelle noch, gibt es keinen Auftrag. */
+    bildAnfordern: function (id) { return rpc("bild_anfordern", { p_id: id }); },
+    bildAuftrag: function (id) {
+      return rufe("GET", "/rest/v1/bild_auftraege?select=status,vorschlaege,meldung&einreichung_id=eq." + encodeURIComponent(id))
+        .then(function (l) { return l && l[0] ? { status: l[0].status, vorschlaege: Array.isArray(l[0].vorschlaege) ? l[0].vorschlaege : [], meldung: l[0].meldung || "" } : null; });
+    },
+    bildWaehlen: function (id, name) { return rpc("bild_waehlen", { p_id: id, p_name: name }); },
     /* Neue Kategorien aus der Freigabe (Tabelle kategorien, werkzeug/supabase/kategorien.sql). Lesen geht ohne Konto;
        fehlt die Tabelle noch, gibt es eine leere Liste. Anlegen nur Admin; gibt es den Namen schon, kommt grund 409. */
     kategorien: function () {
@@ -3129,6 +3153,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     };
     var nr = 0, gib = function (v) { return new Promise(function (r) { setTimeout(function () { r(v); }, 120); }); };
     var nein = function () { var e = new Error("gesperrt"); e.grund = "gesperrt"; return Promise.reject(e); };
+    var BILD = {};
     var KATDB = [{ kennung: "steuern-erledigen", name: "Steuern erledigen", hell: "#a8c2d1", tief: "#274357" }];
     return {
       beispiel: true,
@@ -3142,6 +3167,16 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       zurueckziehen: function (id) { var z = Z[id]; z.status = z.status === "wartet" ? "entwurf" : "online"; spiegel(z); return gib(null); },
       loeschen: function (id) { delete Z[id]; return gib({ id: id }); },
       freigeben: function (id, a) { var z = Z[id]; z.status = "online"; z.fassung_online = tief(z.fassung_neu); z.adresse = z.adresse || a; spiegel(z); return gib(null); },
+      /* Bildvorschläge im Beispiel: nach 4 Sekunden zwei vorhandene Bilder. */
+      bildAnfordern: function (id) { BILD[id] = { status: "wartet", vorschlaege: [], seit: Date.now() }; return gib(null); },
+      bildAuftrag: function (id) {
+        var a = BILD[id]; if (!a) return gib(null);
+        if (a.status === "wartet" && Date.now() - a.seit > 4000) { a.status = "fertig"; a.vorschlaege = [
+          { name: "beispiel-a.jpg", url: "/idee-bilder/jobsuche-und-bewerbungen-automatisieren.jpg", art: "mit Figur" },
+          { name: "beispiel-b.jpg", url: "/idee-bilder/downloads-ordner-automatisch-aufraeumen.jpg", art: "ohne Figur" }]; }
+        return gib(tief(a));
+      },
+      bildWaehlen: function (id, name) { Z[id].bild = name; return gib(null); },
       kategorien: function () { return gib(tief(KATDB)); },
       kategorieAnlegen: function (k) {
         if (KATDB.some(function (x) { return x.kennung === k.kennung || x.name.toLowerCase() === k.name.toLowerCase(); })) { var e = new Error("409"); e.grund = 409; return Promise.reject(e); }
@@ -3211,9 +3246,53 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
        Fehlt die Datei noch (Idee noch nicht gebaut), wird daraus der Platzhalter. */
     var leer = freigabeModus() ? "Das Bild fehlt noch" : "Das Bild kommt von der KI-Macherei dazu";
     var u = zeile && zeile.bild ? (window.MBE && MBE.bildAdresse ? MBE.bildAdresse(zeile.bild) : zeile.bild) : "";
+    if (freigabeModus() && ed() && bildA) return bildPlatz();
     if (u && bildOk(u)) return '<div class="platz hat"><img src="' + esc(u) + '" alt="" onerror="var p=this.parentNode;p.classList.remove(\'hat\');p.textContent=\'' + leer + '\'"></div>';
     if (freigabeModus() && ed()) return '<button class="platz knopf2" type="button" data-akt="bild">Bild erstellen lassen</button>';
     return '<div class="platz">' + leer + "</div>";
+  }
+  /* Bildvorschläge (Yannis 08.12.2026): „Bild erstellen lassen“ legt einen Auftrag an (SP.bildAnfordern), der Mac erzeugt 2 Bilder
+     (werkzeug/bild_vorschlaege.py). Bis sie da sind, fragt der Editor alle 8 Sekunden nach. Dann blättert man mit den Pfeilen,
+     „Dieses Bild nehmen“ setzt es als Bild der Einreichung, „Freigeben“ bringt die Idee damit online. */
+  var bildA = null, bildI = 0, bildZeit = null;
+  function bildPlatz() {
+    var a = bildA, v = a.vorschlaege || [];
+    if (a.status === "wartet" || a.status === "laeuft")
+      return '<div class="platz bv-warten" role="status"><span><span class="bv-kreis" aria-hidden="true"></span>Zwei Bildvorschläge entstehen.<small>Das dauert ein paar Minuten. Du kannst so lange weiterprüfen.</small></span></div>';
+    if (a.status === "fehler" || !v.length)
+      return '<div class="platz bv-warten"><span>Die Bilder konnten nicht entstehen.' + (a.meldung ? "<small>" + esc(a.meldung) + "</small>" : "") +
+        '<button class="btn" type="button" data-akt="bild">Noch mal versuchen</button></span></div>';
+    bildI = Math.max(0, Math.min(bildI, v.length - 1));
+    var x = v[bildI], gewaehlt = zeile && zeile.bild === x.name;
+    var pf = function (r, l) { return '<button class="bv-pfeil bv-' + r + '" type="button" data-akt="bildblatt:' + (r === "vor" ? -1 : 1) + '" aria-label="' + l + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (r === "vor" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6") + '"/></svg></button>'; };
+    return '<div class="platz hat bv" role="group" aria-roledescription="Bildauswahl" aria-label="Bildvorschlag ' + (bildI + 1) + " von " + v.length + '">' +
+      '<img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + (x.art ? ", " + esc(x.art) : "") + '">' +
+      (v.length > 1 ? pf("vor", "Voriger Vorschlag") + pf("nach", "Nächster Vorschlag") : "") +
+      '<span class="bv-zahl">' + (bildI + 1) + " von " + v.length + '</span><span class="bv-leiste">' +
+      (gewaehlt ? '<span class="bv-ok">' + I(L.ok) + "Gewählt</span>" : '<button class="btn bv-nehmen" type="button" data-akt="bildnehmen">Dieses Bild nehmen</button>') +
+      '<button class="bv-neu" type="button" data-akt="bild">Neue Vorschläge</button></span></div>';
+  }
+  function bildLaden() {
+    clearTimeout(bildZeit);
+    if (!freigabeModus() || !SP || !SP.bildAuftrag || !zeile) return;
+    var id = zeile.id;
+    SP.bildAuftrag(id).then(function (a) {
+      if (!zeile || zeile.id !== id) return;
+      var vorher = bildA && bildA.status;
+      bildA = a || null;
+      if (a && (a.status === "wartet" || a.status === "laeuft")) bildZeit = setTimeout(bildLaden, 8000);
+      else if (a && vorher && vorher !== a.status) { bildI = 0; toast(a.status === "fertig" ? "Die Bildvorschläge sind da." : "Die Bilder konnten nicht entstehen."); }
+      if (a && (a.status !== vorher)) zeigen();
+    }, function () { bildZeit = setTimeout(bildLaden, 20000); });
+  }
+  function bildAnfordern() {
+    if (!SP || !SP.bildAnfordern || !zeile) { toast("Bildvorschläge gibt es hier gerade nicht."); return; }
+    bildA = { status: "wartet", vorschlaege: [] }; zeigen();
+    SP.bildAnfordern(zeile.id).then(function () { bildZeit = setTimeout(bildLaden, 8000); }, function (e) { bildA = null; zeigen(); fehlschlag(e); });
+  }
+  function bildNehmen() {
+    var x = bildA && bildA.vorschlaege[bildI]; if (!x || !zeile) return;
+    SP.bildWaehlen(zeile.id, x.name).then(function () { zeile.bild = x.name; zeigen(); toast("Bild gewählt"); }, fehlschlag);
   }
   function zeigen(fokus) {
     var p = $("#pruef"), tp = d ? tippPos(d) : 0, tippHtml = d && d.tipp != null && (ed() || d.tipp) ? '<li class="tipp">' + I(L.birne) + '<span class="vers">Tipp</span>' + X("deltipp", "Tipp entfernen") +
@@ -3389,7 +3468,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     h.classList.toggle("leise", gesperrt() && !freigabeModus());
     $("#undo").hidden = gesperrt();
     if (nurLesen()) h.hidden = true;
-    else if (freigabeModus()) h.textContent = "Freigeben";
+    else if (freigabeModus()) h.textContent = "Fertigstellen";
     else if (gesperrt()) h.textContent = "Zurückziehen";
     else if (st === "online") h.textContent = "Änderung einreichen";
     else h.textContent = "Einreichen";
@@ -3955,7 +4034,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (e.target.closest("[data-pr]")) { fertigerPromptZeigen(); return; }
     var b = e.target.closest("[data-akt]"); if (!b) return;
     var t = b.dataset.akt.split(":"), a = t[0], i = +t[1];
-    if (a === "bild") { toast("Bildvorschläge sind noch nicht angeschlossen. Das Bild kommt vorerst von Hand dazu."); return; }
+    if (a === "bild") { bildAnfordern(); return; }
+    if (a === "bildnehmen") { bildNehmen(); return; }
+    if (a === "bildblatt") { var nv = bildA && bildA.vorschlaege.length || 1; bildI = (bildI + i + nv) % nv; zeigen(); var bp = V.querySelector('[data-akt="bildblatt:' + i + '"]'); if (bp) bp.focus(); return; }
     if (!ed()) return;
     merk();
     if (a === "addz") { d.zutaten.push({ n: "", u: "", k: "" }); zeigen("zutaten." + (d.zutaten.length - 1) + ".n"); }
@@ -4077,6 +4158,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       if (gesperrt()) modus = "view";
       $("#mEdit").setAttribute("aria-pressed", String(modus === "edit")); $("#mView").setAttribute("aria-pressed", String(modus === "view"));
       if (z) stufe = 2; else stufeLaden();
+      bildA = null; bildI = 0; bildLaden();
       zeigen(); weg(); nachherWeiter(nach, weiter);
     }, function (e) {
       if (mein !== lauf) return;
@@ -4169,6 +4251,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function zuruecksetzen() {
     clearTimeout(speichernZeit);
     d = null; zeile = null; rolle = "gast"; modus = "edit"; hist = []; vorher = null; geaendert = { n: 0, weg: 0 }; schmutzig = false;
+    clearTimeout(bildZeit); bildA = null; bildI = 0;
     $("#feld").value = ""; $("#ein").value = ""; $("#meld").hidden = true; $("#fehlt").hidden = true;
     var a = $("#adresse"); a.value = ""; delete a.dataset.selbst;
     hinweis(""); $("#haupt").hidden = false; stufe = 1;
