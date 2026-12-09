@@ -1036,8 +1036,10 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     MBE.live = a === "admin" ? [
       { id: "l1", t: "Fotos vom Handy sortieren", von: "Malin", thema: "Am Arbeitsplatz", adr: "#", seit: "2026-11-20T10:00:00Z", auf: 910, a7: 120, a30: 455, fav: 64, sterne: 4.8, bew: 23, kom: 9 },
       { id: "l2", t: "Downloads-Ordner automatisch aufräumen", von: "Yannis K.", thema: "Am Arbeitsplatz", adr: "#", seit: "2026-12-01T10:00:00Z", auf: 340, a7: 48, a30: 212, fav: 37, sterne: 4.6, bew: 12, kom: 5, aend: true },
-      { id: "l3", t: "Jobsuche und Bewerbungen automatisieren", von: "Yannis K.", thema: "Jobsuche", adr: "#", seit: "2026-12-08T10:00:00Z", auf: 40, a7: 40, a30: 40, fav: 3, sterne: 0, bew: 0, kom: 1 }
+      { id: "l3", t: "Jobsuche und Bewerbungen automatisieren", von: "Yannis K.", thema: "Jobsuche", adr: "#", seit: "2026-12-08T10:00:00Z", auf: 40, a7: 40, a30: 40, fav: 3, sterne: 0, bew: 0, kom: 1 },
+      { id: "l4", t: "Unverständliche Schreiben verstehen", von: "Malin", thema: "Behörden", adr: "#", seit: new Date(Date.now() - 6e4).toISOString(), frei: new Date(Date.now() - 6e4).toISOString(), erst: true, auf: 0, a7: 0, a30: 0, fav: 0, sterne: 0, bew: 0, kom: 0 }
     ] : [];
+    MBE.liveGang = a === "admin" ? ["l4"] : [];
     MBE.nutzer = a === "admin" ? [
       { id: "n1", name: "Malin", mail: "malin@beispiel.de", weg: "email", seit: "2026-11-18T09:00:00Z", zuletzt: "2026-12-08T18:00:00Z", ok: true, online: 2, wartet: 0, ent: 1, kom: 4, bew: 6, fav: 12, samm: 2 },
       { id: "n2", name: "Deniz", mail: "deniz@beispiel.de", weg: "google", seit: "2026-12-02T12:00:00Z", zuletzt: "2026-12-09T07:00:00Z", ok: true, online: 0, wartet: 1, ent: 0, kom: 9, bew: 3, fav: 5, samm: 0 },
@@ -1152,6 +1154,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     /* Live-Ideen (Yannis 09.12.2026, werkzeug/supabase/live-ideen-admin.sql): nur Admin. */
     adminBearbeiten: function (id) { return rpc("admin_bearbeiten", { p_id: id }); },
     adminOffline: function (id) { return rpc("admin_offline", { p_id: id }); },
+    adminZurueckholen: function (id) { return rpc("admin_zurueckholen", { p_id: id }); },
     freigeben: function (id, adresse, bild) { return rpc("freigeben", { p_id: id, p_adresse: adresse || null, p_bild: bild || null }); },
     /* Bildvorschläge (werkzeug/supabase/bild-vorschlaege.sql): nur Admin. Fehlt die Tabelle noch, gibt es keinen Auftrag. */
     /* Mit Notiz (Yannis 09.12.2026, bild-notiz.sql): Die nächsten Vorschläge passen das gewählte Motiv (basis) nach der Notiz an. */
@@ -1218,7 +1221,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       var seit30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), seit7 = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
       var leer = Promise.resolve([]);
       var offeneId = function () { var m = /^#freigabe\/([0-9a-f-]{36})/.exec(location.hash); return m ? m[1] : null; };
-      /* Reinschauen ohne Ändern (Yannis 09.12.2026, ohne-aenderung.sql): Ideen, an denen nach „Bearbeiten“ nichts geändert wurde, sind wieder einfach online. */
+      /* Reinschauen ohne Ändern (Yannis 09.12.2026, freigabe-kontrolle.sql): Ideen, an denen nach „Bearbeiten“ nichts geändert wurde, sind wieder einfach online. */
       var auf = admin ? frage(token, "/rest/v1/rpc/admin_ohne_aenderung", { p_ausser: offeneId() }).catch(function () { return 0; }) : leer;
       return Promise.all([
         admin ? auf.then(function () { return frage(token, "/rest/v1/einreichungen?select=id,titel,status,autor,eingereicht_am,papierkorb_seit,adresse,bild,fassung_neu&status=in.(wartet,aenderung)&order=eingereicht_am.asc"); }) : leer,
@@ -1229,7 +1232,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         adressen.length ? frage(token, "/rest/v1/merk_zahlen?select=rezept,anzahl&rezept=in." + encodeURIComponent(liste(adressen))) : leer,
         /* Live-Ideen (Yannis 09.12.2026): alle Ideen, die online sind, mit allen Zahlen. Fehlt etwas, bleibt die Tabelle leer. */
         admin ? auf.then(function () { return Promise.all([
-          frage(token, "/rest/v1/einreichungen?select=id,titel,autor,adresse,status,online_seit,bild,thema:fassung_online->>thema&status=in.(online,aenderung)&adresse=not.is.null&order=online_seit.desc"),
+          frage(token, "/rest/v1/einreichungen?select=id,titel,autor,adresse,status,online_seit,geaendert_am,bild,thema:fassung_online->>thema&status=in.(online,aenderung)&adresse=not.is.null&order=online_seit.desc"),
           frage(token, "/rest/v1/rezept_zahlen?select=rezept,anzahl,schnitt,kommentare"),
           frage(token, "/rest/v1/aufrufe?select=rezept,tag,anzahl"),
           frage(token, "/rest/v1/merk_zahlen?select=rezept,anzahl")
@@ -1279,7 +1282,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
           MBE.live = r2[6][0].map(function (x) {
             var z = lz[x.adresse] || {}, a = la[x.adresse] || {};
             return { id: x.id, t: x.titel || "Ohne Titel", von: x.autor || "", thema: x.thema || "", adr: B + "/idee/" + x.adresse, bild: MBE.bildAdresse(x.bild),
-              seit: x.online_seit || "", aend: x.status === "aenderung", auf: a.alle || 0, a7: a.a7 || 0, a30: a.a30 || 0, fav: lm[x.adresse] || 0,
+              seit: x.online_seit || "", aend: x.status === "aenderung", frei: x.geaendert_am || "",
+              erst: !!(x.online_seit && x.geaendert_am && Math.abs(new Date(x.geaendert_am) - new Date(x.online_seit)) < 5000), auf: a.alle || 0, a7: a.a7 || 0, a30: a.a30 || 0, fav: lm[x.adresse] || 0,
               sterne: Number(z.schnitt) || 0, bew: z.anzahl || 0, kom: z.kommentare || 0 };
           });
         }
@@ -1295,9 +1299,35 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         MBE.rolle = admin ? "admin" : MBE.eigene.length ? "creator" : null;
         adminMerken(uid, admin);
         fertig();
+        if (admin) liveGangPruefen(nr);
       });
     }).catch(function () { /* Tabellen noch nicht da oder kein Netz: bleibt leer wie bisher */ fertig(); });
   }
+  /* Wird live gestellt (Yannis 09.12.2026): Eine Idee, die in den letzten Stunden freigegeben wurde, bleibt in der Freigabe,
+     bis ihre Seite wirklich den neuen Stand hat. Woran man das sieht: Die Seite gibt es, und sie ist nach der Freigabe
+     hochgeladen (Last-Modified). Bis dahin fragt Mein Bereich alle 30 Sekunden nach. */
+  MBE.liveGang = [];
+  var liveGangZeit = null;
+  function liveGangPruefen(n) {
+    clearTimeout(liveGangZeit);
+    var grenze = Date.now() - 3 * 36e5;
+    var kand = (MBE.live || []).filter(function (x) { return !x.aend && x.frei && new Date(x.frei) > grenze; });
+    if (!kand.length || !window.fetch) { if (MBE.liveGang.length) { MBE.liveGang = []; fertigNeu(n); } return; }
+    Promise.all(kand.map(function (x) {
+      return fetch(x.adr + "?stand=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (r) {
+        if (!r.ok) return x.id;
+        var lm = r.headers.get("last-modified");
+        return lm && new Date(lm) < new Date(x.frei) ? x.id : null;
+      }, function () { return null; });
+    })).then(function (ids) {
+      if (n !== ladeNr) return;
+      var neu = ids.filter(Boolean), vorher = MBE.liveGang.join();
+      MBE.liveGang = neu;
+      if (neu.join() !== vorher) fertigNeu(n);
+      if (neu.length) liveGangZeit = setTimeout(function () { liveGangPruefen(n); }, 30000);
+    });
+  }
+  function fertigNeu(n) { if (n === ladeNr && window.MB && MB.zeichne) MB.zeichne(); }
   /* Nachricht gelesen / ungelesen: sofort hier, dann im Speicher. Klappt das Speichern nicht, gilt wieder der alte Stand. */
   function postZahl() {
     try { window.dispatchEvent(new CustomEvent("ki-postfach", { detail: MBE.nachrichten.filter(function (y) { return !y.gelesen; }).length })); } catch (e) { /* bleibt */ }
