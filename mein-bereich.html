@@ -1122,6 +1122,12 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ea .ea-live tbody tr:hover > * { background: rgb(60 45 30 / .03); }
 .ea .ea-live-tun { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
 .ea .ea-live-tun .g-link { min-height: 32px; font-size: 14px; font-weight: 600; }
+.ea .ea-allein-nutzer .ea-summen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 599px) { .ea .ea-allein-nutzer .ea-summen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ea .ea-nutzer { min-width: 680px; }
+.ea .ea-dazu-z { display: block; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.ea .ea-nutzer th[scope="row"] small + small { margin-top: 0; }
+.ea .ea-null { color: var(--ink-soft); opacity: .5; }
 
 /* Editor „Deine Idee teilen“ (src/pages/einreichen.astro). Die Vorschau sieht aus wie die Rezeptseite
    (Werte aus src/pages/rezepte/[slug].astro), dazu die Bausteine des Editors aus dem Prototyp vom 03.12.2026.
@@ -2003,7 +2009,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   }
   function leeren() {
     MBE.beispiel = false; MBE.vorschau = null; MBE.rolle = null;
-    MBE.eigene = []; MBE.freigabe = []; MBE.papierkorb = []; MBE.ereignisse = []; MBE.nachricht = null; MBE.nachrichten = []; MBE.live = [];
+    MBE.eigene = []; MBE.freigabe = []; MBE.papierkorb = []; MBE.ereignisse = []; MBE.nachricht = null; MBE.nachrichten = []; MBE.live = []; MBE.nutzer = [];
     MBE.letzterBesuch = BESUCH;
   }
   MBE.laden = function () {
@@ -2022,6 +2028,11 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       { id: "l1", t: "Fotos vom Handy sortieren", von: "Malin", thema: "Am Arbeitsplatz", adr: "#", seit: "2026-11-20T10:00:00Z", auf: 910, a7: 120, a30: 455, fav: 64, sterne: 4.8, bew: 23, kom: 9 },
       { id: "l2", t: "Downloads-Ordner automatisch aufräumen", von: "Yannis K.", thema: "Am Arbeitsplatz", adr: "#", seit: "2026-12-01T10:00:00Z", auf: 340, a7: 48, a30: 212, fav: 37, sterne: 4.6, bew: 12, kom: 5, aend: true },
       { id: "l3", t: "Jobsuche und Bewerbungen automatisieren", von: "Yannis K.", thema: "Jobsuche", adr: "#", seit: "2026-12-08T10:00:00Z", auf: 40, a7: 40, a30: 40, fav: 3, sterne: 0, bew: 0, kom: 1 }
+    ] : [];
+    MBE.nutzer = a === "admin" ? [
+      { id: "n1", name: "Malin", mail: "malin@beispiel.de", weg: "email", seit: "2026-11-18T09:00:00Z", zuletzt: "2026-12-08T18:00:00Z", ok: true, online: 2, wartet: 0, ent: 1, kom: 4, bew: 6, fav: 12, samm: 2 },
+      { id: "n2", name: "Deniz", mail: "deniz@beispiel.de", weg: "google", seit: "2026-12-02T12:00:00Z", zuletzt: "2026-12-09T07:00:00Z", ok: true, online: 0, wartet: 1, ent: 0, kom: 9, bew: 3, fav: 5, samm: 0 },
+      { id: "n3", name: "", mail: "jana@beispiel.de", weg: "email", seit: "2026-12-08T20:00:00Z", zuletzt: "", ok: false, online: 0, wartet: 0, ent: 0, kom: 0, bew: 0, fav: 0, samm: 0 }
     ] : [];
     MBE.ereignisse = mit ? EREIGNISSE.slice() : [];
     MBE.nachricht = mit ? NACHRICHT : NACHRICHT_OHNE;
@@ -2209,7 +2220,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
           frage(token, "/rest/v1/rezept_zahlen?select=rezept,anzahl,schnitt,kommentare"),
           frage(token, "/rest/v1/aufrufe?select=rezept,tag,anzahl"),
           frage(token, "/rest/v1/merk_zahlen?select=rezept,anzahl")
-        ]).catch(function () { return [[], [], [], []]; }) : leer
+        ]).catch(function () { return [[], [], [], []]; }) : leer,
+        /* Nutzer (Yannis 09.12.2026, werkzeug/supabase/nutzer-admin.sql): fehlt die Funktion noch, bleibt die Tabelle leer. */
+        admin ? frage(token, "/rest/v1/rpc/admin_nutzer", {}).catch(function () { return []; }) : leer
         /* Neuigkeiten: lädt und merkt sich jetzt die Glocke in der Kopfzeile (src/lib/glocke.js, window.KIGlocke). */
       ]).then(function (r2) {
         if (nr !== ladeNr || MBE.beispiel) return;
@@ -2257,6 +2270,10 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
               sterne: Number(z.schnitt) || 0, bew: z.anzahl || 0, kom: z.kommentare || 0 };
           });
         }
+        MBE.nutzer = (admin && Array.isArray(r2[7]) ? r2[7] : []).map(function (x) {
+          return { id: x.id, name: x.name || "", mail: x.email || "", weg: x.weg || "email", seit: x.registriert || "", zuletzt: x.zuletzt || "", ok: !!x.bestaetigt,
+            online: x.online || 0, wartet: x.wartet || 0, ent: x.entwuerfe || 0, kom: x.kommentare || 0, bew: x.bewertungen || 0, fav: x.gespeichert || 0, samm: x.sammlungen || 0 };
+        });
         MBE.ereignisse = [];
         if (window.KIGlocke && window.KIGlocke.laden) window.KIGlocke.laden(true);
         MBE.nachrichten = (r2[1] || []).map(function (x) {
@@ -4369,13 +4386,13 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
 
   /* ---------- Bereiche (Yannis, 03.12.2026): immer genau einer sichtbar, die Adresse merkt ihn ---------- */
   var ANSICHT = { "": "start", uebersicht: "start", gespeichert: "gespeichert", neu: "start", angesehen: "angesehen", artikel: "artikel", wissen: "artikel",
-    freigabe: "freigabe", "live-ideen": "live", nachrichten: "nachrichten", "eigene-ideen": "eigene", "meine-ideen": "eigene", "deine-ideen": "eigene", konto: "konto",
+    freigabe: "freigabe", "live-ideen": "live", nutzer: "nutzer", nachrichten: "nachrichten", "eigene-ideen": "eigene", "meine-ideen": "eigene", "deine-ideen": "eigene", konto: "konto",
     benachrichtigungen: "benachrichtigungen", neuigkeiten: "benachrichtigungen" };
-  var ADRESSE = { start: "uebersicht", gespeichert: "gespeichert", angesehen: "angesehen", artikel: "artikel", freigabe: "freigabe", live: "live-ideen", nachrichten: "nachrichten", eigene: "eigene-ideen", konto: "konto", benachrichtigungen: "benachrichtigungen" };
+  var ADRESSE = { start: "uebersicht", gespeichert: "gespeichert", angesehen: "angesehen", artikel: "artikel", freigabe: "freigabe", live: "live-ideen", nutzer: "nutzer", nachrichten: "nachrichten", eigene: "eigene-ideen", konto: "konto", benachrichtigungen: "benachrichtigungen" };
   var TITEL = { start: "Übersicht", gespeichert: "Gespeicherte Ideen", angesehen: "Zuletzt angesehen", artikel: "Gemerkte Artikel",
-    freigabe: "Freigabe", live: "Live-Ideen", nachrichten: "Nachrichten", eigene: "Meine Ideen", konto: "Konto", benachrichtigungen: "Benachrichtigungen" };
+    freigabe: "Freigabe", live: "Live-Ideen", nutzer: "Nutzer", nachrichten: "Nachrichten", eigene: "Meine Ideen", konto: "Konto", benachrichtigungen: "Benachrichtigungen" };
   /* Gruppen und Symbole der Navigation (Yannis 08.12.2026, 16:16: Handy A, Computer C; Vorbild Airbnb, Instagram, YouTube). */
-  var GRUPPE = { gespeichert: "Ideen", eigene: "Ideen", angesehen: "Lesen", artikel: "Lesen", freigabe: "Admin", live: "Admin", nachrichten: "Admin" };
+  var GRUPPE = { gespeichert: "Ideen", eigene: "Ideen", angesehen: "Lesen", artikel: "Lesen", freigabe: "Admin", live: "Admin", nutzer: "Admin", nachrichten: "Admin" };
   var SYMBOL = {
     start: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
     benachrichtigungen: '<path d="M10.3 21a2 2 0 0 0 3.4 0"/><path d="M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.4 6-2.7 7.3"/>',
@@ -4385,6 +4402,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     artikel: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
     freigabe: '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
     live: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+    nutzer: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
     nachrichten: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/>',
     konto: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     rechts: '<path d="m9 18 6-6-6-6"/>', links: '<path d="m15 18-6-6 6-6"/>'
@@ -4641,6 +4659,48 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         '<div class="ea-live-rahmen"><table class="ea-live"><thead><tr>' + kopf + "</tr></thead><tbody>" + liveSortiert().map(liveZeile).join("") + "</tbody></table></div>" +
         '<p class="ea-ein-leer" data-live-leer' + (l.some(liveSichtbar) ? " hidden" : "") + ">Keine Idee passt zu deiner Suche.</p>" : ""));
   }
+  /* ---------- Nutzer (Yannis 09.12.2026): wer sich registriert hat und was jedes Konto beiträgt, als Tabelle wie die Live-Ideen.
+     Zahlen aus admin_nutzer() (werkzeug/supabase/nutzer-admin.sql). Suche filtert ohne Neuzeichnen. ---------- */
+  var nutzerSort = { k: "seit", ab: true }, nutzerSuche = "";
+  var NUTZER_SP = [["name", "Nutzer"], ["seit", "Registriert"], ["zuletzt", "Zuletzt da"], ["online", "Ideen online"],
+    ["kom", "Kommentare"], ["bew", "Bewertungen"], ["fav", "Gespeichert"]];
+  function kurzDatum(iso) { return iso ? new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" }) : "–"; }
+  function nutzerZeile(x) {
+    var such = (x.name + " " + x.mail).toLowerCase();
+    return '<tr data-nutzer-zeile data-such="' + esc(such) + '"' + (!nutzerSuche || such.indexOf(nutzerSuche) > -1 ? "" : " hidden") + ">" +
+      '<th scope="row">' + esc(x.name || "Ohne Namen") + "<small>" + esc(x.mail) + "</small><small>" + (x.weg === "google" ? "Mit Google" : "Mit E-Mail") +
+      (x.ok ? "" : ' <span class="ea-st ea-st-wartet">Nicht bestätigt</span>') + "</small></th>" +
+      '<td>' + kurzDatum(x.seit) + "</td><td>" + kurzDatum(x.zuletzt) + "</td>" +
+      ["online", "kom", "bew", "fav"].map(function (k) {
+        var dazu = k === "online" ? [x.wartet ? x.wartet + " wartet" : "", x.ent ? MB.anzahl(x.ent, "Entwurf", "Entwürfe") : ""].filter(Boolean).join(", ") : "";
+        return "<td>" + (x[k] ? zahl(x[k]) : '<span class="ea-null">0</span>') + (dazu ? "<small class=\"ea-dazu-z\">" + esc(dazu) + "</small>" : "") + "</td>";
+      }).join("") + "</tr>";
+  }
+  function fachNutzer() {
+    if (E().rolle !== "admin") return "";
+    var l = E().nutzer || [], woche = Date.now() - 7 * 864e5;
+    var neu = l.filter(function (x) { return x.seit && Date.parse(x.seit) >= woche; }).length;
+    var mitIdeen = l.filter(function (x) { return x.online || x.wartet; }).length, offen = l.filter(function (x) { return !x.ok; }).length;
+    var aktiv = l.filter(function (x) { return x.kom || x.bew; }).length;
+    var k = nutzerSort.k, ab = nutzerSort.ab ? -1 : 1;
+    var sortiert = l.slice().sort(function (a, b) {
+      var x = a[k], y = b[k];
+      if (typeof x === "string") return ab * (k === "name" ? (x || "~").localeCompare(y || "~", "de") : (x || "").localeCompare(y || ""));
+      return ab * ((x || 0) - (y || 0)) || (b.seit || "").localeCompare(a.seit || "");
+    });
+    var kopf = NUTZER_SP.map(function (sp) {
+      var an = nutzerSort.k === sp[0];
+      return '<th scope="col"' + (an ? ' aria-sort="' + (nutzerSort.ab ? "descending" : "ascending") + '"' : "") + '><button type="button" data-nutzer-sort="' + sp[0] + '" data-fokus="nutzer-sort-' + sp[0] + '">' +
+        sp[1] + '<span class="ea-live-pfeil" aria-hidden="true">' + (an ? (nutzerSort.ab ? "↓" : "↑") : "") + "</span></button></th>";
+    }).join("");
+    return bereich("nutzer", "Nutzer", l.length ? String(l.length) : "",
+      '<div class="ea-ein-kopf"><p>' + (l.length ? MB.anzahl(l.length, "Konto", "Konten") + " sind registriert." : "Die Nutzerliste ist noch nicht eingerichtet.") + '</p><span class="ea-marke">Siehst nur du</span></div>' +
+      (l.length ? '<div class="ea-summen"><p><b>' + zahl(neu) + "</b><span>Neu in 7 Tagen</span></p><p><b>" + zahl(mitIdeen) + "</b><span>Mit geteilten Ideen</span></p>" +
+        "<p><b>" + zahl(aktiv) + "</b><span>Kommentieren oder bewerten</span></p><p><b>" + zahl(offen) + "</b><span>Nicht bestätigt</span></p></div>" +
+        '<div class="ea-live-filter"><label><span class="nur-vorleser">Suchen</span><input type="search" data-nutzer-suche placeholder="Name oder E-Mail suchen" value="' + esc(nutzerSuche) + '"></label></div>' +
+        '<div class="ea-live-rahmen"><table class="ea-live ea-nutzer"><thead><tr>' + kopf + "</tr></thead><tbody>" + sortiert.map(nutzerZeile).join("") + "</tbody></table></div>" +
+        '<p class="ea-ein-leer" data-nutzer-leer hidden>Kein Konto passt zu deiner Suche.</p>' : ""));
+  }
   function liveTun(art, id) {
     var x = (E().live || []).filter(function (y) { return y.id === id; })[0], sp = window.MBE && window.MBE.speicher;
     if (!x) return;
@@ -4722,7 +4782,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function ansichten() {
     /* Reihenfolge (Yannis, 07.12.2026): „Meine Ideen“ direkt unter „Gespeicherte Ideen“, jedes angemeldete Konto, auch ohne eigene Ideen. */
     var l = ["start", "benachrichtigungen", "gespeichert", "eigene", "angesehen", "artikel"];
-    if (E().rolle === "admin") l.push("freigabe", "live", "nachrichten");   /* Nachrichten (Yannis 08.12.2026, 15:16): heute nur der Admin, später alle */
+    if (E().rolle === "admin") l.push("freigabe", "live", "nutzer", "nachrichten");   /* Nachrichten (Yannis 08.12.2026, 15:16): heute nur der Admin, später alle */
     return l.concat(["konto"]);
   }
   function navZahl(v) {
@@ -4818,6 +4878,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (v === "freigabe") return fachFreigabe();
     if (v === "nachrichten") return fachNachrichten();
     if (v === "live") return fachLive();
+    if (v === "nutzer") return fachNutzer();
     if (v === "benachrichtigungen") return fachBenachrichtigungen();
     if (v === "eigene") return fachEigene();
     return fachKonto();
@@ -4941,6 +5002,12 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (!w || !t || !w.contains(t)) return;
     if (t.matches("[data-live-suche]")) { liveSuche = t.value.trim().toLowerCase(); liveFiltern(w); }
     if (t.matches("[data-live-thema]")) { liveThema = t.value; liveFiltern(w); }
+    if (t.matches("[data-nutzer-suche]")) {
+      nutzerSuche = t.value.trim().toLowerCase();
+      var n = 0;
+      w.querySelectorAll("[data-nutzer-zeile]").forEach(function (z) { var an = !nutzerSuche || z.getAttribute("data-such").indexOf(nutzerSuche) > -1; z.hidden = !an; if (an) n++; });
+      var leer = w.querySelector("[data-nutzer-leer]"); if (leer) leer.hidden = n > 0;
+    }
   });
   /* ---------- Eigene Klicks ---------- */
   document.addEventListener("click", function (e) {
@@ -4958,6 +5025,11 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       var lk = el.getAttribute("data-live-sort");
       liveSort = liveSort.k === lk ? { k: lk, ab: !liveSort.ab } : { k: lk, ab: lk !== "t" };
       MB.zeichne(); fokus(w.querySelector('[data-fokus="live-sort-' + lk + '"]')); return;
+    }
+    if ((el = t.closest("[data-nutzer-sort]"))) {
+      var nk = el.getAttribute("data-nutzer-sort");
+      nutzerSort = nutzerSort.k === nk ? { k: nk, ab: !nutzerSort.ab } : { k: nk, ab: nk !== "name" };
+      MB.zeichne(); fokus(w.querySelector('[data-fokus="nutzer-sort-' + nk + '"]')); return;
     }
     if ((el = t.closest("[data-live]"))) { liveTun(el.getAttribute("data-live"), el.getAttribute("data-eid")); return; }
     if ((el = t.closest("[data-ein]"))) { einreichung(el.getAttribute("data-ein"), el.getAttribute("data-eid")); return; }

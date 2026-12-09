@@ -1003,7 +1003,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   }
   function leeren() {
     MBE.beispiel = false; MBE.vorschau = null; MBE.rolle = null;
-    MBE.eigene = []; MBE.freigabe = []; MBE.papierkorb = []; MBE.ereignisse = []; MBE.nachricht = null; MBE.nachrichten = []; MBE.live = [];
+    MBE.eigene = []; MBE.freigabe = []; MBE.papierkorb = []; MBE.ereignisse = []; MBE.nachricht = null; MBE.nachrichten = []; MBE.live = []; MBE.nutzer = [];
     MBE.letzterBesuch = BESUCH;
   }
   MBE.laden = function () {
@@ -1022,6 +1022,11 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       { id: "l1", t: "Fotos vom Handy sortieren", von: "Malin", thema: "Am Arbeitsplatz", adr: "#", seit: "2026-11-20T10:00:00Z", auf: 910, a7: 120, a30: 455, fav: 64, sterne: 4.8, bew: 23, kom: 9 },
       { id: "l2", t: "Downloads-Ordner automatisch aufräumen", von: "Yannis K.", thema: "Am Arbeitsplatz", adr: "#", seit: "2026-12-01T10:00:00Z", auf: 340, a7: 48, a30: 212, fav: 37, sterne: 4.6, bew: 12, kom: 5, aend: true },
       { id: "l3", t: "Jobsuche und Bewerbungen automatisieren", von: "Yannis K.", thema: "Jobsuche", adr: "#", seit: "2026-12-08T10:00:00Z", auf: 40, a7: 40, a30: 40, fav: 3, sterne: 0, bew: 0, kom: 1 }
+    ] : [];
+    MBE.nutzer = a === "admin" ? [
+      { id: "n1", name: "Malin", mail: "malin@beispiel.de", weg: "email", seit: "2026-11-18T09:00:00Z", zuletzt: "2026-12-08T18:00:00Z", ok: true, online: 2, wartet: 0, ent: 1, kom: 4, bew: 6, fav: 12, samm: 2 },
+      { id: "n2", name: "Deniz", mail: "deniz@beispiel.de", weg: "google", seit: "2026-12-02T12:00:00Z", zuletzt: "2026-12-09T07:00:00Z", ok: true, online: 0, wartet: 1, ent: 0, kom: 9, bew: 3, fav: 5, samm: 0 },
+      { id: "n3", name: "", mail: "jana@beispiel.de", weg: "email", seit: "2026-12-08T20:00:00Z", zuletzt: "", ok: false, online: 0, wartet: 0, ent: 0, kom: 0, bew: 0, fav: 0, samm: 0 }
     ] : [];
     MBE.ereignisse = mit ? EREIGNISSE.slice() : [];
     MBE.nachricht = mit ? NACHRICHT : NACHRICHT_OHNE;
@@ -1209,7 +1214,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
           frage(token, "/rest/v1/rezept_zahlen?select=rezept,anzahl,schnitt,kommentare"),
           frage(token, "/rest/v1/aufrufe?select=rezept,tag,anzahl"),
           frage(token, "/rest/v1/merk_zahlen?select=rezept,anzahl")
-        ]).catch(function () { return [[], [], [], []]; }) : leer
+        ]).catch(function () { return [[], [], [], []]; }) : leer,
+        /* Nutzer (Yannis 09.12.2026, werkzeug/supabase/nutzer-admin.sql): fehlt die Funktion noch, bleibt die Tabelle leer. */
+        admin ? frage(token, "/rest/v1/rpc/admin_nutzer", {}).catch(function () { return []; }) : leer
         /* Neuigkeiten: lädt und merkt sich jetzt die Glocke in der Kopfzeile (src/lib/glocke.js, window.KIGlocke). */
       ]).then(function (r2) {
         if (nr !== ladeNr || MBE.beispiel) return;
@@ -1257,6 +1264,10 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
               sterne: Number(z.schnitt) || 0, bew: z.anzahl || 0, kom: z.kommentare || 0 };
           });
         }
+        MBE.nutzer = (admin && Array.isArray(r2[7]) ? r2[7] : []).map(function (x) {
+          return { id: x.id, name: x.name || "", mail: x.email || "", weg: x.weg || "email", seit: x.registriert || "", zuletzt: x.zuletzt || "", ok: !!x.bestaetigt,
+            online: x.online || 0, wartet: x.wartet || 0, ent: x.entwuerfe || 0, kom: x.kommentare || 0, bew: x.bewertungen || 0, fav: x.gespeichert || 0, samm: x.sammlungen || 0 };
+        });
         MBE.ereignisse = [];
         if (window.KIGlocke && window.KIGlocke.laden) window.KIGlocke.laden(true);
         MBE.nachrichten = (r2[1] || []).map(function (x) {
