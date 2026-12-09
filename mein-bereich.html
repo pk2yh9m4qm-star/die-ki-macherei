@@ -912,6 +912,14 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ea .ea-filter button[aria-pressed="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
 .ea .ea-ein-liste { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .ea .ea-ei { border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; }
+/* Ganze Kachel klickbar (Yannis 09.12.2026): Die Fläche des Titels liegt über der Kachel, Buttons und Statistiken liegen darüber. */
+.ea .ea-ei { position: relative; transition: background .15s, box-shadow .15s; }
+.ea .ea-ei .ea-ganz { all: unset; cursor: pointer; color: inherit; }
+.ea .ea-ei .ea-ganz::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.ea .ea-ei .ea-ganz:focus-visible { outline: none; }
+.ea .ea-ei:has(.ea-ganz:focus-visible) { outline: 3px solid #3b5a9a; outline-offset: 2px; }
+.ea .ea-ei-tun > *, .ea .ea-mehr { position: relative; z-index: 1; }
+@media (hover: hover) { .ea .ea-ei:has(.ea-ganz:hover) { background: #fff; box-shadow: 0 2px 8px -2px rgb(96 72 46 / .25); } .ea .ea-ei:has(.ea-ganz:hover) h3 .ea-ganz { text-decoration: underline; text-underline-offset: 3px; } }
 .ea .ea-ei-zeile { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 14px; }
 .ea .ea-ei-bild { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--inset); }
 .ea .ea-ei-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -4351,7 +4359,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       }).join("") + "</ul></div>" +
       ((x.k || []).length ? '<div><h4>Neueste Kommentare</h4><ul class="ea-komm">' + x.k.map(function (k) { return "<li><b>" + esc(k[0]) + "</b> " + esc(k[1]) + "</li>"; }).join("") + "</ul></div>" : "") + "</div>";
     return '<li class="ea-ei"><div class="ea-ei-zeile"><span class="ea-ei-bild">' + (x.bild ? '<img src="' + esc(x.bild) + '" alt="" width="72" height="72" loading="lazy" onerror="this.outerHTML=window.MB_BILD_LEER">' : BILD_LEER) + "</span><div>" +
-      "<h3>" + (on && x.adr ? '<a href="' + esc(x.adr) + '">' + titel + "</a>" : titel) + "</h3>" +
+      /* Ganze Kachel klickbar (Yannis 09.12.2026): Der Titel ist der Link, seine Fläche reicht über die Kachel (CSS .ea-ganz). */
+      "<h3>" + (on && x.adr ? '<a class="ea-ganz" href="' + esc(x.adr) + '">' + titel + "</a>"
+        : '<button class="ea-ganz" type="button" data-ein="' + (x.s === "entwurf" ? "bearbeiten" : "ansehen") + '" data-eid="' + x.id + '">' + titel + "</button>") + "</h3>" +
       '<span class="ea-st ea-st-' + x.s + '">' + STATUS[x.s] + "</span>" +
       (x.s !== "entwurf" ? kennzahlen(x) : "") +
       (x.info ? '<p class="ea-meta">' + esc(x.info) + "</p>" : "") + "</div></div>" +
@@ -4381,7 +4391,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     return bereich("freigabe", "Freigabe", l.length ? String(l.length) : "",
       '<div class="ea-ein-kopf"><p>' + (l.length ? MB.anzahl(l.length, "Einreichung wartet", "Einreichungen warten") + " auf dich." : "Gerade wartet nichts auf dich.") + '</p><span class="ea-marke">Siehst nur du</span></div>' +
       (l.length ? '<ul class="ea-ein-liste">' + l.map(function (x) {
-        return '<li class="ea-ei"><div class="ea-ei-zeile"><span class="ea-ei-bild">' + BILD_LEER + "</span><div><h3>" + esc(x.t) + "</h3>" +
+        return '<li class="ea-ei"><div class="ea-ei-zeile"><span class="ea-ei-bild">' + BILD_LEER + '</span><div><h3><button class="ea-ganz" type="button" data-ein="oeffnen" data-eid="' + x.id + '">' + esc(x.t) + "</button></h3>" +
           '<span class="ea-st ' + (x.art === "neu" ? "ea-st-wartet" : "ea-st-aend") + '">' + (x.art === "neu" ? "Neu" : "Änderung") + "</span>" +
           '<p class="ea-meta"><span>von ' + esc(x.von) + "</span><span>" + esc(x.info) + "</span></p></div></div>" +
           /* Freigeben direkt aus der Liste (Yannis 08.12.2026, 13:33): Hauptaktion als Pille, Bearbeiten und Löschen als Text. */
