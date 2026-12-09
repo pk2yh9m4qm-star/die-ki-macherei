@@ -1288,7 +1288,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
   .ein .seg button { padding: 0 11px; }
   .ein .leiste .btn { padding: 0 14px; }
 }
-@media (min-width: 900px) {
+@media (min-width: 960px) {   /* wie die Seite: erst ab 960 px ist die Spalte breit (darunter 480 px), sonst überlappen die vier Schritte (Fehler 09.12.) */
   .ein h1 { font: 600 48px/50px var(--f); }
   .ein h2 { font: 600 32px/36px var(--f); }
   .ein .frage { font: 600 32px/38px var(--f); }
@@ -1476,7 +1476,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
   .ein .st *, .ein .stift, .schnipsel i { animation: none !important; }
   .ein .szene, .ein .szene .ok { transition: none; }
 }
-@media (min-width: 900px) {
+@media (min-width: 960px) {   /* wie die Seite: erst ab 960 px ist die Spalte breit (darunter 480 px), sonst überlappen die vier Schritte (Fehler 09.12.) */
   .ein .frage.gross { font-size: 46px; line-height: 50px; }
   .ein .kopfmitte .anw { font: 500 20px/28px var(--f); max-width: 46ch; margin: 16px auto 0; }
   .ein .erk { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin: 48px 0 0; }
@@ -1489,7 +1489,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
   .ein .los { margin-top: 64px; }
   .ein .los > h2 { font: 600 32px/34px var(--f); margin-bottom: 10px; }
 }
-@media (min-width: 1100px) { .ein:not(.eingebettet) .erk { margin-left: -80px; margin-right: -80px; gap: 0 32px; } .ein .start a.btn { padding: 0 20px; } }
+@media (min-width: 960px) { .ein:not(.eingebettet) .erk { margin-left: -80px; margin-right: -80px; gap: 0 32px; } .ein .start a.btn { padding: 0 20px; } }
 
 /* Erfolg nach dem Einreichen (Yannis 04.12.2026): Haken wie nach Bewertung und Kommentar, ohne Konfetti. */
 .ein-fenster .geschafft { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 12px 4px 4px; outline: none; }
