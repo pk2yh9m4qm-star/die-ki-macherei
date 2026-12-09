@@ -1235,13 +1235,9 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ein .bv-pfeil svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .ein .bv-pfeil:hover { background: var(--white); }
 .ein .bv-vor { left: 12px; } .ein .bv-nach { right: 12px; }
-.ein .bv-leiste { position: absolute; left: 12px; right: 12px; bottom: 12px; pointer-events: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ein .bv-zahl, .ein .bv-ok { height: 32px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font: 600 14px/20px var(--f); background: rgb(255 255 255 / .88); color: var(--ink); }
+.ein .bv-zahl { height: 32px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font: 600 14px/20px var(--f); background: rgb(255 255 255 / .88); color: var(--ink); }
 .ein .bv-zahl { position: absolute; left: 12px; top: 12px; }
 .ein .bv-ok .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; }
-.ein .bv-leiste > * { pointer-events: auto; }
-.ein .bv-nehmen { height: 40px; }
-.ein .bv-neu { margin-left: auto; height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: rgb(255 255 255 / .88); font: 600 14px/20px var(--f); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .ein .eck { display: flex; flex-wrap: wrap; gap: 20px 24px; padding-top: 24px; }
 .ein .eck > div { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 8px; align-items: center; color: var(--muted); }
 .ein .eck svg { grid-row: span 2; }
@@ -1686,6 +1682,25 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ein .auchm label:hover { background: var(--inset); }
 .ein .auchm input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex: none; }
 .ein-fenster .katleer, .katleer { margin: 0 0 12px; font: 400 16px/24px var(--f); color: var(--soft); }
+
+/* Bildauswahl (Yannis 09.12.2026): Motiv frei, Wählen als runder Knopf oben rechts, Klick aufs Bild zeigt es groß, Notiz darunter. */
+.ein .bv-gross { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.ein .bv-gross img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ein .bv-wahl { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; padding: 0; background: rgb(255 255 255 / .88); box-shadow: var(--rl); color: var(--ink); cursor: pointer; }
+.ein .bv-wahl:hover { background: var(--white); }
+.ein .bv-wahl .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ein .bv-gewaehlt { background: var(--ink); color: var(--white); cursor: default; }
+.ein .bv-gewaehlt:hover { background: var(--ink); }
+.ein .bv-unter { order: 4; display: grid; gap: 8px; margin: 12px 0 4px; }
+.ein .bv-notiz { display: grid; gap: 4px; font: 600 14px/20px var(--f); color: var(--muted); }
+.ein .bv-notiz textarea { width: 100%; resize: vertical; min-height: 64px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); font: 400 16px/22px var(--f); }
+.ein .bv-neu { justify-self: start; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font: 600 14px/20px var(--f); color: var(--ink); cursor: pointer; }
+.ein .bv-neu:hover { border-color: var(--ink); }
+.bv-voll { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; display: grid; place-items: center; cursor: zoom-out; }
+.bv-voll::backdrop { background: rgb(20 16 12 / .88); }
+.bv-voll img { max-width: 96vw; max-height: 92vh; object-fit: contain; border-radius: 8px; }
+.bv-voll-zu { position: fixed; right: 16px; top: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgb(255 255 255 / .9); cursor: pointer; }
+.bv-voll-zu svg { width: 22px; height: 22px; fill: none; stroke: #23201c; stroke-width: 2.2; stroke-linecap: round; }
 </style> <div class="ea" id="regal"> <div data-platz="auftakt"><h1 class="auftakt"><b>Mein Bereich.</b> Deine Ideen an einem Ort.<small>&nbsp;</small></h1></div> <div class="ea-buehne" data-platz="inhalt"></div> <div data-platz="ende"></div> </div> <div id="mb-ablage" hidden> <div class="ea-konto ea-breit" id="r186-konto" data-bereich="konto"> <div data-r186-aus hidden></div> <div class="ea-konto" data-r186-an> <p class="ea-wer">Angemeldet mit <span data-mail></span><span data-name hidden></span></p> <ul class="ea-liste"> <li><button class="ea-zeile" type="button" data-r186-abmelden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"></path></svg><span>Abmelden</span></button></li> <li><button class="ea-zeile ea-schloss" type="button" data-konto-passwort>Passwort ändern</button></li> <li><button class="ea-zeile" type="button" data-r186-daten><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"></path></svg><span>Meine Daten herunterladen<small>Deine gemerkten Ideen als Datei.</small></span></button></li> </ul> <p class="ea-wer" data-konto-passwort-meldung hidden></p> <p class="ea-wer" data-r186-status role="status"></p> <button class="g-link ea-weg" type="button" data-r186-loeschen aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg>Konto löschen</button> </div> </div> </div> <dialog class="g-dialog" id="r186-loeschen" aria-labelledby="mb-loeschen-t"> <div class="g-dialog-in"> <h2 id="mb-loeschen-t" tabindex="-1">Konto löschen?</h2> <p data-loeschen-folgen>Damit werden dein Konto und deine E-Mail-Adresse gelöscht. Das lässt sich nicht rückgängig machen.</p> <div class="g-vorher"> <p>Vorher sichern? Deine Ideen gibt es als Datei.</p> <button class="knopf hell g-klein" type="button" data-mb-laden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"></path></svg>Meine Daten herunterladen</button> <p class="g-hilfe" data-mb-laden-status role="status"></p> </div> <ul class="g-wahl"><li><label for="mb-loeschen-ja"><input type="checkbox" id="mb-loeschen-ja"><span>Ich möchte mein Konto endgültig löschen</span></label></li></ul> <div class="g-tun g-paar"> <button class="g-link" type="button" data-abbrechen>Abbrechen</button> <button class="knopf hell g-warn" type="button" data-ja aria-disabled="true" aria-describedby="mb-loeschen-hinweis">Konto löschen</button> </div> <p class="g-hilfe" id="mb-loeschen-hinweis">Mit dem Häkchen kannst du dein Konto löschen.</p> <p class="g-fehler" data-meldung role="alert" hidden></p> </div> <button class="g-icon g-flach g-zu" type="button" data-abbrechen aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button> </dialog> <div class="ein eingebettet" id="ein-wurzel" hidden> <div class="hinweis" id="hinweis" role="status" hidden></div> <div id="teilen"> <div class="kopfmitte"> <h1 class="frage gross">Wann war KI für dich zuletzt überraschend hilfreich?</h1> <p class="anw">In 4 Schritten wird aus deiner Erfahrung eine Ideenseite, von der auch andere profitieren können.</p> </div> <ol class="weg erk" id="weg"> <li class="st s1" data-st="1"> <div class="szene"><div class="duo"><button class="blattknopf" type="button" id="blattknopf" aria-label="Prompt ansehen" aria-haspopup="dialog"><span class="blatt fragen"><b>PROMPT</b><u>Was hast du gemacht?</u><u>Womit?</u><u>Wie lange?</u></span></button><svg class="dpf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><span class="chatf" aria-hidden="true"><i class="k"></i><span class="q"><i></i><i></i><i></i></span><i class="e"></i></span></div><span class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div> <div class="inh"><h2><span class="snr" aria-hidden="true">1</span>Deine KI öffnen</h2> <p>Ein Klick öffnet ChatGPT oder Claude mit unserem Prompt. Der sagt deiner KI, was sie dich fragen soll.</p></div> </li> <li class="st s2" data-st="2"> <div class="szene" aria-hidden="true"><div class="blasen"><span class="bl du"><i></i></span><span class="bl ki"><i></i><i></i><i></i></span></div><span class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div> <div class="inh"><h2><span class="snr" aria-hidden="true">2</span>Mit deiner KI reden</h2> <p>Du erzählst, sie fragt nach. Am schnellsten geht’s, wenn du diktierst.</p></div> </li> <li class="st s3" data-st="3"> <div class="szene" aria-hidden="true"><span class="ablage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"></path></svg><i></i><i></i><i></i></span><span class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div> <div class="inh"><h2><span class="snr" aria-hidden="true">3</span>Idee-Entwurf einfügen</h2> <p>Am Ende gibt dir deine KI den Idee-Entwurf. Den kopierst du und fügst ihn hier ein.</p></div> </li> <li class="st ziel" data-st="4"> <div class="szene" aria-hidden="true"><span class="geist"><span class="b"></span><span class="z"><i class="t"></i><i></i><i></i><i></i></span></span><span class="stift"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"></path><path d="M14 6l3 3"></path></svg></span></div> <div class="inh"><h2><span class="snr" aria-hidden="true">4</span>Vorschau anpassen</h2> <p>Die siehst erst mal nur du. Ändern kannst du alles.</p></div> </li> </ol> <section class="los" id="los" aria-labelledby="lost"> <h2 id="lost">Jetzt loslegen</h2> <div class="start"> <a class="btn gross haupt" id="sGpt" target="_blank" rel="noopener" aria-label="Starte mit ChatGPT">ChatGPT</a> <a class="btn gross" id="sClaude" target="_blank" rel="noopener" aria-label="Starte mit Claude">Claude</a> </div> <button class="link lk44" type="button" id="pzeig" aria-haspopup="dialog">Prompt ansehen / kopieren</button> <div class="einbox" id="einbox"> <label for="ein">Idee-Entwurf einfügen</label> <textarea id="ein" spellcheck="false" placeholder="Idee-Entwurf hier einfügen" aria-describedby="meld"></textarea> <p class="meld" id="meld" role="alert" hidden></p> <button class="btn gross" type="button" id="einf">Einfügen</button> <button class="link lk44" type="button" id="bsp" hidden>Beispiel einfügen</button> <button class="link lk44" type="button" id="zurueckE" hidden>Zurück zu meinem Entwurf</button> </div> </section> </div> <div class="wegklein" id="wegklein" hidden> <button class="link lk44" type="button" id="nochmal">Anderen Idee-Entwurf einfügen</button> </div> <section id="seite" aria-labelledby="ueber" hidden> <div class="kopfz"><h2 id="ueber">Dein Entwurf</h2><span id="status"></span></div> <p class="unter" id="unter">Den siehst erst mal nur du. Hier kannst du noch alles anpassen.</p> <div class="fehlt" id="fehlt" hidden></div> <div class="leiste"> <div class="seg" role="group" aria-label="Ansicht"><button type="button" id="mEdit" aria-pressed="true">Bearbeiten</button><button type="button" id="mView" aria-pressed="false">Ansehen</button></div> <span class="werk"><button class="rund" type="button" id="undo" aria-label="Rückgängig" title="Rückgängig" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="btn haupt" type="button" id="haupt">Einreichen</button></span> </div> <div class="stand"><span id="stand" role="status" aria-live="polite"></span></div> <span class="sr" id="tzahl-ansage" aria-live="polite"></span> <div class="aktzeile" id="aktz" hidden> <span id="aktt"></span> <div class="katv" id="katv" hidden></div> <label id="adresse-feld" hidden>Adresse der Seite<input id="adresse" autocomplete="off" spellcheck="false" inputmode="url" aria-describedby="adresse-hilfe"><small id="adresse-hilfe">Steht nach /idee/ und lässt sich später nicht ändern.</small></label> </div> <div class="vorschau"><div id="vor"></div></div> <div class="neu" id="neubox" hidden><p>Geht der Entwurf in die falsche Richtung?</p><button class="btn" type="button" id="neustart">Neu starten</button></div> <div class="pruef" id="pruef" hidden></div> </section> <textarea id="feld" hidden aria-hidden="true" tabindex="-1"></textarea> </div> <dialog class="ein-fenster" id="fenster" aria-labelledby="ft"> <div class="in" id="fin"></div> </dialog> <div class="ein-toast" id="ein-toast" role="status" aria-live="polite"><span></span></div> <script type="module">const a=`Ich habe auf der KI-Macherei eine Idee gefunden und möchte sie jetzt selbst ausprobieren. Begleite mich dabei, ehrlich und auf Augenhöhe, wie jemand, der das schon oft gemacht hat.
 
 So gehst du vor:
@@ -2145,7 +2160,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     adminOffline: function (id) { return rpc("admin_offline", { p_id: id }); },
     freigeben: function (id, adresse, bild) { return rpc("freigeben", { p_id: id, p_adresse: adresse || null, p_bild: bild || null }); },
     /* Bildvorschläge (werkzeug/supabase/bild-vorschlaege.sql): nur Admin. Fehlt die Tabelle noch, gibt es keinen Auftrag. */
-    bildAnfordern: function (id) { return rpc("bild_anfordern", { p_id: id }); },
+    /* Mit Notiz (Yannis 09.12.2026, bild-notiz.sql): Die nächsten Vorschläge passen das gewählte Motiv (basis) nach der Notiz an. */
+    bildAnfordern: function (id, notiz, basis) { return rpc("bild_anfordern", notiz ? { p_id: id, p_notiz: notiz, p_basis: basis || null } : { p_id: id }); },
     bildAuftrag: function (id) {
       return rufe("GET", "/rest/v1/bild_auftraege?select=status,vorschlaege,meldung&einreichung_id=eq." + encodeURIComponent(id))
         .then(function (l) { return l && l[0] ? { status: l[0].status, vorschlaege: Array.isArray(l[0].vorschlaege) ? l[0].vorschlaege : [], meldung: l[0].meldung || "" } : null; });
@@ -3328,7 +3344,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   /* Bildvorschläge (Yannis 08.12.2026): „Bild erstellen lassen“ legt einen Auftrag an (SP.bildAnfordern), der Mac erzeugt 2 Bilder
      (werkzeug/bild_vorschlaege.py). Bis sie da sind, fragt der Editor alle 8 Sekunden nach. Dann blättert man mit den Pfeilen,
      „Dieses Bild nehmen“ setzt es als Bild der Einreichung, „Freigeben“ bringt die Idee damit online. */
-  var bildA = null, bildI = 0, bildZeit = null;
+  var bildA = null, bildI = 0, bildZeit = null, bildNotiz = "";
   function bildPlatz() {
     var a = bildA, v = a.vorschlaege || [];
     if (a.status === "wartet" || a.status === "laeuft")
@@ -3339,12 +3355,16 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     bildI = Math.max(0, Math.min(bildI, v.length - 1));
     var x = v[bildI], gewaehlt = zeile && zeile.bild === x.name;
     var pf = function (r, l) { return '<button class="bv-pfeil bv-' + r + '" type="button" data-akt="bildblatt:' + (r === "vor" ? -1 : 1) + '" aria-label="' + l + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (r === "vor" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6") + '"/></svg></button>'; };
+    /* Yannis 09.12.2026: Das Motiv bleibt frei. Nehmen ist ein kleiner runder Knopf oben rechts, ein Klick aufs Bild zeigt es groß.
+       Darunter eine Notiz: Mit Notiz passen die nächsten Vorschläge dieses Motiv an, ohne Notiz kommen zwei neue. */
     return '<div class="platz hat bv" role="group" aria-roledescription="Bildauswahl" aria-label="Bildvorschlag ' + (bildI + 1) + " von " + v.length + '">' +
-      '<img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + (x.art ? ", " + esc(x.art) : "") + '">' +
+      '<button class="bv-gross" type="button" data-akt="bildgross" aria-label="Bild groß ansehen"><img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + (x.art ? ", " + esc(x.art) : "") + '"></button>' +
       (v.length > 1 ? pf("vor", "Voriger Vorschlag") + pf("nach", "Nächster Vorschlag") : "") +
-      '<span class="bv-zahl">' + (bildI + 1) + " von " + v.length + '</span><span class="bv-leiste">' +
-      (gewaehlt ? '<span class="bv-ok">' + I(L.ok) + "Gewählt</span>" : '<button class="btn bv-nehmen" type="button" data-akt="bildnehmen">Dieses Bild nehmen</button>') +
-      '<button class="bv-neu" type="button" data-akt="bild">Neue Vorschläge</button></span></div>';
+      '<span class="bv-zahl">' + (bildI + 1) + " von " + v.length + "</span>" +
+      (gewaehlt ? '<span class="bv-wahl bv-gewaehlt" role="img" aria-label="Gewählt" title="Gewählt">' + I(L.ok) + "</span>"
+        : '<button class="bv-wahl" type="button" data-akt="bildnehmen" aria-label="Dieses Bild nehmen" title="Dieses Bild nehmen">' + I(L.ok) + "</button>") + "</div>" +
+      '<div class="bv-unter"><label class="bv-notiz"><span>Notiz zu diesem Motiv</span><textarea data-bild-notiz rows="2" placeholder="Zum Beispiel: weniger Gegenstände, wärmeres Licht">' + esc(bildNotiz) + "</textarea></label>" +
+      '<button class="bv-neu" type="button" data-akt="bild">' + (bildNotiz.trim() ? "Dieses Motiv anpassen" : "Neue Vorschläge") + "</button></div>";
   }
   function bildLaden() {
     clearTimeout(bildZeit);
@@ -3361,8 +3381,22 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   }
   function bildAnfordern() {
     if (!SP || !SP.bildAnfordern || !zeile) { toast("Bildvorschläge gibt es hier gerade nicht."); return; }
+    /* Yannis 09.12.2026: Das Bild bekommt die Farbe der Kategorie. Ohne feste Kategorie gäbe es eine falsche Farbe. */
+    if (!d || !T(d.thema) || !THEMEN[T(d.thema).toLowerCase()]) { toast("Wähl zuerst eine Kategorie. Das Bild bekommt ihre Farbe."); return; }
+    var alt = bildA, x = alt && alt.vorschlaege && alt.vorschlaege[bildI], notiz = bildNotiz.trim(), basis = notiz && x ? x.name : null;
     bildA = { status: "wartet", vorschlaege: [] }; zeigen();
-    SP.bildAnfordern(zeile.id).then(function () { bildZeit = setTimeout(bildLaden, 8000); }, function (e) { bildA = null; zeigen(); fehlschlag(e); });
+    sichern().then(function () { return SP.bildAnfordern(zeile.id, notiz, basis); })
+      .then(function () { bildNotiz = ""; bildZeit = setTimeout(bildLaden, 8000); }, function (e) { bildA = alt; zeigen(); fehlschlag(e); });
+  }
+  function bildGross() {
+    var x = bildA && bildA.vorschlaege[bildI]; if (!x) return;
+    var dl = document.createElement("dialog");
+    dl.className = "bv-voll"; dl.setAttribute("aria-label", "Bildvorschlag groß");
+    dl.innerHTML = '<img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + '"><button class="bv-voll-zu" type="button" aria-label="Schließen">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    dl.addEventListener("click", function () { dl.close(); });
+    dl.addEventListener("close", function () { dl.remove(); var g = V.querySelector('[data-akt="bildgross"]'); if (g) g.focus(); });
+    document.body.appendChild(dl); dl.showModal();
   }
   function bildNehmen() {
     var x = bildA && bildA.vorschlaege[bildI]; if (!x || !zeile) return;
@@ -4051,6 +4085,11 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function zurueck() { if (!hist.length || !ed()) return; d = JSON.parse(hist.pop()); vorher = null; zeigen(); geaendertJetzt(); }
   V.addEventListener("focusin", function (e) { if (e.target.closest("[data-k]")) vorher = JSON.stringify(d); });
   V.addEventListener("input", function (e) {
+    if (e.target.matches && e.target.matches("[data-bild-notiz]")) {
+      bildNotiz = e.target.value;
+      var nb = V.querySelector(".bv-unter .bv-neu"); if (nb) nb.textContent = bildNotiz.trim() ? "Dieses Motiv anpassen" : "Neue Vorschläge";
+      return;
+    }
     var el = e.target.closest("[data-k]"); if (!el || !ed()) return;
     if (vorher) { merk(vorher); vorher = null; }
     if (!el.textContent.trim()) el.innerHTML = "";
@@ -4110,6 +4149,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var t = b.dataset.akt.split(":"), a = t[0], i = +t[1];
     if (a === "bild") { bildAnfordern(); return; }
     if (a === "bildnehmen") { bildNehmen(); return; }
+    if (a === "bildgross") { bildGross(); return; }
     if (a === "bildblatt") { var nv = bildA && bildA.vorschlaege.length || 1; bildI = (bildI + i + nv) % nv; zeigen(); var bp = V.querySelector('[data-akt="bildblatt:' + i + '"]'); if (bp) bp.focus(); return; }
     if (!ed()) return;
     merk();
