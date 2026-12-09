@@ -1444,6 +1444,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ein.eingebettet .kopfmitte, .ein.eingebettet .erk { display: none; }
 .ein.eingebettet .los { margin-top: 12px; }
 /* Aufbau nach dem Einfügen (Yannis 09.12.2026): Licht hinter der Karte, Seite baut sich in Lesereihenfolge auf (editor.js, aufbau). */
+#vor.auf-vor .innen { opacity: 0; }
 #vor.auf-lauf .auf-b { opacity: 0; }
 #vor.auf-lauf :not(.auf-b):not(:has(.auf-b)):not(.auf-b *) { opacity: 0; }
 #vor.auf-ende :not(.auf-b):not(:has(.auf-b)):not(.auf-b *) { transition: opacity .5s; }
@@ -3742,7 +3743,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     b.hidden = !f.length; if (f.length) b.textContent = "Im Idee-Entwurf fehlt noch: " + f.join(", ") + ". Du kannst es direkt in der Seite ergänzen.";
     stufe = 2; modus = "edit"; $("#mEdit").setAttribute("aria-pressed", "true"); $("#mView").setAttribute("aria-pressed", "false");
     zeigen(); weg(); geaendertJetzt(); $("#ein").value = "";
-    if (!still) { $("#seite").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setTimeout(aufbau, 260); }
+    if (!still) { $("#seite").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) V.classList.add("auf-vor"); setTimeout(aufbau, 260); setTimeout(function () { V.classList.remove("auf-vor"); }, 1500); }   /* auf-vor: Die Seite bleibt leer, bis der Aufbau beginnt (vorher blitzte sie kurz fertig auf, Yannis 09.12.) */
     return true;
   }
   /* Aufbau nach dem Einfügen (Yannis 09.12.2026, Fassung D): Hinter der Karte läuft ein weiches Licht die linke Kante hinauf, dann glimmt der
@@ -3759,15 +3760,15 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function aufbau() {
     if (aufLauf) aufLauf(true);
     var S = $("#seite"), R = S && S.querySelector(".vorschau");
-    if (!S || S.hidden || !R || !V.querySelector(".innen")) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { aufPille(); return; }
+    if (!S || S.hidden || !R || !V.querySelector(".innen")) { V.classList.remove("auf-vor"); return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { V.classList.remove("auf-vor"); aufPille(); return; }
     var uhren = [], fertig = false, h1 = V.querySelector("h1"), h1Alt = h1 ? h1.innerHTML : null, ha = null;
     var in_ = function (ms, f) { uhren.push(setTimeout(function () { if (!fertig) f(); }, ms)); };
     var alle = Array.prototype.filter.call(V.querySelectorAll(".titel > *, .gesch > .ich, .gesch > .anf, .gesch > [data-k], .gtext > *, .rechts > .platz, .eck > div, .oben2 > .allg2, section > h2, .zut > li, .schritte > li"), function (b) { return !b.hidden && b.offsetHeight > 0; });
     /* Kleine Zusätze unter einer Zeile (Zähler „Noch 2 Zeichen“) gehören zur Zeile davor und kommen mit ihr. */
     alle.forEach(function (b) { var n = b.nextElementSibling; if (n && n.classList.contains("tzahl") && alle.indexOf(n) < 0) { n.classList.add("auf-b"); b.aufMit = n; } });
     alle.forEach(function (b) { b.classList.add("auf-b"); });
-    V.classList.add("auf-lauf");
+    V.classList.add("auf-lauf"); V.classList.remove("auf-vor");
     /* Was beim Start unter dem Bildrand liegt, kommt am Ende gemeinsam. */
     var kopf = S.getBoundingClientRect().top, oben = alle.filter(function (b) { return b.getBoundingClientRect().top - kopf < innerHeight - 30; });
     var an = function (b) { [b, b.aufMit].forEach(function (q) { if (q) q.classList.add("auf-an", "auf-rein"); }); };
@@ -3807,11 +3808,12 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }
     var gl = document.createElement("b"); ha.appendChild(gl);
     El.insertBefore(ha, R);
-    var LICHT = 1100, t0 = performance.now(), s0 = 2 * W + H - 30, strecke = H + 90 + Math.random() * 40;
+    /* Tempo (Yannis 09.12.): sofort schnell, dann gleichmäßig langsamer bis in die Ecke oben links (eine saubere Auslaufkurve, kein Anlauf). */
+    var LICHT = 1300, t0 = performance.now(), s0 = 2 * W + H - 30, strecke = H + 90 + Math.random() * 40;
     (function bild(jetzt) {
       if (!ha || !ha.isConnected) return;
-      var x = Math.min(1, (jetzt - t0) / LICHT), kopfS = s0 + (1 - Math.pow(1 - x, 2.2)) * strecke;
-      var sicht = Math.min(1, x / .1) * (x > .7 ? 1 - (x - .7) / .3 : 1);
+      var x = Math.min(1, (jetzt - t0) / LICHT), kopfS = s0 + (1 - Math.pow(1 - x, 3)) * strecke;
+      var sicht = Math.min(1, x / .04) * (x > .65 ? 1 - (x - .65) / .35 : 1);
       flecken.forEach(function (q) {
         var s = kopfS - q.rueck, p = punkt(s);
         q.el.style.transform = "translate(" + (p[0] + Math.sin(jetzt / 280 + q.ph) * q.wackel) + "px," + (p[1] + Math.cos(jetzt / 330 + q.ph) * q.wackel) + "px)";
@@ -3819,7 +3821,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       });
       if (x < 1) requestAnimationFrame(bild);
     })(t0);
-    in_(LICHT - 550, function () { gl.classList.add("an"); });
+    in_(LICHT - 650, function () { gl.classList.add("an"); });
 
     /* Lesereihenfolge: Eine Zeile ist nur, was nebeneinander steht (zwei Spalten). Was untereinander steht, bleibt von oben nach unten. */
     var lage = oben.map(function (b) { var q = b.getBoundingClientRect(); return { b: b, t: q.top, l: q.left }; }).sort(function (x, y) { return x.t - y.t; });
