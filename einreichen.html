@@ -1970,7 +1970,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function bildPlatz() {
     var a = bildA, v = a.vorschlaege || [];
     if (a.status === "wartet" || a.status === "laeuft")
-      return '<div class="platz bv-warten" role="status"><span><span class="bv-kreis" aria-hidden="true"></span>Zwei Bildvorschläge entstehen.<small>Das dauert ein paar Minuten. Du kannst so lange weiterprüfen.</small></span></div>';
+      return '<div class="platz bv-warten" role="status"><span><span class="bv-kreis" aria-hidden="true"></span>Neue Bildvorschläge entstehen.<small>Das dauert ein paar Minuten. Du kannst so lange weiterprüfen.</small></span></div>';
     if (a.status === "fehler" || !v.length)
       return '<div class="platz bv-warten"><span>Die Bilder konnten nicht entstehen.' + (a.meldung ? "<small>" + esc(a.meldung) + "</small>" : "") +
         '<button class="btn" type="button" data-akt="bild">Noch mal versuchen</button></span></div>';
@@ -1978,7 +1978,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var x = v[bildI], gewaehlt = zeile && zeile.bild === x.name;
     var pf = function (r, l) { return '<button class="bv-pfeil bv-' + r + '" type="button" data-akt="bildblatt:' + (r === "vor" ? -1 : 1) + '" aria-label="' + l + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (r === "vor" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6") + '"/></svg></button>'; };
     /* Yannis 09.12.2026: Das Motiv bleibt frei. Nehmen ist ein kleiner runder Knopf oben rechts, ein Klick aufs Bild zeigt es groß.
-       Darunter eine Notiz: Mit Notiz passen die nächsten Vorschläge dieses Motiv an, ohne Notiz kommen zwei neue. */
+       Darunter eine Notiz: Mit Notiz passen die nächsten Vorschläge dieses Motiv an, ohne Notiz kommen zwei neue. Mit Notiz kommen drei Spielarten (nah, anderer Blickwinkel, neu gedacht). */
     return '<div class="platz hat bv" role="group" aria-roledescription="Bildauswahl" aria-label="Bildvorschlag ' + (bildI + 1) + " von " + v.length + '">' +
       '<button class="bv-gross" type="button" data-akt="bildgross" aria-label="Bild groß ansehen"><img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + (x.art ? ", " + esc(x.art) : "") + '"></button>' +
       (v.length > 1 ? pf("vor", "Voriger Vorschlag") + pf("nach", "Nächster Vorschlag") : "") +
