@@ -351,20 +351,44 @@ html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
   "use strict";
   if (window.KIProfil) return;
   var K = "ki-profil", EIMER = "profilbilder";
+  /* Standard-Profilbilder (Yannis 09.12.2026: 24 statt 4, damit sich die Konten unterscheiden). Je Tier: Grund, Formen und, wo es abweicht,
+     { y, x: Augen, auge: Farbe, nase: false }. Neue Tiere nur hinten anhängen: Die Nummer steht im Konto.
+     Die Datenbank lässt 0 bis 99 durch (rezept-profilbild.sql, kommentar-antworten.sql). */
+  var W = "#fbf8f2", H = "#f6f1e8", D = "#3a342d";
   var TIERE = [
     ["#e8cba3", '<circle cx="13" cy="14" r="7" fill="#6b4a3a"/><circle cx="35" cy="14" r="7" fill="#6b4a3a"/><circle cx="24" cy="27" r="15" fill="#c0956a"/><ellipse cx="24" cy="32" rx="7" ry="5.5" fill="#f6f1e8"/>'],
     ["#a8c2d1", '<path d="M9 8l5 15 9-8zM39 8l-5 15-9-8z" fill="#274357"/><circle cx="24" cy="27" r="15" fill="#5f8398"/><ellipse cx="24" cy="32" rx="6" ry="4.5" fill="#f6f1e8"/>'],
     ["#f2ad8e", '<ellipse cx="17" cy="11" rx="4.5" ry="11" fill="#fbf8f2"/><ellipse cx="31" cy="11" rx="4.5" ry="11" fill="#fbf8f2"/><circle cx="24" cy="29" r="14" fill="#fbf8f2"/><ellipse cx="24" cy="33" rx="5" ry="4" fill="#f2ad8e"/>'],
-    ["#d6d6a8", '<circle cx="15" cy="16" r="7" fill="#8a9160"/><circle cx="33" cy="16" r="7" fill="#8a9160"/><ellipse cx="24" cy="29" rx="17" ry="13" fill="#8a9160"/><path d="M17 34q7 4 14 0" fill="none" stroke="#3f4a2b" stroke-width="1.8" stroke-linecap="round"/>']
+    ["#d6d6a8", '<circle cx="15" cy="16" r="7" fill="#8a9160"/><circle cx="33" cy="16" r="7" fill="#8a9160"/><ellipse cx="24" cy="29" rx="17" ry="13" fill="#8a9160"/><path d="M17 34q7 4 14 0" fill="none" stroke="#3f4a2b" stroke-width="1.8" stroke-linecap="round"/>', { y: 16, x: [15, 33], nase: false }],
+    /* Fuchs */ ["#a8c2d1", '<path d="M8 6l5 17 11-9zM40 6l-5 17-11-9z" fill="#b8562f"/><circle cx="24" cy="27" r="15" fill="#e0844f"/><path d="M10.500000000000002 33.5q13.5-9 27 0a15 15 0 0 1-27 0z" fill="' + W + '"/>', { y: 24 }],
+    /* Panda */ ["#d6aab6", '<circle cx="12" cy="13" r="7" fill="' + D + '"/><circle cx="36" cy="13" r="7" fill="' + D + '"/><circle cx="24" cy="27" r="15" fill="' + W + '"/><ellipse cx="18.5" cy="25" rx="4.5" ry="5.5" fill="' + D + '" transform="rotate(18 18.5 25)"/><ellipse cx="29.5" cy="25" rx="4.5" ry="5.5" fill="' + D + '" transform="rotate(-18 29.5 25)"/>', { auge: W, y: 24.5, nase: 32 }],
+    /* Koala */ ["#d6d6a8", '<circle cx="10" cy="19" r="9" fill="#8f9aa3"/><circle cx="38" cy="19" r="9" fill="#8f9aa3"/><circle cx="10" cy="19" r="5" fill="#e2c1c8"/><circle cx="38" cy="19" r="5" fill="#e2c1c8"/><circle cx="24" cy="28" r="14" fill="#a9b3ba"/><ellipse cx="24" cy="31" rx="3.6" ry="5" fill="' + D + '"/>', { y: 26, x: [17, 31], nase: false }],
+    /* Löwe */ ["#a8c2d1", '<circle cx="24" cy="26" r="20" fill="#a8622f"/><circle cx="24" cy="27" r="13.5" fill="#eabf78"/><ellipse cx="24" cy="32" rx="6" ry="4.5" fill="' + H + '"/>'],
+    /* Schwein */ ["#bbb9dd", '<path d="M9 9l4 14 10-8zM39 9l-4 14-10-8z" fill="#d98c94"/><circle cx="24" cy="27" r="15" fill="#f2bcc0"/><ellipse cx="24" cy="32" rx="7.5" ry="5.5" fill="#e0959c"/><circle cx="21.5" cy="32" r="1.4" fill="#8a4a52"/><circle cx="26.5" cy="32" r="1.4" fill="#8a4a52"/>', { y: 23, nase: false }],
+    /* Maus */ ["#f2ad8e", '<circle cx="11" cy="14" r="9" fill="#8d909b"/><circle cx="37" cy="14" r="9" fill="#8d909b"/><circle cx="11" cy="14" r="5.5" fill="#e6c3c9"/><circle cx="37" cy="14" r="5.5" fill="#e6c3c9"/><circle cx="24" cy="29" r="13.5" fill="#b3b6c0"/><ellipse cx="24" cy="34" rx="5" ry="3.8" fill="' + H + '"/>', { y: 27, nase: 32.5 }],
+    /* Eule */ ["#bbb9dd", '<path d="M10 8l4 12 8-6zM38 8l-4 12-8-6z" fill="#5e4636"/><ellipse cx="24" cy="28" rx="15" ry="15.5" fill="#7d5e48"/><circle cx="17.5" cy="25" r="6.5" fill="' + H + '"/><circle cx="30.5" cy="25" r="6.5" fill="' + H + '"/><path d="M21.5 30h5L24 35z" fill="#e9a13b"/>', { y: 25, x: [17.5, 30.5], nase: false }],
+    /* Pinguin */ ["#a8c2d1", '<circle cx="24" cy="26" r="16" fill="#2f3b46"/><path d="M24 17c-3-4-11-2-11 7 0 8 5 13 11 13s11-5 11-13c0-9-8-11-11-7z" fill="' + W + '"/><path d="M20.5 28h7L24 33z" fill="#e9a13b"/>', { y: 24, nase: false }],
+    /* Küken */ ["#a8c2d1", '<path d="M24 7q-4 3-2 7h4q2-4-2-7z" fill="#e0b53a"/><circle cx="24" cy="28" r="15" fill="#f3d362"/><path d="M20 29h8l-4 5z" fill="#e58a2e"/><circle cx="14.5" cy="31" r="2.6" fill="#f0b08e" opacity=".8"/><circle cx="33.5" cy="31" r="2.6" fill="#f0b08e" opacity=".8"/>', { y: 25, nase: false }],
+    /* Hund */ ["#d6d6a8", '<circle cx="24" cy="27" r="15" fill="#dcae7c"/><ellipse cx="10" cy="24" rx="5.5" ry="11" fill="#7a5238" transform="rotate(12 10 24)"/><ellipse cx="38" cy="24" rx="5.5" ry="11" fill="#7a5238" transform="rotate(-12 38 24)"/><ellipse cx="24" cy="32.5" rx="7" ry="5.5" fill="' + H + '"/>'],
+    /* Elefant */ ["#d6aab6", '<ellipse cx="8" cy="24" rx="9" ry="12" fill="#8695a8"/><ellipse cx="40" cy="24" rx="9" ry="12" fill="#8695a8"/><circle cx="24" cy="24" r="14" fill="#a9b6c6"/><path d="M20 28h8v13a4 4 0 0 1-8 0z" fill="#a9b6c6"/><path d="M20.5 34h7M20.500000000000004 38h7" stroke="#8695a8" stroke-width="1.2" fill="none"/>', { y: 23, x: [18, 30], nase: false }],
+    /* Affe */ ["#a8c2d1", '<circle cx="9" cy="26" r="5.5" fill="#6f4b34"/><circle cx="39" cy="26" r="5.5" fill="#6f4b34"/><circle cx="24" cy="26" r="15" fill="#6f4b34"/><circle cx="19" cy="24" r="6.5" fill="#ecd0a8"/><circle cx="29" cy="24" r="6.5" fill="#ecd0a8"/><ellipse cx="24" cy="31.5" rx="10" ry="7.5" fill="#ecd0a8"/><path d="M19.5 34q4.5 2.6 9 0" fill="none" stroke="#6f4b34" stroke-width="1.5" stroke-linecap="round"/>', { y: 24.5, nase: false }],
+    /* Schaf */ ["#f2ad8e", '<circle cx="14" cy="16" r="7" fill="' + W + '"/><circle cx="24" cy="12" r="8" fill="' + W + '"/><circle cx="34" cy="16" r="7" fill="' + W + '"/><circle cx="10" cy="26" r="6" fill="' + W + '"/><circle cx="38" cy="26" r="6" fill="' + W + '"/><ellipse cx="9" cy="24" rx="4" ry="2.6" fill="' + D + '" transform="rotate(-20 9 24)"/><ellipse cx="39" cy="24" rx="4" ry="2.6" fill="' + D + '" transform="rotate(20 39 24)"/><ellipse cx="24" cy="29" rx="11" ry="12.5" fill="' + D + '"/><circle cx="17" cy="17" r="5" fill="' + W + '"/><circle cx="24" cy="15.5" r="5.5" fill="' + W + '"/><circle cx="31" cy="17" r="5" fill="' + W + '"/>', { auge: W, y: 27, nase: false }],
+    /* Kuh */ ["#d6d6a8", '<ellipse cx="8.5" cy="20" rx="5.5" ry="3.6" fill="' + D + '" transform="rotate(-15 8.5 20)"/><ellipse cx="39.5" cy="20" rx="5.5" ry="3.6" fill="' + W + '" transform="rotate(15 39.5 20)"/><path d="M15 12q-3-4-1-8 3 4 6 5zM33 12q3-4 1-8-3 4-6 5z" fill="#e8d9b8"/><circle cx="24" cy="26" r="14.5" fill="' + W + '"/><path d="M12 18a14.5 14.5 0 0 1 11-6.5q1.5 5-3 7.5-5 1.500000000000001-8-1z" fill="' + D + '"/><ellipse cx="24" cy="34" rx="9.5" ry="6.5" fill="#ecb9bc"/><circle cx="20.5" cy="34" r="1.4" fill="#8a4a52"/><circle cx="27.5" cy="34" r="1.4" fill="#8a4a52"/>', { y: 25, x: [18.5, 29.5], nase: false }],
+    /* Tiger */ ["#bbb9dd", '<circle cx="12" cy="13" r="6.5" fill="#d9822f"/><circle cx="36" cy="13" r="6.5" fill="#d9822f"/><circle cx="24" cy="27" r="15" fill="#eb9a45"/><path d="M24 12v6M19 13.5l1.500000000000001 5M29 13.5l-1.5 5M9.5 24l5 1.5M9.5 29l5-.5M38.5 24l-5 1.5M38.5 29l-5-.5" stroke="' + D + '" stroke-width="2" stroke-linecap="round" fill="none"/><ellipse cx="24" cy="32.5" rx="7" ry="5.2" fill="' + H + '"/>'],
+    /* Igel */ ["#d6aab6", '<path d="M24 5l4 5 5-3 2 6 6-1-1 6 6 2-4 5 4 5-6 2 1 6-6-1-2 6-5-3-4 5-4-5-5 3-2-6-6 1 1-6-6-2 4-5-4-5 6-2-1-6 6 1 2-6 5 3z" fill="#6b4a3a"/><ellipse cx="24" cy="30" rx="11.5" ry="10.5" fill="#ecd0a8"/>', { y: 27.5, nase: 33 }],
+    /* Waschbär */ ["#d6d6a8", '<path d="M9 9l4 13 9-7zM39 9l-4 13-9-7z" fill="#6f747a"/><circle cx="24" cy="27" r="15" fill="#a3a8ae"/><ellipse cx="17.5" cy="25.5" rx="6.5" ry="4.6" fill="' + D + '" transform="rotate(14 17.5 25.5)"/><ellipse cx="30.5" cy="25.5" rx="6.5" ry="4.6" fill="' + D + '" transform="rotate(-14 30.5 25.5)"/><ellipse cx="24" cy="33" rx="6" ry="4.6" fill="' + W + '"/>', { auge: W, y: 25.5, x: [18.5, 29.5], nase: 31.5 }],
+    /* Reh */ ["#a8c2d1", '<path d="M16 14V5M16 9l-4-3M32 14V5M32 9l4-3" stroke="#6b4a3a" stroke-width="2.2" stroke-linecap="round" fill="none"/><ellipse cx="9.5" cy="21" rx="6" ry="3.6" fill="#b3764a" transform="rotate(-25 9.5 21)"/><ellipse cx="38.5" cy="21" rx="6" ry="3.6" fill="#b3764a" transform="rotate(25 38.5 21)"/><ellipse cx="24" cy="28" rx="13" ry="15" fill="#c98c5c"/><ellipse cx="24" cy="35" rx="6.5" ry="6" fill="#f0dcc0"/>', { y: 25, nase: 33 }],
+    /* Eisbär */ ["#a8c2d1", '<circle cx="13" cy="14" r="6.5" fill="' + W + '"/><circle cx="35" cy="14" r="6.5" fill="' + W + '"/><circle cx="13" cy="14" r="3" fill="#e2d8cb"/><circle cx="35" cy="14" r="3" fill="#e2d8cb"/><circle cx="24" cy="27" r="15" fill="' + W + '"/><ellipse cx="24" cy="32" rx="7" ry="5.5" fill="#e9e0d3"/>'],
+    /* Hamster */ ["#bbb9dd", '<circle cx="13" cy="13" r="5.5" fill="#c9824f"/><circle cx="35" cy="13" r="5.5" fill="#c9824f"/><circle cx="24" cy="27" r="15" fill="#efb27a"/><circle cx="16.5" cy="31.5" r="7" fill="' + W + '"/><circle cx="31.5" cy="31.5" r="7" fill="' + W + '"/>', { y: 23.5, nase: 29 }]
   ];
   var I = function (p) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>"; };
   var ZU = '<path d="M6 6l12 12M18 6L6 18"/>';
   function tier(n) {
     n = ((+n || 0) % TIERE.length + TIERE.length) % TIERE.length;
-    var t = TIERE[n], frosch = n === 3, y = frosch ? 16 : 25, x = frosch ? [15, 33] : [19, 29];
+    var t = TIERE[n], o = t[2] || {}, y = o.y || 25, x = o.x || [19, 29], f = o.auge || "#23201c";
     return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="' + t[0] + '"/>' + t[1] +
-      '<circle cx="' + x[0] + '" cy="' + y + '" r="2" fill="#23201c"/><circle cx="' + x[1] + '" cy="' + y + '" r="2" fill="#23201c"/>' +
-      (frosch ? "" : '<ellipse cx="24" cy="30.5" rx="2.2" ry="1.6" fill="#23201c"/>') + "</svg>";
+      '<circle cx="' + x[0] + '" cy="' + y + '" r="2" fill="' + f + '"/><circle cx="' + x[1] + '" cy="' + y + '" r="2" fill="' + f + '"/>' +
+      (o.nase === false ? "" : '<ellipse cx="24" cy="' + (o.nase || 30.5) + '" rx="2.2" ry="1.6" fill="#23201c"/>') + "</svg>";
   }
   var dienst = function () { var a = window.KIAuth; return a && a.einreichen && a.nutzerUrl ? a : null; };
   /* Welches Konto gerade angemeldet ist: Feld „sub“ im Zugangsschlüssel (wie einreichungen.js). Ohne Anmeldung null. */
@@ -454,7 +478,7 @@ html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
       '<label class="btn" for="' + id + '">Profilbild hochladen</label><input type="file" id="' + id + '" accept="image/png,image/jpeg,image/webp" hidden>' +
       '<button class="link" type="button" data-tier style="padding:10px 0;display:block">Anderes Tier</button></div></div>';
     box.querySelector("[data-tier]").addEventListener("click", function () {
-      p.foto = ""; p.tier = (p.tier + 1) % TIERE.length; box.querySelector("[data-pbild]").innerHTML = avatar(p); neu(p);
+      p.foto = ""; p.tier = (p.tier + 1 + Math.floor(Math.random() * (TIERE.length - 1))) % TIERE.length;   /* zufällig ein anderes, nicht der Reihe nach */ box.querySelector("[data-pbild]").innerHTML = avatar(p); neu(p);
     });
     box.querySelector("#" + id).addEventListener("change", function (e) {
       var f = e.target.files && e.target.files[0]; if (!f) return;
