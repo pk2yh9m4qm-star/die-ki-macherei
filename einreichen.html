@@ -807,7 +807,11 @@ html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
 .ein .pnutz svg { width: 18px; height: 18px; fill: none; stroke: var(--k3); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .ein .pnutz svg path:first-child { fill: var(--k1); }
 .ein .lwahl { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; border-radius: 8px; }
-.ein .lwahl .wahl2 { field-sizing: content; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.ein .lwahl { gap: 8px; }
+/* Als Auswahl erkennbar (Yannis 09.12.2026): Kasten mit Pfeil wie die Kategorie-Auswahl, statt gepunkteter Linie. */
+.ein .lwahl .wahl2 { field-sizing: content; min-height: 40px; padding: 0 32px 0 12px; border: 1px solid var(--line2); border-radius: 8px; color: var(--ink); cursor: pointer;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323201c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center / 18px; }
+.ein .edit .lwahl .wahl2:hover { background-color: var(--white, #fff); }
 
 /* Grundzutaten (Yannis 08.12.2026): wie auf der Rezeptseite, oben Gerät und KI-App zum Wählen. */
 .ein .zut li.gwahl { display: block; min-height: 0; padding: 10px 0; }
@@ -1761,7 +1765,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       var wahlL = d.laeuftIn ? "" : '<span class="lw">KI-App bei den Zutaten wählen</span>';
       /* Wo der fertige Prompt steht, legt nur der Admin fest; der Creator sieht stattdessen ein i mit Erklärung (Yannis 08.12.). */
       var info = d.laeuftIn && rolle !== "admin" ? '<span class="pinfo"><button class="pinfo-k" type="button" aria-label="Was ist der fertige Prompt?" aria-describedby="pinfo-t">i</button>' +
-        '<span class="pinfo-t" id="pinfo-t" role="tooltip">Hier kommt später ein fertiger Prompt hin, mit dem andere deine Idee direkt starten können. Den legen wir an, wenn deine Idee online geht.</span></span>' : "";
+        '<span class="pinfo-t" id="pinfo-t" role="tooltip">Hier wird später ein fertiger Prompt stehen, mit dem andere deine Idee direkt starten können. Den legen wir an, wenn deine Idee online geht.</span></span>' : "";
       var wahlS = rolle === "admin" && d.laeuftIn && d.laeuftIn !== "chat" && d.schritte.length > 1 ? '<select class="wahl2 lw" data-wahl="startNach" aria-label="Nach welchem Schritt">' +
         d.schritte.slice(0, -1).map(function (s, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === sp ? " selected" : "") + ">nach Schritt " + (i + 1) + "</option>"; }).join("") + "</select>" : "";
       /* Admin (Yannis 08.12.2026, 13:33): Die Fläche öffnet den fertigen Prompt, so wie ihn die Seite später erzeugt, zum Lesen und Testen. */
