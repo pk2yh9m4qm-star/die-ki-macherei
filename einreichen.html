@@ -530,6 +530,7 @@ html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
 @media (hover: none) { .ein .x { opacity: .7; } }
 .ein .plus { background: none; border: 0; padding: 10px 0; font: 600 15px/20px var(--f); color: var(--soft); display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; min-height: 44px; }
 .ein .plus:hover { color: var(--ink); }
+.ein .plusreihe { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .ein .plus svg.i { width: 18px; height: 18px; }
 .ein .edit .zut li { grid-template-columns: 56px minmax(0, 1fr) auto 32px; }
 .ein .edit .schritte > li { grid-template-columns: 32px minmax(0, 1fr) 32px; }
@@ -2245,10 +2246,12 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
           return (i === tp ? tippHtml : "") + (i === sp ? startHtml : "") +
             (s.ph != null ? '<li class="phase">' + E("schritte." + i + ".ph", s.ph, "h3", "Abschnitt, z. B. Einmal einrichten") + X("delph:" + i, "Abschnitt entfernen") + "</li>" : "") +
             '<li><span class="nr" aria-hidden="true">' + (i + 1) + "</span><div>" + E("schritte." + i + ".k", s.k, "b", "Kurztitel", "kt") + Z("schritte." + i + ".k") + E("schritte." + i + ".t", s.t, "p", "Schritt " + (i + 1)) + Z("schritte." + i + ".t") +
-            (s.b != null && (ed() || s.b) ? '<div class="bsp"><span class="vers">Beispielsatz</span>' + E("schritte." + i + ".b", s.b, "p", "Was man der KI sagen kann") + X("delb:" + i, "Beispielsatz entfernen") + "</div>" : P("addb:" + i, "Beispielsatz")) +
+            (s.b != null && (ed() || s.b) ? '<div class="bsp"><span class="vers">Beispielsatz</span>' + E("schritte." + i + ".b", s.b, "p", "Was man der KI sagen kann") + X("delb:" + i, "Beispielsatz entfernen") + "</div>" : "") +
+            /* Unter jedem Schritt „+ Beispielsatz“ und „+ Tipp“; der Tipp landet direkt nach diesem Schritt (Yannis 10.12.2026). */
+            ((s.b == null || d.tipp == null) && ed() ? '<div class="plusreihe">' + (s.b == null ? P("addb:" + i, "Beispielsatz") : "") + (d.tipp == null ? P("addtipp:" + i, "Tipp") : "") + "</div>" : "") +
             "</div>" + X("dels:" + i, "Schritt " + (i + 1) + " entfernen") + "</li>";
         }).join("") + (d.schritte.length ? "" : startHtml) + (tp === d.schritte.length ? tippHtml : "") +
-        '</ol><div class="reihe2">' + P("adds", "Schritt") + (d.tipp == null ? P("addtipp", "Tipp") : "") + "</div></section></div>";
+        '</ol><div class="reihe2">' + P("adds", "Schritt") + (d.tipp == null && !d.schritte.length ? P("addtipp", "Tipp") : "") + "</div></section></div>";
     p.hidden = !d.pruef.length;
     p.innerHTML = "<h3>Geprüft von deiner KI</h3><ul>" + d.pruef.map(function (x) {
       return "<li>" + (x.ok ? I(L.ok, "i ok") : I(L.frage, "i offen")) + '<span><span class="sr">' + (x.ok ? "Belegt: " : "Offen: ") + "</span>" + esc(x.t) +
@@ -2977,7 +2980,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     else if (a === "addb") { d.schritte[i].b = ""; zeigen("schritte." + i + ".b"); }
     else if (a === "delb") { d.schritte[i].b = null; zeigen(); }
     else if (a === "delph") { d.schritte[i].ph = null; zeigen(); }
-    else if (a === "addtipp") { d.tipp = ""; d.tippNach = null; zeigen("tipp"); }
+    else if (a === "addtipp") { d.tipp = ""; d.tippNach = isNaN(i) || i + 1 >= d.schritte.length ? null : i + 1; zeigen("tipp"); }
     else if (a === "deltipp") { d.tipp = null; d.tippNach = null; zeigen(); }
     geaendertJetzt();
   });
