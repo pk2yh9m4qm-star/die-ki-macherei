@@ -1707,7 +1707,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
      Schritten, die Überschrift eines Abschnitts, der mit diesem Schritt beginnt („Einmal einrichten“, „Läuft jede Woche“).
      Im Text der KI: „PHASE: Einmal einrichten“ als eigene Zeile, der Schritt als „1. Kurztitel | Text“.
      Mehrere Tipps (Yannis 10.12.2026): Jeder Schritt kann einen Tipp haben (anleitung[].tipp), er steht direkt nach dem Schritt.
-     Ein älterer einzelner Tipp (tipp, tippNach) wird beim Öffnen dem Schritt davor zugeordnet. Der Griff zum Verschieben entfällt.
+     Ein älterer einzelner Tipp (tipp, tippNach) wird beim Öffnen dem Schritt davor zugeordnet. Am Griff wandert ein Tipp zu einem anderen Schritt.
      tippNach: Zahl der Schritte vor dem Tipp (fehlt = Tipp nach dem letzten Schritt). Im Bearbeiten lässt sich der Tipp am Griff
      zwischen die Schritte ziehen (Yannis 04.12.2026).
    Intern arbeitet der Editor mit der kurzen Form des Prototyps (d).
@@ -2263,7 +2263,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
             /* Unter jedem Schritt „+ Beispielsatz“ und „+ Tipp“; der Tipp landet direkt nach diesem Schritt (Yannis 10.12.2026). */
             ((s.b == null || s.tp == null) && ed() ? '<div class="plusreihe">' + (s.b == null ? P("addb:" + i, "Beispielsatz") : "") + (s.tp == null ? P("addtipp:" + i, "Tipp") : "") + "</div>" : "") +
             "</div>" + X("dels:" + i, "Schritt " + (i + 1) + " entfernen") + "</li>" +
-            (s.tp != null && (ed() || s.tp) ? '<li class="tipp">' + I(L.birne) + '<span class="vers">Tipp</span>' + X("deltipp:" + i, "Tipp entfernen") + E("schritte." + i + ".tp", s.tp, "p", "Dein Tipp") + "</li>" : "");
+            (s.tp != null && (ed() || s.tp) ? '<li class="tipp">' + I(L.birne) + '<span class="vers">Tipp</span>' + X("deltipp:" + i, "Tipp entfernen") + (ed() && d.schritte.length > 1 ? griffHtml(i) : "") + E("schritte." + i + ".tp", s.tp, "p", "Dein Tipp") + "</li>" : "");
         }).join("") + (d.schritte.length ? "" : startHtml) + (tp === d.schritte.length ? tippHtml : "") +
         '</ol><div class="reihe2">' + P("adds", "Schritt") + (d.tipp == null && !d.schritte.length ? P("addtipp", "Tipp") : "") + "</div></section></div>";
     p.hidden = !d.pruef.length;
@@ -3002,6 +3002,15 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   });
   /* Neuer oder entfernter Schritt an Stelle i: der Tipp bleibt bei seinem Nachbarn. */
   function tippMit(i, n) { if (d.tippNach == null) return; if (n > 0 ? d.tippNach >= i : d.tippNach > i) d.tippNach += n; if (d.tippNach >= d.schritte.length) d.tippNach = null; }
+  /* Tipp eines Schritts verschieben (Yannis 10.12.2026): am Griff ziehen oder mit den Pfeiltasten. Er landet nach dem Zielschritt;
+     hat der schon einen Tipp, tauschen die beiden. */
+  function griffHtml(i) { return '<button class="griff" type="button" data-tipp="' + i + '" aria-label="Tipp verschieben (Pfeiltasten hoch und runter)" title="Zum Verschieben ziehen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></button>'; }
+  function tippZu(von, nach) {
+    var n = d.schritte.length; nach = Math.max(0, Math.min(n - 1, nach));
+    if (nach === von || !d.schritte[von]) return false;
+    merk(); var t = d.schritte[nach].tp; d.schritte[nach].tp = d.schritte[von].tp; d.schritte[von].tp = t == null ? null : t; zeigen(); geaendertJetzt();
+    return true;
+  }
   function tippSetzen(ziel) {
     var n = d.schritte.length; ziel = Math.max(0, Math.min(n, ziel));
     if (ziel === tippPos(d)) return false;
@@ -3012,6 +3021,14 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
      (touch-action: none), Scrollen und Antippen zum Schreiben bleiben wie sonst. Eine Linie zeigt, wo er landet. */
   var zug = null;
   function zugZiel(y) {
+    if (zug.schritt != null) {
+      /* Schritt-Tipp: Ziel ist der letzte Schritt, dessen Mitte über dem Finger liegt (mindestens Schritt 1). */
+      var sl = [].slice.call(zug.ol.querySelectorAll(":scope > li")).filter(function (x) { return x.querySelector(":scope > .nr"); }), j = 0, ob = zug.ol.getBoundingClientRect(), r;
+      while (j < sl.length && (r = sl[j].getBoundingClientRect()).top + r.height / 2 <= y) j++;
+      zug.ziel = Math.max(0, j - 1);
+      zug.marke.style.top = (sl[zug.ziel].getBoundingClientRect().bottom + 8 - ob.top - 2) + "px";
+      return;
+    }
     var st = [].slice.call(zug.ol.querySelectorAll(":scope > li:not(.tipp):not(.einfuege)")), i = 0, o = zug.ol.getBoundingClientRect(), a, b, top;
     while (i < st.length) { a = st[i].getBoundingClientRect(); if (a.top + a.height / 2 > y) break; i++; }
     zug.ziel = i;
@@ -3031,7 +3048,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var ol = g.closest(".schritte"), li = g.closest("li.tipp"), mk = document.createElement("li");
     mk.className = "einfuege"; mk.setAttribute("aria-hidden", "true"); ol.appendChild(mk);
     try { g.setPointerCapture(e.pointerId); } catch (x) { /* geht auch ohne */ }
-    zug = { g: g, ol: ol, li: li, marke: mk, id: e.pointerId, y: e.clientY, ziel: tippPos(d) };
+    zug = { g: g, ol: ol, li: li, marke: mk, id: e.pointerId, y: e.clientY, ziel: tippPos(d), schritt: g.dataset.tipp != null ? +g.dataset.tipp : null };
     li.classList.add("zieht"); document.documentElement.classList.add("ein-zieht");
     zugZiel(e.clientY); requestAnimationFrame(zugRollen);
   });
@@ -3040,13 +3057,18 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (!zug || e.pointerId !== zug.id) return;
     var z = zug; zug = null;
     z.marke.remove(); z.li.classList.remove("zieht"); document.documentElement.classList.remove("ein-zieht");
-    if (e.type === "pointerup") tippSetzen(z.ziel);
+    if (e.type === "pointerup") { if (z.schritt != null) tippZu(z.schritt, z.ziel); else tippSetzen(z.ziel); }
   }
   V.addEventListener("pointerup", zugEnde);
   V.addEventListener("pointercancel", zugEnde);
   V.addEventListener("keydown", function (e) {
     var g = e.target.closest(".griff"); if (!g || !ed() || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
     e.preventDefault();
+    if (g.dataset.tipp != null) {
+      var von = +g.dataset.tipp, hin = von + (e.key === "ArrowUp" ? -1 : 1);
+      if (tippZu(von, hin)) { hin = Math.max(0, Math.min(d.schritte.length - 1, hin)); g = V.querySelector('.griff[data-tipp="' + hin + '"]'); if (g) g.focus(); toast("Tipp nach Schritt " + (hin + 1)); }
+      return;
+    }
     var n = d.schritte.length, z = tippPos(d) + (e.key === "ArrowUp" ? -1 : 1);
     if (tippSetzen(z)) { g = V.querySelector(".griff"); if (g) g.focus(); z = Math.max(0, Math.min(n, z)); toast(z === 0 ? "Tipp vor Schritt 1" : "Tipp nach Schritt " + z); }
   });
