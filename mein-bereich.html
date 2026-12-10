@@ -4500,8 +4500,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var zeig = function (ok) {
       document.querySelectorAll(".ki-kopf details[open]").forEach(function (m) { m.open = false; });
       var satz = !ok ? "Die letzten Änderungen sind gerade nicht gespeichert. Wenn du die Seite jetzt verlässt, gehen sie verloren."
-        : angemeldet() ? "Dein Entwurf ist gespeichert. Du findest ihn in „Mein Bereich“ unter „Meine Ideen“."
-        : "Dein Entwurf ist auf diesem Gerät gespeichert. Öffnest du „Idee einreichen“ wieder, ist er noch da.";
+        : "Dein Entwurf ist gespeichert.";   /* kurz, Yannis 10.12.2026 */
       fenster(kopf("Seite verlassen?") + "<p>" + satz + "</p>" +
         '<button class="btn gross haupt" type="button" data-bleib>Weiter bearbeiten</button><button class="btn gross" type="button" data-geh>Seite verlassen</button>');
       FIN.querySelector("[data-bleib]").addEventListener("click", function () { F.close(); });
