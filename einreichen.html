@@ -495,6 +495,9 @@ html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
 .ein .bsp { position: relative; margin-top: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; justify-items: start; }
 .ein .bsp .vers { color: var(--muted); }
 .ein .bsp p { font: 400 16px/23px var(--f); color: var(--soft); }
+/* Anführungszeichen setzt die Seite selbst (Yannis 10.12.2026); leer bleibt der Platzhalter. */
+.ein .bsp p:not(:empty)::before { content: "„"; }
+.ein .bsp p:not(:empty)::after { content: "“"; }
 .ein .tipp { background: var(--k1); color: var(--k3); border-radius: 19px; padding: 16px; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; }
 .ein .tipp p { font: 400 16px/23px var(--f); grid-column: 2; }
 .ein .pruef { background: var(--paper); border: 1px solid var(--line); border-radius: 19px; padding: 16px; margin-top: 16px; }
@@ -1782,7 +1785,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         s = z.match(/^\d+[.)]\s*(.+)$/) || (z.charAt(0) !== ">" && /^[^|]{1,60}?\s*\|\s*\S/.test(z) ? [z, z.replace(/^[-•*–]\s*/, "")] : null); l = d.schritte[d.schritte.length - 1];
         /* Hing die Nummer dieses Schritts beim Kopieren am Ende des vorigen („… nicht. 2.“), kommt sie dort weg. */
         if (s && l && s[0] === z) { var nr = l.t.match(/\s(\d+)[.)]$/); if (nr && +nr[1] === d.schritte.length + 1) l.t = l.t.slice(0, nr.index); }
-        if (s) { var kt = s[1].match(/^([^|]{1,60}?)\s*\|\s*(.+)$/); d.schritte.push({ t: kt ? kt[2] : s[1], b: null, k: kt ? kt[1].replace(/\*\*/g, "").trim() : "", ph: phase || null }); phase = ""; } else if (!l) return; else if (z.charAt(0) === ">") an(l, "b", z.slice(1).trim()); else an(l, "t", z);
+        if (s) { var kt = s[1].match(/^([^|]{1,60}?)\s*\|\s*(.+)$/); d.schritte.push({ t: kt ? kt[2] : s[1], b: null, k: kt ? kt[1].replace(/\*\*/g, "").trim() : "", ph: phase || null }); phase = ""; } else if (!l) return; else if (z.charAt(0) === ">") an(l, "b", ohneZ(z.slice(1).trim())); else an(l, "t", z);
       } else if (teil === "GEPRUEFT") {
         l = d.pruef[d.pruef.length - 1];
         if (/^[+?]/.test(z)) d.pruef.push({ ok: z.charAt(0) === "+", t: z.slice(1).trim() });
@@ -1897,7 +1900,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var f = { v: 1, titel: T(x.titel), thema: T(x.thema), name: T(x.name), dauer: T(x.dauer), schwierigkeit: T(x.schwierigkeit), leitsatz: T(x.leitsatz),
       idee: x.idee.map(T).filter(Boolean), allgemein: T(x.allgemein),
       zutaten: x.zutaten.filter(function (z) { return T(z.n); }).map(function (z) { return { name: T(z.n), zusatz: T(z.u), kosten: z.k === "free" || z.k === "abo" ? z.k : "" }; }),
-      anleitung: x.schritte.filter(function (s) { return T(s.t); }).map(function (s) { var a = { text: T(s.t) }; if (T(s.k)) a.titel = T(s.k); if (T(s.ph)) a.phase = T(s.ph); if (T(s.b)) a.beispiel = T(s.b); return a; }),
+      anleitung: x.schritte.filter(function (s) { return T(s.t); }).map(function (s) { var a = { text: T(s.t) }; if (T(s.k)) a.titel = T(s.k); if (T(s.ph)) a.phase = T(s.ph); if (T(s.b)) a.beispiel = ohneZ(T(s.b)); return a; }),
       geprueft: x.pruef.map(function (q) { var g = { ok: !!q.ok, text: T(q.t) }; if (q.url) g.url = q.url; return g; }) };
     if (T(x.vorschlag)) f.kategorie_vorschlag = T(x.vorschlag);
     if (T(x.kernsatz)) f.kernsatz = T(x.kernsatz);
@@ -1925,7 +1928,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var x = { titel: s(f.titel), thema: s(f.thema), vorschlag: s(f.kategorie_vorschlag), name: s(f.name), dauer: s(f.dauer), schwierigkeit: s(f.schwierigkeit), leitsatz: s(f.leitsatz), kernsatz: s(f.kernsatz),
       idee: l(f.idee).map(s), allgemein: s(f.allgemein),
       zutaten: l(f.zutaten).map(function (z) { z = z || {}; return { n: s(z.name), u: s(z.zusatz), k: z.kosten === "free" || z.kosten === "abo" ? z.kosten : "" }; }),
-      schritte: l(f.anleitung).map(function (a) { a = a || {}; return { t: s(a.text), b: s(a.beispiel) || null, k: s(a.titel), ph: s(a.phase) || null }; }),
+      schritte: l(f.anleitung).map(function (a) { a = a || {}; return { t: s(a.text), b: ohneZ(s(a.beispiel)) || null, k: s(a.titel), ph: s(a.phase) || null }; }),
       geraet: GERAET[f.geraet] ? f.geraet : "", laeuftIn: LAEUFT[f.laeuftIn] ? f.laeuftIn : "", anbieter: ANBIETER[f.anbieter] ? f.anbieter : "", auchMit: Array.isArray(f.auchMit) ? f.auchMit.filter(function (k) { return AUCH[k]; }) : null, startNach: Number.isInteger(f.startNach) && f.startNach >= 0 ? f.startNach : null,
       tipp: s(f.tipp) || null, tippNach: s(f.tipp) && Number.isInteger(f.tippNach) && f.tippNach >= 0 ? f.tippNach : null,
       pruef: l(f.geprueft).map(function (g) { g = g || {}; var q = { ok: !!g.ok, t: s(g.text) }; if (/^https?:\/\//.test(s(g.url))) q.url = g.url; return q; }) };
@@ -2693,6 +2696,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   }
   var FELDER = [["Titel", function (x) { return T(x.titel); }], ["Die Idee", function (x) { return x.idee.join("").trim(); }],
     ["Anleitung", function (x) { return x.schritte.length; }]];
+  /* Beispielsatz ohne eigene Anführungszeichen: die setzen Editor und Ideenseite selbst (Yannis 10.12.2026). */
+  function ohneZ(t) { return String(t || "").replace(/^\s*["„“”»«]+\s*/, "").replace(/\s*["„“”»«]+\s*$/, ""); }
   function sauber(t) { return String(t || "").replace(/^\s*```[a-z]*\s*$/gim, "").replace(/\u00a0/g, " ").replace(/\uff5c/g, "|"); }
   /* Idee-Entwurf aus der KI übernehmen. still: ohne Scrollen und Schnipsel. */
   function nimm(t, still) {
