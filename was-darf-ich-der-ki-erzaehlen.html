@@ -4370,5 +4370,52 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los); else los();
 })();
 </script>
+<!-- Wissen im Umbau (Yannis 10.12.2026): Eine leicht unscharfe Ebene über dem Wissensbereich, darauf eine Karte mit Nachricht.
+     Man erkennt die Seite grob, lesen kann man nichts. Die Kopfzeile bleibt darüber bedienbar. Eingesetzt von werkzeug/bestand.py. -->
+<style id="ki-umbau-stil">
+.ki-umbau{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:96px 20px 24px;background:rgb(241 235 225 / .28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.ki-umbau__karte{box-sizing:border-box;width:min(420px,100%);padding:30px 28px 28px;border-radius:28px;background:#fbf8f3;box-shadow:0 1px 1px rgb(60 40 20 / .14),0 18px 40px -16px rgb(60 40 20 / .35);text-align:center;font-family:"Figtree",system-ui,sans-serif;color:#23201c;animation:ki-umbau-auf .5s cubic-bezier(.2,.9,.3,1.2) both}
+.ki-umbau__buehne{position:relative;width:150px;height:118px;margin:0 auto 18px}
+.ki-umbau__boden{position:absolute;left:18px;right:18px;bottom:4px;height:8px;border-radius:50%;background:rgb(60 40 20 / .12)}
+.ki-umbau__k{position:absolute;left:50%;width:66px;height:40px;margin-left:-33px;border-radius:7px;box-shadow:0 1px 1px rgb(60 40 20 / .18),0 4px 8px -4px rgb(60 40 20 / .3);animation:ki-umbau-stapel 4.2s cubic-bezier(.3,.7,.4,1) infinite both}
+.ki-umbau__k1{bottom:10px;background:#c0956a;--r:-4deg;animation-delay:0s}
+.ki-umbau__k2{bottom:46px;background:#d47a63;--r:5deg;animation-delay:.35s}
+.ki-umbau__k3{bottom:82px;background:#274357;--r:-2deg;animation-delay:.7s}
+.ki-umbau__k3::after{content:"";position:absolute;right:8px;top:9px;width:9px;height:9px;border-radius:50%;background:#fbf8f3}
+.ki-umbau__funke{position:absolute;width:10px;height:10px;opacity:0;animation:ki-umbau-funke 4.2s ease-out infinite}
+.ki-umbau__funke::before,.ki-umbau__funke::after{content:"";position:absolute;left:4px;top:0;width:2px;height:10px;border-radius:2px;background:#d47a63}
+.ki-umbau__funke::after{transform:rotate(90deg)}
+.ki-umbau__f1{left:6px;top:20px;animation-delay:1.1s}.ki-umbau__f2{right:4px;top:4px;animation-delay:1.25s}
+.ki-umbau__marke{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#e5ecdf;color:#2d4a2b;font-size:14px;font-weight:600}
+.ki-umbau h2{margin:0 0 10px;font-size:26px;line-height:1.15;letter-spacing:-.01em;font-weight:800}
+.ki-umbau p{margin:0 0 22px;font-size:17px;line-height:1.5;color:#4a443c}
+.ki-umbau a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:#23201c;color:#fbf8f3;font-size:17px;font-weight:600;text-decoration:none}
+.ki-umbau a:focus-visible{outline:3px solid #274357;outline-offset:3px}
+@keyframes ki-umbau-auf{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes ki-umbau-stapel{0%{opacity:0;transform:translateY(-60px) rotate(calc(var(--r) * -3))}14%{opacity:1;transform:translateY(4px) rotate(var(--r))}20%{transform:translateY(0) rotate(var(--r))}72%{opacity:1;transform:translateY(0) rotate(var(--r))}84%,100%{opacity:0;transform:translateY(6px) rotate(var(--r))}}
+@keyframes ki-umbau-funke{0%,100%{opacity:0;transform:scale(.4)}8%{opacity:1;transform:scale(1)}20%{opacity:0;transform:scale(1.3) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.ki-umbau__karte,.ki-umbau__k{animation:none}.ki-umbau__k{transform:rotate(var(--r))}.ki-umbau__funke{display:none}}
+@media (max-width:599.98px){.ki-umbau{padding-top:84px}.ki-umbau__karte{padding:26px 22px 24px}.ki-umbau h2{font-size:23px}}
+</style>
+<div class="ki-umbau" role="dialog" aria-modal="false" aria-labelledby="ki-umbau-t">
+  <div class="ki-umbau__karte">
+    <div class="ki-umbau__buehne" aria-hidden="true">
+      <span class="ki-umbau__boden"></span><span class="ki-umbau__k ki-umbau__k1"></span><span class="ki-umbau__k ki-umbau__k2"></span><span class="ki-umbau__k ki-umbau__k3"></span>
+      <span class="ki-umbau__funke ki-umbau__f1"></span><span class="ki-umbau__funke ki-umbau__f2"></span>
+    </div>
+    <span class="ki-umbau__marke">Im Umbau</span>
+    <h2 id="ki-umbau-t">Hier wird gerade gebastelt</h2>
+    <p>Wir räumen das Wissen neu ein, damit du schneller findest, was du brauchst. Bis dahin findest du alle Ideen auf der Startseite.</p>
+    <a href="/">Zu den Ideen</a>
+  </div>
+</div>
+<script>
+/* Die Kopfzeile soll scharf und bedienbar bleiben. Auf den übernommenen Seiten liegt sie in einem eigenen Stapel (isolation),
+   darum kommt die Ebene in denselben Stapel wie die Kopfzeile, direkt unter sie (z-index 25 gegen 30). */
+(function(){var u=document.querySelector(".ki-umbau"),k=document.querySelector(".ki-kopf");if(!u||!k)return;
+var e=k,top=k;while(e.parentElement&&e.parentElement!==document.body){e=e.parentElement;if(getComputedStyle(e).zIndex!=="auto")top=e}
+if(top.parentElement)top.parentElement.appendChild(u)})();
+</script>
+
 </body>
 </html>
