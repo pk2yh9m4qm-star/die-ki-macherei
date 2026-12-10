@@ -912,11 +912,17 @@
     gisBereit().then(function () {
       dlg.querySelectorAll('[data-google]').forEach(function (b) {
         if (b.getAttribute('data-gis') || b.getAttribute('data-gis-nein') || !b.offsetWidth) return;   // versteckter Schritt: beim Zeigen noch einmal
+        // Größe (Yannis 10.12.2026): Google baut den Knopf höchstens 400 px breit und 40 px hoch. Damit er so groß wirkt wie unsere
+        // Felder, wird er vergrößert (1,25 bis 1,4fach) und füllt die Breite. Klicks gehen auch vergrößert ganz normal.
+        var cw = b.offsetWidth, s = Math.min(1.4, Math.max(1.25, cw / 400)), w = Math.max(200, Math.min(400, Math.round(cw / s)));
         var box = document.createElement('div'); box.className = 'ki-gis';
-        box.style.cssText = 'display:flex;justify-content:center;min-height:44px;width:100%';
+        box.style.cssText = 'display:flex;justify-content:center;width:100%;min-height:' + Math.ceil(44 * s) + 'px';
+        var innen = document.createElement('div');
+        innen.style.cssText = 'transform:scale(' + s + ');transform-origin:top center';
+        box.appendChild(innen);
         b.parentNode.insertBefore(box, b.nextSibling);
-        google.accounts.id.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with',
-          logo_alignment: 'center', width: Math.max(200, Math.min(400, Math.round(b.offsetWidth))), locale: 'de' });
+        google.accounts.id.renderButton(innen, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with',
+          logo_alignment: 'center', width: w, locale: 'de' });
         b.setAttribute('data-gis', '1'); b.style.display = 'none';
         // Zeigt Google keinen Button (Adresse nicht freigegeben, Sperre im Browser), kommt der bisherige zurück.
         setTimeout(function () {
