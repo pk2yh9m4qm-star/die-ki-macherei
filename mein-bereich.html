@@ -3432,7 +3432,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       einreichen: function (id) { var z = Z[id]; z.status = z.status === "entwurf" ? "wartet" : "aenderung"; spiegel(z); return gib(null); },
       zurueckziehen: function (id) { var z = Z[id]; z.status = z.status === "wartet" ? "entwurf" : "online"; spiegel(z); return gib(null); },
       loeschen: function (id) { delete Z[id]; return gib({ id: id }); },
-      freigeben: function (id, a) { var z = Z[id]; z.status = "online"; z.fassung_online = tief(z.fassung_neu); z.adresse = z.adresse || a; spiegel(z); return gib(null); },
+      freigeben: function (id, a, b) { var z = Z[id]; if (b) z.bild = b; z.status = "online"; z.fassung_online = tief(z.fassung_neu); z.adresse = z.adresse || a; spiegel(z); return gib(null); },
       /* Bildvorschläge im Beispiel: nach 4 Sekunden zwei vorhandene Bilder. */
       bildAnfordern: function (id) { BILD[id] = { status: "wartet", vorschlaege: [], seit: Date.now() }; return gib(null); },
       bildAuftrag: function (id) {
@@ -3522,8 +3522,10 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   }
   /* Bildvorschläge (Yannis 08.12.2026): „Bild erstellen lassen“ legt einen Auftrag an (SP.bildAnfordern), der Mac erzeugt 2 Bilder
      (werkzeug/bild_vorschlaege.py). Bis sie da sind, fragt der Editor alle 8 Sekunden nach. Dann blättert man mit den Pfeilen,
-     „Dieses Bild nehmen“ setzt es als Bild der Einreichung, „Freigeben“ bringt die Idee damit online. */
-  var bildA = null, bildI = 0, bildZeit = null, bildNotiz = "";
+     „Dieses Bild nehmen“ setzt es als Bild der Einreichung, „Freigeben“ bringt die Idee damit online.
+     Yannis 10.12.2026: Kein Knopf „Dieses Bild nehmen“ mehr. Das Bild, das beim Fertigstellen offen ist, wird das Bild der Idee.
+     Beim Öffnen steht die Auswahl darum auf dem jetzigen Bild, damit Fertigstellen es nicht aus Versehen tauscht. */
+  var bildA = null, bildI = 0, bildZeit = null, bildNotiz = "", bildAufJetzt = true;
   function bildPlatz() {
     var a = bildA, v = (a.vorschlaege || []).slice();
     /* Das jetzige Bild bleibt in der Auswahl, auch wenn es aus keinem Auftrag stammt. */
@@ -3535,8 +3537,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (a.status === "fehler" || !v.length)
       return '<div class="platz bv-warten"><span>Die Bilder konnten nicht entstehen.' + (a.meldung ? "<small>" + esc(a.meldung) + "</small>" : "") +
         '<button class="btn" type="button" data-akt="bild">Noch mal versuchen</button></span></div>';
+    if (bildAufJetzt) { bildAufJetzt = false; bildI = 0; v.forEach(function (y, j) { if (zeile && y.name === zeile.bild) bildI = j; }); }
     bildI = Math.max(0, Math.min(bildI, v.length - 1));
-    var x = v[bildI], gewaehlt = zeile && zeile.bild === x.name;
+    var x = v[bildI];
     var pf = function (r, l) { return '<button class="bv-pfeil bv-' + r + '" type="button" data-akt="bildblatt:' + (r === "vor" ? -1 : 1) + '" aria-label="' + l + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (r === "vor" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6") + '"/></svg></button>'; };
     /* Yannis 09.12.2026: Das Motiv bleibt frei. Nehmen ist ein kleiner runder Knopf oben rechts, ein Klick aufs Bild zeigt es groß.
        Darunter eine Notiz: Mit Notiz passen die nächsten Vorschläge dieses Motiv an, ohne Notiz kommen zwei neue. Mit Notiz kommen drei Spielarten (nah, anderer Blickwinkel, neu gedacht). */
@@ -3544,8 +3547,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       '<button class="bv-gross" type="button" data-akt="bildgross" aria-label="Bild groß ansehen"><img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + (x.art ? ", " + esc(x.art) : "") + '"></button>' +
       (v.length > 1 ? pf("vor", "Voriger Vorschlag") + pf("nach", "Nächster Vorschlag") : "") +
       (v.length > 1 ? '<span class="bv-zahl">' + (bildI + 1) + " von " + v.length + "</span>" : "") +
-      (gewaehlt ? '<span class="bv-wahl bv-gewaehlt" role="img" aria-label="Gewählt" title="Gewählt">' + I(L.ok) + "</span>"
-        : '<button class="bv-wahl" type="button" data-akt="bildnehmen" aria-label="Dieses Bild nehmen" title="Dieses Bild nehmen">' + I(L.ok) + "</button>") + "</div>" +
+      "</div>" +
       '<div class="bv-unter"><label class="bv-notiz"><span>Notiz zu diesem Motiv</span><textarea data-bild-notiz rows="2" placeholder="Zum Beispiel: weniger Gegenstände, wärmeres Licht">' + esc(bildNotiz) + "</textarea></label>" +
       '<button class="bv-neu" type="button" data-akt="bild">' + (bildNotiz.trim() ? "Dieses Motiv anpassen" : "Neue Vorschläge") + "</button></div>";
   }
@@ -3581,10 +3583,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     dl.addEventListener("close", function () { dl.remove(); var g = V.querySelector('[data-akt="bildgross"]'); if (g) g.focus(); });
     document.body.appendChild(dl); dl.showModal();
   }
-  function bildNehmen() {
-    var x = bildA && bildA.liste && bildA.liste[bildI]; if (!x || !zeile) return;
-    SP.bildWaehlen(zeile.id, x.name).then(function () { zeile.bild = x.name; zeigen(); toast("Bild gewählt"); }, fehlschlag);
-  }
+  /* Das offene Bild (beim Fertigstellen übernommen); null, solange keine fertigen Vorschläge da sind. */
+  function bildOffen() { var x = bildA && bildA.status === "fertig" && bildA.liste && bildA.liste[bildI]; return x ? x.name : null; }
   function zeigen(fokus) {
     var p = $("#pruef"), tp = d ? tippPos(d) : 0, tippHtml = d && d.tipp != null && (ed() || d.tipp) ? '<li class="tipp">' + I(L.birne) + '<span class="vers">Tipp</span>' + X("deltipp", "Tipp entfernen") +
       (ed() && d.schritte.length ? '<button class="griff" type="button" aria-label="Tipp verschieben (Pfeiltasten hoch und runter)" title="Zum Verschieben ziehen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></button>' : "") +
@@ -3858,8 +3858,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     h.disabled = true; schmutzig = true;
     sichern().then(function (ok) {
       if (!ok || !zeile) throw { grund: "nicht-gespeichert" };
-      if (freigabeModus()) return SP.freigeben(zeile.id, zeile.adresse ? null : adr, null).then(function () {
-        zeile.status = "online"; zeile.adresse = zeile.adresse || adr; zeile.fassung_online = zuFassung(d);
+      if (freigabeModus()) return SP.freigeben(zeile.id, zeile.adresse ? null : adr, bildOffen()).then(function () {
+        zeile.status = "online"; zeile.bild = bildOffen() || zeile.bild; zeile.adresse = zeile.adresse || adr; zeile.fassung_online = zuFassung(d);
         modus = "view"; $("#mEdit").setAttribute("aria-pressed", "false"); $("#mView").setAttribute("aria-pressed", "true");
         toast("Freigegeben."); hinweis("<p><b>Freigegeben.</b> Ist in ein paar Minuten online unter /idee/" + esc(zeile.adresse) + ".</p>" +
           '<a class="btn" href="' + ZUR_FREIGABE + '">Zur Freigabe</a>');
@@ -4377,7 +4377,6 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var b = e.target.closest("[data-akt]"); if (!b) return;
     var t = b.dataset.akt.split(":"), a = t[0], i = +t[1];
     if (a === "bild") { bildAnfordern(); return; }
-    if (a === "bildnehmen") { bildNehmen(); return; }
     if (a === "bildgross") { bildGross(); return; }
     if (a === "bildblatt") { var nv = bildA && bildA.liste && bildA.liste.length || 1; bildI = (bildI + i + nv) % nv; zeigen(); var bp = V.querySelector('[data-akt="bildblatt:' + i + '"]'); if (bp) bp.focus(); return; }
     if (!ed()) return;
@@ -4501,7 +4500,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       if (gesperrt()) modus = "view";
       $("#mEdit").setAttribute("aria-pressed", String(modus === "edit")); $("#mView").setAttribute("aria-pressed", String(modus === "view"));
       if (z) stufe = 2; else stufeLaden();
-      bildA = null; bildI = 0; bildLaden();
+      bildA = null; bildI = 0; bildAufJetzt = true; bildLaden();
       zeigen(); weg(); nachherWeiter(nach, weiter);
     }, function (e) {
       if (mein !== lauf) return;
@@ -4672,7 +4671,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function zuruecksetzen() {
     clearTimeout(speichernZeit);
     d = null; zeile = null; rolle = "gast"; modus = "edit"; hist = []; vorher = null; geaendert = { n: 0, weg: 0 }; schmutzig = false;
-    clearTimeout(bildZeit); bildA = null; bildI = 0;
+    clearTimeout(bildZeit); bildA = null; bildI = 0; bildAufJetzt = true;
     $("#feld").value = ""; $("#ein").value = ""; $("#meld").hidden = true; $("#fehlt").hidden = true; $("#aehnlich").hidden = true;
     var a = $("#adresse"); a.value = ""; delete a.dataset.selbst;
     hinweis(""); $("#haupt").hidden = false; stufe = 0; pstufe("zu");
