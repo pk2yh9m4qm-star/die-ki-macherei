@@ -1756,6 +1756,8 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ein .bv-gewaehlt { background: var(--ink); color: var(--white); cursor: default; }
 .ein .bv-gewaehlt:hover { background: var(--ink); }
 .ein .bv-unter { order: 4; display: grid; gap: 8px; margin: 12px 0 4px; }
+.ein .bv-kat { order: 4; margin: 10px 0 4px; color: #b3261e; font: 600 15px/20px var(--f); }
+.ein .tag.kat[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #b3261e; }
 .ein .bv-notiz { display: grid; gap: 4px; font: 600 14px/20px var(--f); color: var(--muted); }
 .ein .bv-notiz textarea { width: 100%; resize: vertical; min-height: 64px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); font: 400 16px/22px var(--f); }
 .ein .bv-neu { justify-self: start; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font: 600 14px/20px var(--f); color: var(--ink); cursor: pointer; }
@@ -3655,11 +3657,20 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   var PFEIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
   function katTag() {
     var vs = !T(d.thema) && T(d.vorschlag), text = T(d.thema) || (vs ? "Vorschlag: " + T(d.vorschlag) : "");
-    if (ed()) return '<button class="tag kat katw' + (vs ? " vs" : "") + '" type="button" data-kat aria-haspopup="dialog" aria-label="Kategorie: ' + esc(text || "keine") + ', ändern">' + esc(text || "Kategorie wählen") + PFEIL + "</button>";
+    if (ed()) return '<button class="tag kat katw' + (vs ? " vs" : "") + '" type="button" data-kat aria-haspopup="dialog"' + (bildKatFehlt() ? ' aria-invalid="true" aria-describedby="bv-kat"' : "") + ' aria-label="Kategorie: ' + esc(text || "keine") + ', ändern">' + esc(text || "Kategorie wählen") + PFEIL + "</button>";
     return text ? '<span class="tag kat' + (vs ? " vs" : "") + '">' + esc(text) + "</span>" : "";
   }
   var offenerVorschlag = function () { return !!(d && !T(d.thema) && T(d.vorschlag)); };
+  /* Yannis 16.12.2026: Ohne Kategorie startet „Bild erstellen lassen“ nichts. Nach dem Klick steht der Hinweis darum direkt unter
+     dem Bild, und die Kategorie oben ist rot umrandet, bis eine gewählt ist (vorher nur ein Toast unten am Rand, der übersehen wurde). */
+  var bildOhneKat = false;
+  function katFest() { return !!(d && T(d.thema) && THEMEN[T(d.thema).toLowerCase()]); }
+  function bildKatFehlt() { if (bildOhneKat && katFest()) bildOhneKat = false; return bildOhneKat && freigabeModus() && ed(); }
   function platz() {
+    var h = platzInnen();
+    return bildKatFehlt() ? h + '<p class="bv-kat" id="bv-kat" role="status">Wähl zuerst eine Kategorie, dann entsteht das Bild in ihrer Farbe.</p>' : h;
+  }
+  function platzInnen() {
     /* Hat die Idee ein Bild, zeigt der Editor es (Yannis 08.12.2026, 14:32), Adresse aus MBE.bildAdresse wie überall.
        Fehlt die Datei noch (Idee noch nicht gebaut), wird daraus der Platzhalter. */
     var leer = freigabeModus() ? "Das Bild fehlt noch" : "Das Bild kommt von der KI-Macherei dazu";
@@ -3719,7 +3730,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function bildAnfordern() {
     if (!SP || !SP.bildAnfordern || !zeile) { toast("Bildvorschläge gibt es hier gerade nicht."); return; }
     /* Yannis 09.12.2026: Das Bild bekommt die Farbe der Kategorie. Ohne feste Kategorie gäbe es eine falsche Farbe. */
-    if (!d || !T(d.thema) || !THEMEN[T(d.thema).toLowerCase()]) { toast("Wähl zuerst eine Kategorie. Das Bild bekommt ihre Farbe."); return; }
+    if (!katFest()) { bildOhneKat = true; zeigen(); var k = V.querySelector("[data-kat]"); if (k) k.focus({ preventScroll: true }); return; }
     var alt = bildA, x = alt && alt.liste && alt.liste[bildI], notiz = bildNotiz.trim(), basis = notiz && x ? x.name : null;
     bildA = { status: "wartet", vorschlaege: [] }; zeigen();
     sichern().then(function () { return SP.bildAnfordern(zeile.id, notiz, basis); })
