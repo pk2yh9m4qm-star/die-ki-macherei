@@ -1127,7 +1127,115 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
   .ein:not(.eingebettet) #teilen .dein { order: 1; }
   .ein:not(.eingebettet) #teilen .stimmen { order: 2; margin: 32px 0 0; }
 }
-</style>  <style>#herz-ablage{display:none!important}</style>  <style>html:root body .ki-kopf.ki-kopf.ki-kopf a.ki-kopf__neu.ki-kopf__neu.ki-kopf__neu.ki-kopf__neu,html:root body .ki-kopf.ki-kopf.ki-kopf a.ki-kopf__neu-zeile.ki-kopf__neu-zeile.ki-kopf__neu-zeile.ki-kopf__neu-zeile{display:none!important}</style> <h1 class="auftakt ein-titel"><b>Idee teilen.</b> Zeig anderen, wobei dir KI geholfen hat.</h1> <div class="ein" id="ein-wurzel"> <div class="hinweis" id="hinweis" role="status" hidden></div> <div id="teilen" class="gespr"> <section class="stimmen" aria-labelledby="st-titel"> <div class="st-kopf"><h2 class="st-label" id="st-titel">Was andere teilen</h2><button type="button" class="st-halt" id="st-halt" aria-pressed="false" aria-label="Laufende Zitate anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"></path><path class="p-play" d="M8 5.5v13l10.5-6.5z"></path></svg></button></div> <div class="st-rahmen"><div class="st-zone" id="st-zone"><div class="st-innen" id="st-innen"> <p class="st-z" style="--hell:#edabb2;--tief:#5c2331;">„Beim Gassigehen kommen mir die besten Gedanken, und dann sind sie wieder weg …“</p><p class="st-z r" style="--hell:#b0c8a8;--tief:#23473d;">„Meine Arbeit dokumentieren? Hasse ich …“</p><p class="st-z" style="--hell:#edabb2;--tief:#5c2331;">„Mein Downloads-Ordner war ein einziges Chaos …“</p><p class="st-z r" style="--hell:#a8c2d1;--tief:#274357;">„Jeden Abend mehrere Jobportale durchklicken …“</p><p class="st-z" style="--hell:#a0cbca;--tief:#0c3d42;">„Ich hab ein hochoffizielles Schreiben bekommen und wusste nicht weiter …“</p> </div></div></div> </section> <section class="dein" id="los" aria-label="Deine Idee"> <div id="schritt1"> <div class="pfeld zu" id="pfeld"> <div class="pkopf"><p class="k1">Erzähl es deiner KI.</p><p class="k2">Sie öffnet sich mit dem fertigen Prompt, fragt dich kurz aus und schreibt daraus deine Idee.</p></div> <div class="pfu start"> <a class="btn haupt" id="sGpt" target="_blank" rel="noopener" aria-label="Prompt an ChatGPT senden">ChatGPT</a> <a class="btn" id="sClaude" target="_blank" rel="noopener" aria-label="Prompt an Claude senden">Claude</a> </div> <p class="danach">Danach fügst du den Entwurf hier ein.</p> <div class="pzeile"> <button class="pmehr" type="button" id="pmehr" aria-controls="ptxt" aria-expanded="false"><span>Prompt ansehen</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button> <div class="kopz"><button class="kop" type="button" id="pkop"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></span><span>Kopieren</span></button></div> </div> <div class="ptxt" id="ptxt"></div> </div> <button class="link lk44 schonda" type="button" id="schonda">Idee-Entwurf schon fertig?</button> </div> <div id="schritt2" hidden> <div class="karte2"> <div class="k2oben"><button class="zurueck" type="button" id="nochmal2"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span>Zurück</span></button></div> <div class="pkopf"><p class="k1">Fertig erzählt?</p><p class="k2">Dann füg hier ein, was deine KI geschrieben hat.</p></div> <div class="einbox" id="einbox"> <label class="sr" for="ein">Idee-Entwurf einfügen</label> <textarea id="ein" spellcheck="false" placeholder="Idee-Entwurf hier einfügen" aria-describedby="meld"></textarea> <p class="meld" id="meld" role="alert" hidden></p> </div> <p class="klein">Erst mal siehst nur du ihn.</p> </div> <button class="link lk44" type="button" id="zumprompt" hidden>Zum Prompt</button> <button class="link lk44" type="button" id="bsp" hidden>Beispiel einfügen</button> <button class="link lk44" type="button" id="zurueckE" hidden>Zurück zu meinem Entwurf</button> </div> </section> </div> <div class="wegklein" id="wegklein" hidden> <button class="link lk44" type="button" id="nochmal">Anderen Idee-Entwurf einfügen</button> </div> <section id="seite" aria-labelledby="ueber" hidden> <div class="kopfz"><h2 id="ueber">Dein Entwurf</h2><span id="status"></span></div> <p class="unter" id="unter">Den siehst erst mal nur du. Hier kannst du noch alles anpassen.</p> <div class="fehlt" id="fehlt" hidden></div> <p class="aehnlich" id="aehnlich" hidden></p> <div class="leiste"> <div class="seg" role="group" aria-label="Ansicht"><button type="button" id="mEdit" aria-pressed="true">Bearbeiten</button><button type="button" id="mView" aria-pressed="false">Ansehen</button></div> <span class="werk"><button class="rund" type="button" id="undo" aria-label="Rückgängig" title="Rückgängig" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="btn haupt" type="button" id="haupt">Einreichen</button></span> </div> <div class="stand"><span id="stand" role="status" aria-live="polite"></span></div> <span class="sr" id="tzahl-ansage" aria-live="polite"></span> <div class="aktzeile" id="aktz" hidden> <span id="aktt"></span> <div class="katv" id="katv" hidden></div> <label id="adresse-feld" hidden>Adresse der Seite<input id="adresse" autocomplete="off" spellcheck="false" inputmode="url" aria-describedby="adresse-hilfe"><small id="adresse-hilfe">Steht nach /idee/ und lässt sich später nicht ändern.</small></label> </div> <div class="vorschau"><div id="vor"></div></div> <div class="ende" id="ende" hidden><button class="btn haupt" type="button" id="haupt2">Einreichen</button></div> <div class="neu" id="neubox" hidden><p>Geht der Entwurf in die falsche Richtung?</p><button class="btn" type="button" id="neustart">Neu starten</button></div> <div class="pruef" id="pruef" hidden></div> </section> <textarea id="feld" hidden aria-hidden="true" tabindex="-1"></textarea> </div> <dialog class="ein-fenster" id="fenster" aria-labelledby="ft"> <div class="in" id="fin"></div> </dialog> <div class="ein-toast" id="ein-toast" role="status" aria-live="polite"><span></span></div> <script type="module">const a=`Ich habe auf der KI-Macherei eine Idee gefunden und möchte sie jetzt selbst ausprobieren. Begleite mich dabei, ehrlich und auf Augenhöhe, wie jemand, der das schon oft gemacht hat.
+
+/* ---------- Eigene Bilder (Yannis 16.12.2026, Nachtrag nach UX-/Design-Prüfung) ----------
+   Fläche: erstes Bild bleibt die Bildfläche (.platz), dahinter die Bilder des Creators, durchwischbar wie auf der Ideenseite. Nur Zähler,
+   keine Punkte; Pfeile nur mit Mauszeiger. Weicht ein Bild deutlich vom Format ab (ganz-h Handy 3:2, ganz-c Computer 4:3), steht es ganz
+   darin als Blatt auf dem hellen Kategorieverlauf, sonst füllt es. Unterschrift einzeilig unter der Fläche. */
+.ein .ebplatz { display: contents; }
+.ein .ebuehne { order: 4; margin: 0 -16px; }
+.ein .eflaeche { position: relative; }
+.ein .ereihe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ein .ereihe::-webkit-scrollbar { display: none; }
+.ein .eslide { flex: 0 0 100%; scroll-snap-align: center; position: relative; }
+.ein .eslide > .platz { margin: 0; order: 0; border-radius: 0; }
+.ein .eslide.eigen { aspect-ratio: 3 / 2; overflow: hidden; background: linear-gradient(160deg, var(--k1), color-mix(in srgb, var(--k1) 70%, var(--k2))); }
+.ein .ef-gross { position: absolute; inset: 0; border: 0; padding: 0; margin: 0; background: none; cursor: zoom-in; display: block; width: 100%; }
+.ein .ef-gross:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.ein .ef-gross.still:focus-visible { outline: none; }
+.ein .eslide.eigen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ein .eslide.eigen img:not([src]) { visibility: hidden; }
+.ein .eslide.ganz-h img { margin: auto; width: auto; height: auto; max-width: 88%; max-height: 88%; border-radius: 8px; box-shadow: var(--cr); }
+.ein .eslide.laedt img { opacity: .6; }
+.ein .ef-lupe { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); box-shadow: var(--rl); color: var(--ink); pointer-events: none; }
+.ein .ef-lupe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.ein .ef-zahl { position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgb(35 32 28 / .8); color: var(--ondark); font: 600 14px/20px var(--f); pointer-events: none; font-variant-numeric: tabular-nums; }
+.ein .ef-pfeil[hidden] { display: none; }
+.ein .ef-x { position: absolute; left: 8px; top: 8px; z-index: 1; width: 44px; height: 44px; border: 0; padding: 0; border-radius: 50%; background: none; display: grid; place-items: center; }
+.ein .ef-x::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); box-shadow: var(--rl); }
+.ein .ef-x svg.i { position: relative; width: 20px; height: 20px; stroke-width: 1.8; }
+.ein .ef-x:hover::before { background: var(--white); }
+.ein .ef-unter { margin: 8px 16px 0; min-height: 20px; font: 400 14px/20px var(--f); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ein .ebuehne.gea .eflaeche { outline: 3px solid #e6c34a; outline-offset: 2px; }
+/* Ziehen von Dateien auf die Fläche: Umriss */
+.ein .ebplatz > .eb-ueber { outline: 3px dashed var(--ink); outline-offset: -6px; }
+.ein .ebplatz > .ebuehne.eb-ueber { outline: 0; }
+.ein .ebplatz > .ebuehne.eb-ueber .eflaeche { outline: 3px dashed var(--ink); outline-offset: -6px; }
+
+/* Plus-Link mit „i“, Hinweiszeile, Zeilen */
+.ein .eb { order: 4; display: grid; gap: 4px; margin: 6px 0 4px; }
+.ein .eb.gea { box-shadow: -8px 0 0 #f3e3a5; }
+.ein .eb-plusreihe { align-items: center; gap: 0 2px; }
+.ein .eb-info { width: 44px; height: 44px; border: 0; padding: 0; background: none; border-radius: 50%; display: grid; place-items: center; color: var(--muted); cursor: pointer; }
+.ein .eb-info svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.ein .eb-info svg .punkt { fill: currentColor; }
+.ein .eb-info:hover, .ein .eb-info[aria-expanded="true"] { color: var(--ink); }
+.ein .eb-infotext { margin: -4px 0 6px; font: 400 14px/20px var(--f); color: var(--muted); max-width: 52ch; }
+.ein .eb-infotext[hidden] { display: none; }
+.ein .eb-datei { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ein .eb-fehler { font: 600 15px/20px var(--f); color: #b3261e; }
+.ein .eb-fehler[hidden] { display: none; }
+.ein .eb-zeilen { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; container-type: inline-size; }
+.ein .eb-z { position: relative; display: grid; grid-template-columns: 44px 88px minmax(0, 1fr) 44px; grid-template-areas: "g m t x"; align-items: center; gap: 0 6px; padding: 6px 4px 6px 0; border-radius: 14px; background: none; transition: box-shadow .15s; }
+.ein .eb-griff { width: 44px; height: 44px; border: 0; padding: 0; background: none; display: grid; place-items: center; color: var(--muted); cursor: grab; touch-action: none; border-radius: 10px; }
+.ein .eb-griff svg.i { width: 20px; height: 20px; }
+.ein .eb-griff svg.i circle { fill: currentColor; stroke: none; }
+.ein .eb-griff:hover { color: var(--ink); }
+.ein .eb-mini { position: relative; width: 88px; height: 66px; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: linear-gradient(160deg, var(--k1), color-mix(in srgb, var(--k1) 70%, var(--k2))); box-shadow: var(--cr); cursor: pointer; }
+.ein .eb-mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; user-select: none; }
+.ein .eb-mini img:not([src]) { visibility: hidden; }
+.ein .eb-z.laedt .eb-mini img { opacity: .65; }
+.ein .eb-fort { position: absolute; left: 8px; right: 8px; bottom: 8px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .75); overflow: hidden; }
+.ein .eb-fort i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(var(--f, 0)); transition: transform .2s; }
+.ein .eb-text { width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-radius: 8px; background: none; font: 400 16px/22px var(--f); color: var(--ink); }
+.ein .eb-text::placeholder { color: var(--muted); opacity: 1; }
+.ein .eb-text:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ein .eb-x { width: 44px; height: 44px; border: 0; padding: 0; background: none; display: grid; place-items: center; position: relative; }
+.ein .eb-x::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); box-shadow: var(--rl); }
+.ein .eb-x svg.i { position: relative; width: 18px; height: 18px; stroke-width: 1.8; }
+.ein .eb-x:hover::before { background: var(--white); box-shadow: var(--hl); }
+.ein .eb-x:active::before { background: var(--inset); box-shadow: var(--pl); }
+.ein .eb-griff { grid-area: g; } .ein .eb-mini { grid-area: m; } .ein .eb-text { grid-area: t; } .ein .eb-x { grid-area: x; }
+/* Schmale Spalte (Computer, rechte Seite): Bildunterschrift in die zweite Zeile, sonst bliebe ihr kein Platz. */
+@container (max-width: 300px) {
+  .ein .eb-z { grid-template-columns: 44px 88px minmax(0, 1fr) 44px; grid-template-areas: "g m . x" "g t t t"; }
+}
+.ein .eb-zf { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font: 600 14px/20px var(--f); color: #b3261e; }
+.ein .eb-zf button { min-height: 44px; padding: 0; border: 0; background: none; font: 600 14px/20px var(--f); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ein .eb-z.zieht { z-index: 5; background: var(--card); box-shadow: var(--cr); transition: none; }
+.ein .eb-z.zieht .eb-griff { cursor: grabbing; }
+.ein .eb-z.ziel { box-shadow: 0 0 0 2px var(--ink); }
+@media (prefers-reduced-motion: reduce) { .ein .eb-fort i, .ein .eb-z { transition: none; } }
+@media (min-width: 960px) {
+  .ein .ebuehne { margin: 0; }
+  .ein .ereihe { border-radius: 24px; }
+  .ein .ef-unter { margin: 8px 0 0; }
+  .ein .eslide > .platz { border-radius: 0; }
+  .ein .eslide.eigen { aspect-ratio: 4 / 3; }
+  .ein .eslide.ganz-h:not(.ganz-c) img { margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; border-radius: 0; box-shadow: none; }
+  .ein .eslide.ganz-c img { margin: auto; width: auto; height: auto; max-width: 88%; max-height: 88%; border-radius: 8px; box-shadow: var(--cr); }
+}
+/* Große Ansicht (im Dokument, nicht in .ein) */
+html.eg-offen { overflow: hidden; }
+.egross { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #23201c; color: #fbf7f0; overflow: hidden; font-family: "Figtree", system-ui, sans-serif; }
+.egross::backdrop { background: #23201c; }
+.egross .eg-reihe { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.egross .eg-reihe::-webkit-scrollbar { display: none; }
+.egross .eg-bild { flex: 0 0 100%; scroll-snap-align: center; margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; align-items: center; justify-items: center; padding: calc(72px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
+.egross .eg-rahmen { position: relative; width: 100%; height: 100%; min-height: 0; max-height: calc(100dvh - 150px); }
+.egross .eg-rahmen img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 8px; touch-action: pan-x pinch-zoom; }
+.egross figcaption { font: 400 16px/24px "Figtree", system-ui, sans-serif; text-align: center; max-width: 58ch; }
+.egross .eg-zahl { position: absolute; left: 16px; top: calc(16px + env(safe-area-inset-top, 0px)); padding: 0 12px; border-radius: 999px; background: rgb(255 255 255 / .14); font: 600 14px/36px "Figtree", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.egross .eg-zu, .egross .eg-p { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(60 45 30 / .16); background: #fbf8f2; color: #23201c; display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 1px 2px rgb(96 72 46 / .16), inset 0 1px 0 rgb(255 255 255 / .8); }
+.egross .eg-zu { right: 16px; top: calc(12px + env(safe-area-inset-top, 0px)); }
+.egross .eg-p { top: 50%; translate: 0 -50%; display: none; }
+.egross .eg-vor { left: 16px; } .egross .eg-nach { right: 16px; }
+.egross .eg-p[hidden] { display: none !important; }
+.egross svg { width: 22px; height: 22px; fill: none; stroke: #23201c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.egross .eg-zu:hover, .egross .eg-p:hover { background: #fff; }
+.egross .eg-zu:focus-visible, .egross .eg-p:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (min-width: 900px) { .egross .eg-p { display: grid; } .egross .eg-bild { padding: 72px 96px 32px; } }
+</style>  <style>#herz-ablage{display:none!important}</style>  <style>html:root body .ki-kopf.ki-kopf.ki-kopf a.ki-kopf__neu.ki-kopf__neu.ki-kopf__neu.ki-kopf__neu,html:root body .ki-kopf.ki-kopf.ki-kopf a.ki-kopf__neu-zeile.ki-kopf__neu-zeile.ki-kopf__neu-zeile.ki-kopf__neu-zeile{display:none!important}</style> <h1 class="auftakt ein-titel"><b>Idee teilen.</b> Zeig anderen, wobei dir KI geholfen hat.</h1> <div class="ein" id="ein-wurzel"> <div class="hinweis" id="hinweis" role="status" hidden></div> <div id="teilen" class="gespr"> <section class="stimmen" aria-labelledby="st-titel"> <div class="st-kopf"><h2 class="st-label" id="st-titel">Was andere teilen</h2><button type="button" class="st-halt" id="st-halt" aria-pressed="false" aria-label="Laufende Zitate anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M9 6v12M15 6v12"></path><path class="p-play" d="M8 5.5v13l10.5-6.5z"></path></svg></button></div> <div class="st-rahmen"><div class="st-zone" id="st-zone"><div class="st-innen" id="st-innen"> <p class="st-z" style="--hell:#edabb2;--tief:#5c2331;">„Mein Downloads-Ordner war ein einziges Chaos …“</p><p class="st-z r" style="--hell:#b0c8a8;--tief:#23473d;">„Meine Arbeit dokumentieren? Hasse ich …“</p><p class="st-z" style="--hell:#a8c2d1;--tief:#274357;">„Jeden Abend mehrere Jobportale durchklicken …“</p><p class="st-z r" style="--hell:#edabb2;--tief:#5c2331;">„Beim Gassigehen kommen mir die besten Gedanken, und dann sind sie wieder weg …“</p><p class="st-z" style="--hell:#a0cbca;--tief:#0c3d42;">„Ich hab ein hochoffizielles Schreiben bekommen und wusste nicht weiter …“</p> </div></div></div> </section> <section class="dein" id="los" aria-label="Deine Idee"> <div id="schritt1"> <div class="pfeld zu" id="pfeld"> <div class="pkopf"><p class="k1">Erzähl es deiner KI.</p><p class="k2">Sie öffnet sich mit dem fertigen Prompt, fragt dich kurz aus und schreibt daraus deine Idee.</p></div> <div class="pfu start"> <a class="btn haupt" id="sGpt" target="_blank" rel="noopener" aria-label="Prompt an ChatGPT senden">ChatGPT</a> <a class="btn" id="sClaude" target="_blank" rel="noopener" aria-label="Prompt an Claude senden">Claude</a> </div> <p class="danach">Danach fügst du den Entwurf hier ein.</p> <div class="pzeile"> <button class="pmehr" type="button" id="pmehr" aria-controls="ptxt" aria-expanded="false"><span>Prompt ansehen</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button> <div class="kopz"><button class="kop" type="button" id="pkop"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></span><span>Kopieren</span></button></div> </div> <div class="ptxt" id="ptxt"></div> </div> <button class="link lk44 schonda" type="button" id="schonda">Idee-Entwurf schon fertig?</button> </div> <div id="schritt2" hidden> <div class="karte2"> <div class="k2oben"><button class="zurueck" type="button" id="nochmal2"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span>Zurück</span></button></div> <div class="pkopf"><p class="k1">Fertig erzählt?</p><p class="k2">Dann füg hier ein, was deine KI geschrieben hat.</p></div> <div class="einbox" id="einbox"> <label class="sr" for="ein">Idee-Entwurf einfügen</label> <textarea id="ein" spellcheck="false" placeholder="Idee-Entwurf hier einfügen" aria-describedby="meld"></textarea> <p class="meld" id="meld" role="alert" hidden></p> </div> <p class="klein">Erst mal siehst nur du ihn.</p> </div> <button class="link lk44" type="button" id="zumprompt" hidden>Zum Prompt</button> <button class="link lk44" type="button" id="bsp" hidden>Beispiel einfügen</button> <button class="link lk44" type="button" id="zurueckE" hidden>Zurück zu meinem Entwurf</button> </div> </section> </div> <div class="wegklein" id="wegklein" hidden> <button class="link lk44" type="button" id="nochmal">Anderen Idee-Entwurf einfügen</button> </div> <section id="seite" aria-labelledby="ueber" hidden> <div class="kopfz"><h2 id="ueber">Dein Entwurf</h2><span id="status"></span></div> <p class="unter" id="unter">Den siehst erst mal nur du. Hier kannst du noch alles anpassen.</p> <div class="fehlt" id="fehlt" hidden></div> <p class="aehnlich" id="aehnlich" hidden></p> <div class="leiste"> <div class="seg" role="group" aria-label="Ansicht"><button type="button" id="mEdit" aria-pressed="true">Bearbeiten</button><button type="button" id="mView" aria-pressed="false">Ansehen</button></div> <span class="werk"><button class="rund" type="button" id="undo" aria-label="Rückgängig" title="Rückgängig" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="btn haupt" type="button" id="haupt">Einreichen</button></span> </div> <div class="stand"><span id="stand" role="status" aria-live="polite"></span></div> <span class="sr" id="tzahl-ansage" aria-live="polite"></span> <div class="aktzeile" id="aktz" hidden> <span id="aktt"></span> <div class="katv" id="katv" hidden></div> <label id="adresse-feld" hidden>Adresse der Seite<input id="adresse" autocomplete="off" spellcheck="false" inputmode="url" aria-describedby="adresse-hilfe"><small id="adresse-hilfe">Steht nach /idee/ und lässt sich später nicht ändern.</small></label> </div> <div class="vorschau"><div id="vor"></div></div> <div class="ende" id="ende" hidden><button class="btn haupt" type="button" id="haupt2">Einreichen</button></div> <div class="neu" id="neubox" hidden><p>Geht der Entwurf in die falsche Richtung?</p><button class="btn" type="button" id="neustart">Neu starten</button></div> <div class="pruef" id="pruef" hidden></div> </section> <textarea id="feld" hidden aria-hidden="true" tabindex="-1"></textarea> </div> <dialog class="ein-fenster" id="fenster" aria-labelledby="ft"> <div class="in" id="fin"></div> </dialog> <div class="ein-toast" id="ein-toast" role="status" aria-live="polite"><span></span></div> <script type="module">const a=`Ich habe auf der KI-Macherei eine Idee gefunden und möchte sie jetzt selbst ausprobieren. Begleite mich dabei, ehrlich und auf Augenhöhe, wie jemand, der das schon oft gemacht hat.
 
 So gehst du vor:
 - Sag in einem Satz, was wir gleich zusammen machen. Stell mir dann höchstens drei kurze Fragen zu meiner Lage, eine nach der anderen, mit Antworten zum Antippen, wo es geht. Frag nur, was du für diese Idee wirklich brauchst, zum Beispiel welches Gerät ich nutze oder welche Zutat mir noch fehlt.
@@ -1145,7 +1253,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
 `)}function d(n){const r=[n.leitsatz,n.allgemein].filter(Boolean).join(`
 `),i=n.anleitung.map(t=>t.beispiel).filter(Boolean).map(t=>`„${t}“`).join(`
 `),e=i?"- Übernimm das Beispiel nicht einfach. Frag mich zuerst kurz, wie es bei mir aussehen soll: worum es bei mir geht und was mir wichtig ist. Höchstens drei Fragen.":"- Frag mich zuerst kurz, wie es bei mir aussehen soll: worum es bei mir geht und was mir wichtig ist. Höchstens drei Fragen.";return["Ich möchte eine Idee von der KI-Macherei bei mir umsetzen. Setz sie mit mir um, direkt hier.","","Die Grundidee:",r,...i?["","So hat es jemand anderes gemacht, nur als Beispiel:",i]:[],"","So gehst du vor:",e,"- Sag mir dann in zwei, drei Sätzen, was du vorhast, und leg los, sobald ich Ja sage.","- Lösch oder überschreib nichts ohne meine Zustimmung, und frag nach, wenn etwas unklar ist.","- Antworte kurz und per du."].join(`
-`)}const u={text:"In Codex öffnen",basis:"codex://new?prompt=",app:"der ChatGPT-App (Codex)"},h={text:"In Claude öffnen",basis:"claude://cowork/new?q=",app:"der Claude-App (Cowork)"},o={text:"In Claude Code öffnen",basis:"claude://code/new?q=",app:"der Claude-App (Claude Code)"},c={codex:u,cowork:h,"claude-code":o};window.START_PROMPT={standardPrompt:s,agentPrompt:d,KNOEPFE:c};</script> <script>window.MB_SEITE={"basis":"","dienst":{"url":"https://fcjadwdzcuqgzddwrrzl.supabase.co","key":"sb_publishable_CLIEw8HDRbsdMfMLOPCSvw_64EmxycT"},"nurSpeicher":true};window.ED_SEITE={"ideen":[["Ein nützlicher digitaler Beifahrer","Erledige Recherchen und organisiere Dinge unterwegs einfach per Sprachunterhaltung.","/idee/chatgpt-im-auto-nutzen"],["Mit Braindumps alles wichtige festhalten","Für alle mit vollem Kopf: Du redest einfach drauflos, und die KI sortiert deine Gedanken dahin, wo sie hingehören.","/idee/braindumps-gedanken-strukturieren"],["Ergebnisse einfach dokumentieren lassen","Wenn du dich mit Dokumentation oder Präsentationen quälst, hilft dir die KI.","/idee/ergebnisse-einfach-dokumentieren-lassen"],["Downloads-Ordner automatisch aufräumen","Lass die KI deinen chaotischen Downloads-Ordner sinnvoll organisieren, ohne jede Datei selbst einsortieren zu müssen.","/idee/downloads-ordner-automatisch-aufraeumen"],["Jobsuche und Bewerbungen automatisieren","Passende Jobs finden lassen und Bewerbungen fast fertig auf dem Tisch haben.","/idee/jobsuche-und-bewerbungen-automatisieren"],["Kellerchaos mit KI loswerden","Aus einem jahrelangen Aufgabenberg wird ein konkreter Plan zum Verkaufen, Spenden und Entsorgen.","/idee/keller-entrumpeln-mit-ki"],["Eigene Lernposter mit KI gestalten","Verwandle neues Wissen in schöne Lernposter, die dich im Alltag immer wieder ans Gelernte erinnern.","/idee/lernposter-mit-ki-erstellen"],["Ein offizielles Schreiben verstehen","Verstehe, was ein offizielles Schreiben für dich bedeutet und was du als Nächstes tun musst.","/idee/unverstaendliche-schreiben-verstehen"],["Arbeitszeugnis verstehen und anpassen lassen","Das Zeugnis klingt freundlich, aber was heißt es? Die KI übersetzt jede Formulierung in eine Note, findet versteckte Abwertungen und schreibt den Wunsch nach Berichtigung.","/ideen/arbeitszeugnis-verstehen"],["Nach dem Abschluss deinen Weg finden","Master oder gleich einsteigen, angestellt oder selbstständig, oder ist noch gar nicht klar, welcher Job es wird? Ein Coach, der die richtigen Fragen stellt und dir zwei, drei Wege zeigt, die zu dir passen. Und der bleibt, als Projekt in deiner KI, für jeden neuen Gedanken.","/ideen/berufs-coach"],["Bewerbung auf Knopfdruck","Link zur Stelle und Lebenslauf rein, ein paar Antworten antippen, und du hast ein Anschreiben, das genau zu dieser Stelle passt. Auf Wunsch wird daraus ein Skill, dann reicht beim nächsten Mal der Link.","/ideen/bewerbung-auf-knopfdruck"],["Bewerbungen im Blick behalten und nachhaken","Wo hast du dich beworben, was ist der Stand, wie lange ist das her? Die KI baut dir die Übersicht aus deinen Mails, ohne dass du Zeilen eintippst, und legt dir die Nachricht zum Nachhaken hin, wo sich lange niemand gemeldet hat.","/ideen/bewerbungen-nachhaken"],["Wohnzimmer neu denken","Im Wohnzimmer steht seit Jahren alles an derselben Stelle, und du kannst dir schwer vorstellen, wie es anders aussähe. Am Ende siehst du drei Stile auf deinem eigenen Foto, bevor du einen Euro ausgibst.","/ideen/wohnzimmer-neu-denken"],["Geld nach Betrug zurückholen","Du hast auf eine falsche Nachricht reagiert, und Geld ist weg. Am Ende weißt du, was jetzt zuerst kommt und bis wann deine Bank zahlen muss, und hast die Forderung an sie fertig zum Abschicken.","/ideen/geld-nach-betrug-zurueckholen"],["Brief vom Amt verstehen","Ein Brief vom Amt, der Versicherung oder dem Vermieter, und der Puls geht hoch. Am Ende weißt du in einfachen Worten, worum es geht, was du bis wann tun musst und was passiert, wenn du nichts tust.","/ideen/brief-verstehen"],["Arztbefund: Was steht da eigentlich drin?","Der Laborbefund oder Arztbrief ist da, der Termin erst in zwei Wochen, und Googeln macht Angst. Am Ende verstehst du, was drinsteht, und gehst mit drei, vier klaren Fragen ins Gespräch.","/ideen/arztbefund-verstehen"],["Stellensuche automatisieren","Du suchst deinen ersten richtigen Job und willst nicht jeden Tag selbst alle Portale durchklicken? Nach einem kurzen Gespräch sucht die KI jeden Morgen, auch direkt auf den Seiten der Firmen, und trägt nur neue passende Stellen in deine Liste ein.","/ideen/stellen-recherche"],["Keller ausmisten","In der Ecke oder im Keller stapelt sich Zeug, das weg soll. Du machst ein Foto und bekommst eine Liste: was sich zu verkaufen lohnt und was es ungefähr bringt, und wo du den Rest in deiner Nähe spendest, verschenkst oder entsorgst.","/ideen/keller-ausmisten"],["Erstes Handy fürs Kind einrichten","Das Kind bekommt sein erstes Handy. Die KI fragt Alter, Gerät und was euch wichtig ist, und gibt dir Schritt für Schritt die Einstellungen und eine Abmachung für die Familie.","/ideen/erstes-handy-kind-einrichten"],["E-Auto oder Verbrenner: Was rechnet sich für dich?","Zwei konkrete Autos, ein E-Auto und ein Verbrenner, und die KI rechnet mit deinem Fahrprofil nach, was dich jedes über die ganze Haltedauer kostet, was im Kleingedruckten steckt und was das Ergebnis drehen würde.","/ideen/e-auto-oder-verbrenner"],["Große Anschaffung planen","Eine neue Waschmaschine, ein Saugroboter oder ein Fernseher muss her, und du verlierst dich in Tests und Angeboten. Am Ende hast du bis zu drei passende Modelle mit Begründung, auf Wunsch mit Folgekosten, und kennst für jedes einen guten Kaufpreis.","/ideen/grosse-anschaffung-planen"],["Flugentschädigung fordern","Der Flug war stundenlang verspätet oder fiel aus. Am Ende weißt du, ob dir eine Entschädigung zusteht, und die Forderung an die Airline ist fertig; lehnt sie ab, kennst du den Weg zur Schlichtung.","/ideen/flugentschaedigung-pruefen"],["Gebrauchtwagen-Inserat prüfen und besser verhandeln","Gebrauchtwagen gefunden? Die KI prüft das Inserat mit Fachwissen, nennt die Schwachstellen des Modells und gibt dir Argumente für einen besseren Preis.","/ideen/gebrauchtwagen-pruefen"],["Kostenplan vom Zahnarzt: Was zahlst du selbst?","Der Zahnarzt legt einen Heil- und Kostenplan vor, und du sollst unterschreiben. Am Ende verstehst du Regelversorgung, Festzuschuss, Eigenanteil und Bonus und hast deine Fragen an die Praxis.","/ideen/zahnarzt-kostenplan-verstehen"],["Welches Einstiegsgehalt ist angemessen?","Die Zahl für die Bewerbung, ein Angebot oder dein Gehalt: Die KI zeigt dir, was üblich ist und wo du stehst.","/ideen/einstiegsgehalt"],["Rente der Eltern aufstocken","Die Rente der Eltern reicht kaum, und keiner traut sich, zum Amt zu gehen. Die KI schätzt, ob Grundsicherung oder Wohngeld zustehen, und sagt, wann Kinder zahlen müssen und wann nicht.","/ideen/rente-eltern-aufstocken"],["Jobcenter-Bescheid prüfen","Ein neuer Bescheid vom Jobcenter, und du verstehst die Rechnung nicht. Die KI geht ihn mit dir durch, prüft Regelbedarf, Miete, Mehrbedarf und Einkommen und schreibt den Widerspruch, wenn etwas fehlt.","/ideen/jobcenter-bescheid-pruefen"],["Betrug oder echt?","Eine SMS von „der Bank“, eine Mail mit Frist, ein Anruf angeblich von der Polizei. Am Ende weißt du, welche Warnzeichen drinstecken, was du auf keinen Fall tun solltest und wie du sicher selbst nachprüfst.","/ideen/betrug-oder-echt"],["Mieterhöhung? Nicht jede ist erlaubt","Der Vermieter will mehr Miete und deine Zustimmung. Die KI prüft Begründung, Kappungsgrenze und Fristen, rechnet nach und schreibt deine Antwort.","/ideen/mieterhoehung-pruefen"],["Therapieplatz finden","Nach der Sprechstunde heißt es überall: Monate Wartezeit. Am Ende weißt du, wen du wann anrufst, hast ein Protokoll deiner Absagen und auf Wunsch den Antrag an deine Kasse, damit sie eine Privatpraxis zahlt.","/ideen/therapieplatz-finden"],["Nebenkosten: Stimmt deine Abrechnung?","Die Abrechnung ist da, und du sollst nachzahlen. Die KI geht sie Posten für Posten mit dir durch, sagt, was nicht hineingehört, ob die Frist gehalten wurde, und schreibt den Widerspruch.","/ideen/nebenkosten-pruefen"],["Pflegegrad: Gut vorbereitet zum Gutachter","Für Mutter, Vater oder dich steht die Begutachtung für den Pflegegrad an. Die KI geht die sechs Bereiche mit dir durch, schätzt die Punkte und sagt, was ihr am Termin zeigen und sagen solltet.","/ideen/pflegegrad-vorbereiten"],["Zuschüsse finden","Du planst etwas, etwa ein barrierearmes Bad, eine neue Heizung oder ein E-Auto, und ahnst, dass es Zuschüsse gibt. Am Ende weißt du, wie viel davon heute zusammenkommt und was du vor dem ersten Auftrag in welcher Reihenfolge tust, und hast auf Wunsch das erste Schreiben fertig.","/ideen/zuschuesse-finden"],["Versicherungen: Was ist doppelt, was fehlt?","Ein Ordner voller Policen, manche noch von den Eltern abgeschlossen. Am Ende siehst du auf einen Blick, welche Leistungen sich überschneiden, wo es dieselbe Leistung günstiger gibt und was dir fehlt oder schwach abgedeckt ist.","/ideen/versicherungen-pruefen"],["Umzug: Was steht bis zum Umzugstag an?","In acht Wochen ist Umzug, und der Kopf ist voll. Am Ende hast du einen Plan rückwärts in Wochen, die Regeln der neuen Stadt für Halteverbot, Sperrmüll und Ummeldung und fertige Schreiben für jede Adressänderung.","/ideen/umzug-planen"],["Ungewollten Vertrag loswerden","Plötzlich kommt eine Bestätigung für einen Vertrag, den du so nie wolltest. Die KI sagt, ob du widerrufen oder bestreiten musst, bis wann, und schreibt den Brief.","/ideen/ungewollter-vertrag"],["Vergessene Abos finden","Hier 9,99 €, da 14,99 €, und keiner weiß mehr, was alles läuft. Am Ende hast du eine Liste aller Abos mit Monats- und Jahreskosten und für jedes, das weg soll, die fertige Kündigung.","/ideen/kontoauszug-abos"],["Verträge vor der Unterschrift prüfen","Handy, Fitnessstudio, Leasing oder Handwerker: Die KI liest den ganzen Vertrag und zeigt dir Laufzeit, echte Kosten und die Klauseln, über die du später stolpern könntest.","/ideen/vertrag-pruefen"],["Gehaltsgespräch vorbereiten","Vor dem Gehaltsgespräch hast du nur ein Gefühl, was du wert bist. Am Ende hast du dein Ziel in Euro, belegt mit echten Zahlen für deinen Beruf, drei Argumente aus deiner eigenen Arbeit und einen Plan B, falls es heißt: Dafür ist kein Budget da.","/ideen/gehaltsgespraech-vorbereiten"],["Vorsorgemappe anlegen","Nach einem Unfall darf dein Partner nicht einfach für dich entscheiden, wenn ihr nicht verheiratet seid. Am Ende hast du Vorsorgevollmacht, Betreuungsverfügung und Patientenverfügung, vorausgefüllt nach den Vorlagen des Bundesjustizministeriums, zum Prüfen und Unterschreiben.","/ideen/vorsorgemappe-anlegen"],["Was mach ich am Wochenende?","Das Wochenende steht vor der Tür, und du hast noch keinen Plan. Am Ende hast du vier bis sechs Vorschläge in deiner Stadt, die genau zu dir passen, auch solche, die du allein nie gefunden hättest, mit Link, Preis und Plan B bei Regen.","/ideen/wochenende-planen"],["Zahlst du zu viel Miete?","Du zahlst in der Großstadt viel Miete und ahnst, dass es zu viel ist. Am Ende weißt du, ob die Mietpreisbremse für deine Wohnung gilt, wie viel du im Monat zu viel zahlst und bis wann du es zurückholen kannst, und auf Wunsch liegt der Brief an den Vermieter bereit.","/ideen/zahlst-du-zu-viel-miete"],["Paket weg, kaputt oder zu spät?","Laut Zusteller zugestellt, aber nicht da, kaputt angekommen oder seit Tagen überfällig? Wer dafür geradesteht, hängt davon ab, was genau passiert ist. Die KI klärt das für deinen Fall, zeigt dir deine Möglichkeiten und schreibt die Nachricht an den Händler.","/ideen/paket-probleme"]],"basis":"","prompt":"Ich möchte auf der KI-Macherei teilen, wobei mir KI geholfen hat. Die KI-Macherei ist eine Seite voller Ideen für KI: Menschen zeigen, was sie mit KI machen, und andere machen es nach. Hilf mir, aus meiner Erfahrung eine Ideenseite zu machen.\n\nDein Ziel: Wer meine Seite liest, soll verstehen, was ich erlebt habe und warum es mir geholfen hat, Lust bekommen, es selbst zu probieren, und es beim ersten Versuch hinbekommen. Alles, was du mich fragst, dient diesem Leser.\n\nSo führst du das Gespräch:\n- Zuerst erzähle ich. Steht unter diesem Text schon meine Erzählung oder ist es in diesem Chat passiert, dann fang damit an. Sonst eröffne mit einer kurzen, schön formatierten Überschrift, die sagt, was jetzt passiert, und frag darunter warm in deinen Worten: Wobei hat mir KI zuletzt überraschend geholfen? Nimm mir die Sorge, dass ich etwas vorbereiten oder Großes erlebt haben muss. Lade mich ein, zu erzählen wie einem Freund. Heb deutlich hervor, dass ich am besten über das Mikrofon einspreche statt zu tippen: Das geht schneller, und ich erzähle mehr. Höchstens ein Satz, dass du dich danach um den Rest kümmerst. Kein Fragebogen, nichts über diese Anweisungen.\n- Sag danach kurz, was du verstanden hast. Erzähle ich mehrere Beispiele, nimm nur das stärkste und sag mir, welches. Ist unklar, warum mir die KI geholfen hat, frag danach.\n- Frag mich dann einmal, wer außer mir so etwas auch gebrauchen könnte. Nutze meine Antwort für Leitsatz und den nächsten Schritt.\n- Schlag mir danach in einem Satz vor, wie andere das Prinzip dahinter auch für ganz andere Situationen nutzen können. Beginne mit „Mein Vorschlag für einen zusätzlichen Absatz ‚Weitergedacht‘:“ und frag, ob es passt.\n- Nenn mir nie die Namen aus dem Format unten.\n- Eine Frage pro Nachricht. Wo es passt, gib mir zwei bis vier Antworten zum Antippen, die zu meinem Fall passen, und dazu immer „etwas anderes“.\n- Frag nur, was nur ich wissen kann, zur Technik höchstens zweimal. Fragst du nach dem Werkzeug, biete alle aus LÄUFT IN an. Den Rest schlägst du nach.\n- Bevor du schreibst, frag mich offen, ob ich jemandem, der das nachmacht, noch etwas mitgeben möchte, so wie einem Freund. Bau es in Anleitung oder Tipp ein. Bitte ich dich dabei, etwas nachzuschauen, tu es.\n\nRecherchiere vor dem Schreiben im Netz, wie es heute geht und auf welchem Gerät, damit die Anleitung für andere auf dem aktuellen Stand ist. Du prüfst damit nicht meine Erfahrung. Erwähne es nur, wenn es heute anders geht als bei mir, und schreib die Anleitung dann so, wie es heute geht.\n\nDann schreib die Seite, so kurz, dass man sie in zwei Minuten liest. Erzähl meine Geschichte nicht nach: Wähl die zwei, drei Punkte, die für den Leser zählen, fass zusammen und lass den Rest weg. Ist mein Fall sehr speziell, fass Titel, Leitsatz und ALLGEMEIN so, dass sie für viele passen.\n- IDEE: höchstens etwa 120 Wörter in zwei bis vier kurzen Absätzen, keine Aufzählung. In meiner Ich-Form und meinem Ton: wie es war, was die KI gemacht hat, was es mir gebracht hat. Nimm meine Sätze und Wörter: kürzen und weglassen ja, umformulieren nur, wo ein Detail raus muss, erfinden nein. Was jeder sofort versteht und Charakter gibt, bleibt, etwa Ruderverein oder Omas Rezept. Orte, Namen, genaue Zeiten, Kurs- und Softwarenamen und zu Privates lässt du weg: „Weiterbildungen“ statt der Kursnamen.\n- KERNSATZ: ein Satz von mir, mit meinen Worten, der am besten zeigt, was es mir gebracht hat.\n- ALLGEMEIN: der Satz, den ich bestätigt habe, als kurzer Absatz.\n- ANLEITUNG: mit „du“. Nur die Kernschritte und die Kniffe, an die man nicht von selbst denkt. Kein Diktat zum Abtippen. Ein Beispielsatz nur, wo er hilft, und so, dass er auch für andere passt. Jeder Schritt höchstens etwa 200 Zeichen. Läuft die Idee nicht im Chat, sagt Schritt 1 nur, wo man die App öffnet und ein neues Gespräch startet.\n- ZUTATEN: nur, was man sich für diese Idee extra besorgen oder bereitlegen muss, z. B. eine bestimmte App, ein Konto oder einen Ordner mit Belegen. Gerät, KI-App und Abo stehen schon auf der Seite. Was fast jeder sowieso hat, gehört nicht dazu, so wie Salz und Pfeffer im Kochrezept: Handykamera, Internet, Stift und Papier, eigene Gedanken, auch nicht der Brief oder das Foto, um das es geht. Braucht es nichts davon, lass ZUTATEN leer.\n- TIPP: nur, wenn er wirklich etwas bringt.\n- Alltagssprache, keine Werbung, keine Floskeln.\n\nDas Ergebnis heißt „Idee-Entwurf“. Gib ihn am Ende in einem Codeblock zum Kopieren aus. Die Nachricht beginnt ohne Dank, Rückblick oder Einleitung direkt mit dem nächsten Schritt, damit ich ihn nicht überlese: als große Überschrift „Fertig! Jetzt nur noch kopieren“, darunter fett und nummeriert „1. Kopier den Idee-Entwurf unten.“ und „2. Geh zurück zur KI-Macherei und füg ihn dort ein.“, darunter in einer Zeile: „Durchlesen musst du ihn nicht. Auf der KI-Macherei siehst du deine Seite und kannst alles anpassen.“ Dann folgt der Codeblock, danach nichts mehr. So sieht er aus:\n\nTITEL: was man erledigen will, höchstens 40 Zeichen\nADRESSE: die Adresse der Seite, zwei bis vier Wörter klein mit Bindestrichen, so wie Leute bei Google oder einer KI danach suchen würden, z. B. downloads-ordner-aufraeumen\nTHEMA: ein kurzes Thema in zwei, drei Wörtern, unter dem man die Idee sucht, z. B. Haushalt\nDAUER: nur eine Zahl in Minuten, z. B. 5 Min (beim Einrichten: wie lange das dauert)\nSCHWIERIGKEIT: Simpel, Normal oder Ausgefuchst\nGERÄT: Computer, Handy oder beides\nLÄUFT IN: ChatGPT, ChatGPT Work, ChatGPT Codex, Claude, Claude Cowork oder Claude Code, bei einer App mit „ab Schritt 2“\nLEITSATZ: was man davon hat, ohne Fachwörter, höchstens 120 Zeichen\nKERNSATZ: (ein Satz, höchstens 90 Zeichen)\nIDEE:\n(kurze Absätze, durch eine Leerzeile getrennt)\nALLGEMEIN: (ein Absatz)\nZUTATEN:\n- Name | Zusatz | Abo oder Free (nur bei Software und Diensten)\nANLEITUNG:\n1. Kurztitel (höchstens 30 Zeichen) | Schritt\n> Beispielsatz (freiwillig)\nTIPP: (freiwillig)\nGEPRUEFT:\n+ was belegt ist (Quelle, Datum)\n? was sich nicht belegen ließ\n\nMeine Erzählung (wenn hier nichts steht, lade mich ein zu erzählen):","beispiel":"TITEL: Downloads-Ordner automatisch aufräumen\nTHEMA: Papierkram erledigen\nDAUER: ca. 5 Min\nSCHWIERIGKEIT: Simpel\nLÄUFT IN: Codex, ab Schritt 2\nLEITSATZ: Die KI räumt deinen Downloads-Ordner auf und überlegt sich selbst eine sinnvolle Ordnerstruktur.\nKERNSATZ: Seitdem habe ich einen aufgeräumten Downloads-Ordner. Das ist wirklich befreiend.\n\nIDEE:\nMein Downloads-Ordner war schon immer chaotisch. Irgendwann habe ich mir ChatGPT auf den Computer heruntergeladen, meinen Downloads-Ordner freigegeben und einfach gesagt: Sortier mir mal meinen Downloads-Ordner.\n\nDas hat nur ein paar Sekunden gebraucht und die KI hat meine Dateien in verschiedene Ordner einsortiert. Die Struktur hat sie sich komplett selbst ausgedacht.\n\nBei Sachen, bei denen sie nicht wusste, wohin damit, hat sie mich gefragt und direkt eine Empfehlung gegeben. So konnte ich die unklaren Fälle schnell durcharbeiten.\n\nFür mich ein super schneller Quick Win im Alltag.\n\nALLGEMEIN: So kannst du es bei jedem chaotischen Ordner nutzen: Du gibst ihn der KI frei und sagst, dass sie aufräumen soll. Eine Ordnerstruktur überlegt sie sich selbst, und bei unklaren Dateien fragt sie dich.\n\nZUTATEN:\n- ChatGPT | Desktop-App im Codex-Modus | Free\n- Computer | Mac oder Windows |\n\nZUBEREITUNG:\n1. Codex öffnen | Öffne die ChatGPT-App am Computer (oder lade sie herunter) und wähle im Menü Codex.\n2. Ordner freigeben | Öffne deinen Downloads-Ordner als lokalen Arbeitsordner und erlaube der KI den Zugriff darauf.\n3. Aufräumen lassen | Bitte die KI, deine Dateien sinnvoll zu sortieren und die passenden Unterordner selbst anzulegen.\n> Räume meinen Downloads-Ordner auf. Überlege dir selbst eine sinnvolle Ordnerstruktur und verschiebe die Dateien entsprechend. Frag mich bei unklaren Dateien und lösche oder überschreibe nichts ohne meine Zustimmung.\n4. Ergebnis prüfen | Beantworte die Rückfragen der KI und kontrolliere anschließend das Ergebnis.\n\nTIPP: Das kannst du grundsätzlich auch mit anderen chaotischen Ordnern auf deinem Computer ausprobieren. Erstelle bei wichtigen Dateien vorher eine Sicherungskopie.\n\nGEPRUEFT:\n+ Codex ist auch mit einem kostenlosen ChatGPT-Konto verfügbar, allerdings mit Nutzungslimits. (OpenAI, 03.12.2026, https://help.openai.com/de-de/articles/11369540)\n+ Die aktuelle ChatGPT-Desktop-App enthält Codex und unterstützt lokale Arbeitsordner. (OpenAI, 03.12.2026, https://help.openai.com/en/articles/20001275)\n+ Die Desktop-App ist für Mac und Windows verfügbar. (OpenAI, 03.12.2026, https://help.openai.com/en/articles/20001276)\n? Ob bei der ursprünglichen Erfahrung tatsächlich Codex verwendet wurde, ist nicht mehr ganz sicher.\n? Die Dauer ist eine Schätzung und hängt von der Anzahl der Dateien ab.\n? Die aktualisierte Anleitung wurde recherchiert, aber nicht praktisch erneut getestet.","symbole":{"gpt":"\u003cpath fill=\"currentColor\" stroke=\"none\" transform=\"translate(2 2) scale(.8333)\" d=\"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z\"/>","claude":"\u003cpath fill=\"currentColor\" stroke=\"none\" transform=\"translate(2 2) scale(.8333)\" d=\"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z\"/>","chat":"\u003cpath d=\"M5 6.500A2.500 2.500 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 3.500V15A2.500 2.500 0 0 1 5 12.500z\"/>","funke":"\u003cpath d=\"M12 4l1.700 4.800L18.500 10.500l-4.800 1.700L12 17l-1.700-4.800L5.500 10.500l4.800-1.700z\"/>","handy":"\u003crect x=\"7.500\" y=\"3.500\" width=\"9\" height=\"17\" rx=\"2.200\"/>\u003cpath d=\"M11 17.500h2\"/>","laptop":"\u003crect x=\"5.500\" y=\"6\" width=\"13\" height=\"9\" rx=\"1.500\"/>\u003cpath d=\"M3.500 18.500h17\"/>","foto":"\u003crect x=\"4\" y=\"6.500\" width=\"16\" height=\"12\" rx=\"2.500\"/>\u003ccircle cx=\"12\" cy=\"12.500\" r=\"3\"/>\u003cpath d=\"M9 6.500l1-2h4l1 2\"/>","ort":"\u003cpath d=\"M12 20.500s6-5.400 6-10.300A6 6 0 0 0 6 10.200c0 4.900 6 10.300 6 10.300z\"/>\u003ccircle cx=\"12\" cy=\"10\" r=\"2.200\"/>","schild":"\u003cpath d=\"M4.500 12.200V5.500a1 1 0 0 1 1-1h6.700l7.300 7.300a1.400 1.400 0 0 1 0 2l-5.700 5.700a1.400 1.400 0 0 1-2 0z\"/>\u003ccircle cx=\"8.500\" cy=\"8.500\" r=\"1.200\"/>","auto":"\u003cpath d=\"M5 16.500v-3l1.800-5a2 2 0 0 1 1.900-1.300h6.600a2 2 0 0 1 1.900 1.300l1.800 5v3\"/>\u003cpath d=\"M4 16.500h16v2.500h-2.500v-1.500h-11V19H4z\"/>\u003ccircle cx=\"8\" cy=\"13.500\" r=\".8\"/>\u003ccircle cx=\"16\" cy=\"13.500\" r=\".8\"/>","ohr":"\u003cpath d=\"M5 14v-2a7 7 0 0 1 14 0v2\"/>\u003crect x=\"4\" y=\"13.500\" width=\"3.500\" height=\"6\" rx=\"1.500\"/>\u003crect x=\"16.500\" y=\"13.500\" width=\"3.500\" height=\"6\" rx=\"1.500\"/>","agent":"\u003cpath d=\"M10 6h10M10 12h10M10 18h10\"/>\u003cpath d=\"M3.500 6l1.500 1.500 2.500-2.500M3.500 12l1.500 1.500 2.500-2.500M3.500 18l1.500 1.500 2.500-2.500\"/>","abo":"\u003crect x=\"3.500\" y=\"6\" width=\"17\" height=\"12\" rx=\"2\"/>\u003cpath d=\"M3.500 10h17M7 14.500h4\"/>","frei":"\u003ccircle cx=\"12\" cy=\"12\" r=\"8\"/>\u003cpath d=\"M8.500 12.200l2.300 2.300 4.700-5\"/>","punkt":"\u003ccircle cx=\"12\" cy=\"12\" r=\"7.500\"/>\u003cpath d=\"M9 12.300l2 2 4-4.300\"/>"},"themen":{"geld sparen":["#e8cba3","#c0956a","#6b4a3a"],"berufseinstieg":["#bbb9dd","#6f6a9e","#3a3156"],"papierkram erledigen":["#a8c2d1","#5f8398","#274357"],"daten schützen":["#a8c2d1","#5f8398","#274357"],"urlaub & freizeit planen":["#f2ad8e","#d47a63","#78343f"],"arztsachen":["#bbb9dd","#6f6a9e","#3a3156"],"jobsuche":["#a8c2d1","#5f8398","#274357"],"am arbeitsplatz":["#b0c8a8","#5f8a77","#23473d"],"bürokratie":["#a0cbca","#2f7576","#0c3d42"],"struktur & planung":["#edabb2","#ae3d4c","#5c2331"],"urlaub & reisen":["#f2ad8e","#d47a63","#78343f"],"lernen & wissen":["#ead47b","#b6932b","#533f1d"],"wohnen":["#bbb9dd","#6f6a9e","#3a3156"]},"grund":{"computer|chatgpt":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit Claude"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["claude"]},"computer|claude":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit ChatGPT"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["chatgpt"]},"computer|work":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Work","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Cowork"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["cowork"]},"computer|cowork":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Cowork","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit ChatGPT Work"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["work"]},"computer|codex":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Codex","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Code"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["claude-code"]},"computer|claude-code":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Claude Code","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Codex"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["codex"]},"computer|andere":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"}],"auch":[]},"handy|chatgpt":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit Claude"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["claude"]},"handy|claude":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit ChatGPT"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["chatgpt"]},"handy|work":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Work","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Cowork"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["cowork"]},"handy|cowork":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Cowork","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit ChatGPT Work"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["work"]},"handy|codex":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Codex","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Code"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["claude-code"]},"handy|claude-code":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Claude Code","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Codex"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["codex"]},"handy|andere":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"}],"auch":[]},"beide|chatgpt":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit Claude"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["claude"]},"beide|claude":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit ChatGPT"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["chatgpt"]},"beide|work":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Work","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Cowork"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["cowork"]},"beide|cowork":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Cowork","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit ChatGPT Work"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["work"]},"beide|codex":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Codex","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Code"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["claude-code"]},"beide|claude-code":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Claude Code","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Codex"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["codex"]},"beide|andere":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"}],"auch":[]}},"auch":{"chatgpt":"ChatGPT","claude":"Claude","gemini":"Gemini","work":"ChatGPT Work","cowork":"Claude Cowork","codex":"Codex","claude-code":"Claude Code"},"kategorien":{"hinweis":"Feste Kategorien gibt es seit 08.12.2026 nicht mehr (Yannis: Themen auf null). Kategorien entstehen nur noch in der Freigabe (Tabelle kategorien) aus den Farbpaaren unten.","liste":[["Jobsuche","#a8c2d1","#5f8398","#274357"],["Am Arbeitsplatz","#b0c8a8","#5f8a77","#23473d"],["Bürokratie","#a0cbca","#2f7576","#0c3d42"],["Struktur & Planung","#edabb2","#ae3d4c","#5c2331"],["Urlaub & Reisen","#f2ad8e","#d47a63","#78343f"],["Lernen & Wissen","#ead47b","#b6932b","#533f1d"],["Wohnen","#bbb9dd","#6f6a9e","#3a3156"]],"hinweis_farbpaare":"Die dreizehn Farbpaare aus dem Designsystem (Kategoriefarben): Name, hell, Grundton, tief. Daraus wählt die Freigabe die Farbe einer neuen Kategorie (Yannis 07.12.2026; Senf, Klee, Flieder, Beere dazu am 07.12.2026).","farbpaare":[["Sand","#e8cba3","#c0956a","#6b4a3a"],["Senf","#ead47b","#b6932b","#533f1d"],["Blau","#a8c2d1","#5f8398","#274357"],["Pflaume","#d6aab6","#96677d","#47304d"],["Beere","#edabb2","#ae3d4c","#5c2331"],["Koralle","#f2ad8e","#d47a63","#78343f"],["Grün","#b0c8a8","#5f8a77","#23473d"],["Moos","#d6d6a8","#8a9160","#3f4a2b"],["Klee","#9cd59a","#499047","#234325"],["Kupfer","#ecc19c","#9e5c26","#592c1d"],["Indigo","#bbb9dd","#6f6a9e","#3a3156"],["Flieder","#ddb9df","#985b9a","#492b50"],["Petrol","#a0cbca","#2f7576","#0c3d42"]]},"vorschau":false};</script> <script>/* Datenschicht für „Eigene Ideen“ (eigene Einreichungen), „Freigabe“ und die Übersicht in „Mein Bereich“ (Yannis, 03.12.2026).
+`)}const u={text:"In Codex öffnen",basis:"codex://new?prompt=",app:"der ChatGPT-App (Codex)"},h={text:"In Claude öffnen",basis:"claude://cowork/new?q=",app:"der Claude-App (Cowork)"},o={text:"In Claude Code öffnen",basis:"claude://code/new?q=",app:"der Claude-App (Claude Code)"},c={codex:u,cowork:h,"claude-code":o};window.START_PROMPT={standardPrompt:s,agentPrompt:d,KNOEPFE:c};</script> <script>window.MB_SEITE={"basis":"","dienst":{"url":"https://fcjadwdzcuqgzddwrrzl.supabase.co","key":"sb_publishable_CLIEw8HDRbsdMfMLOPCSvw_64EmxycT"},"nurSpeicher":true};window.ED_SEITE={"ideen":[["Downloads-Ordner automatisch aufräumen","Lass die KI deinen chaotischen Downloads-Ordner sinnvoll organisieren, ohne jede Datei selbst einsortieren zu müssen.","/idee/downloads-ordner-automatisch-aufraeumen"],["Ein nützlicher digitaler Beifahrer","Erledige Recherchen und organisiere Dinge unterwegs einfach per Sprachunterhaltung.","/idee/chatgpt-im-auto-nutzen"],["Ergebnisse einfach dokumentieren lassen","Wenn du dich mit Dokumentation oder Präsentationen quälst, hilft dir die KI.","/idee/ergebnisse-einfach-dokumentieren-lassen"],["Jobsuche und Bewerbungen automatisieren","Passende Jobs finden lassen und Bewerbungen fast fertig auf dem Tisch haben.","/idee/jobsuche-und-bewerbungen-automatisieren"],["Mit Braindumps alles wichtige festhalten","Für alle mit vollem Kopf: Du redest einfach drauflos, und die KI sortiert deine Gedanken dahin, wo sie hingehören.","/idee/braindumps-gedanken-strukturieren"],["Ein offizielles Schreiben verstehen","Verstehe, was ein offizielles Schreiben für dich bedeutet und was du als Nächstes tun musst.","/idee/unverstaendliche-schreiben-verstehen"],["Kellerchaos mit KI loswerden","Aus einem jahrelangen Aufgabenberg wird ein konkreter Plan zum Verkaufen, Spenden und Entsorgen.","/idee/keller-entrumpeln-mit-ki"],["Eigene Lernposter mit KI gestalten","Verwandle neues Wissen in schöne Lernposter, die dich im Alltag immer wieder ans Gelernte erinnern.","/idee/lernposter-mit-ki-erstellen"],["Nach dem Abschluss deinen Weg finden","Master oder gleich einsteigen, angestellt oder selbstständig, oder ist noch gar nicht klar, welcher Job es wird? Ein Coach, der die richtigen Fragen stellt und dir zwei, drei Wege zeigt, die zu dir passen. Und der bleibt, als Projekt in deiner KI, für jeden neuen Gedanken.","/ideen/berufs-coach"],["Arbeitszeugnis verstehen und anpassen lassen","Das Zeugnis klingt freundlich, aber was heißt es? Die KI übersetzt jede Formulierung in eine Note, findet versteckte Abwertungen und schreibt den Wunsch nach Berichtigung.","/ideen/arbeitszeugnis-verstehen"],["Bewerbung auf Knopfdruck","Link zur Stelle und Lebenslauf rein, ein paar Antworten antippen, und du hast ein Anschreiben, das genau zu dieser Stelle passt. Auf Wunsch wird daraus ein Skill, dann reicht beim nächsten Mal der Link.","/ideen/bewerbung-auf-knopfdruck"],["Arztbefund: Was steht da eigentlich drin?","Der Laborbefund oder Arztbrief ist da, der Termin erst in zwei Wochen, und Googeln macht Angst. Am Ende verstehst du, was drinsteht, und gehst mit drei, vier klaren Fragen ins Gespräch.","/ideen/arztbefund-verstehen"],["Bewerbungen im Blick behalten und nachhaken","Wo hast du dich beworben, was ist der Stand, wie lange ist das her? Die KI baut dir die Übersicht aus deinen Mails, ohne dass du Zeilen eintippst, und legt dir die Nachricht zum Nachhaken hin, wo sich lange niemand gemeldet hat.","/ideen/bewerbungen-nachhaken"],["Wohnzimmer neu denken","Im Wohnzimmer steht seit Jahren alles an derselben Stelle, und du kannst dir schwer vorstellen, wie es anders aussähe. Am Ende siehst du drei Stile auf deinem eigenen Foto, bevor du einen Euro ausgibst.","/ideen/wohnzimmer-neu-denken"],["Geld nach Betrug zurückholen","Du hast auf eine falsche Nachricht reagiert, und Geld ist weg. Am Ende weißt du, was jetzt zuerst kommt und bis wann deine Bank zahlen muss, und hast die Forderung an sie fertig zum Abschicken.","/ideen/geld-nach-betrug-zurueckholen"],["Brief vom Amt verstehen","Ein Brief vom Amt, der Versicherung oder dem Vermieter, und der Puls geht hoch. Am Ende weißt du in einfachen Worten, worum es geht, was du bis wann tun musst und was passiert, wenn du nichts tust.","/ideen/brief-verstehen"],["Keller ausmisten","In der Ecke oder im Keller stapelt sich Zeug, das weg soll. Du machst ein Foto und bekommst eine Liste: was sich zu verkaufen lohnt und was es ungefähr bringt, und wo du den Rest in deiner Nähe spendest, verschenkst oder entsorgst.","/ideen/keller-ausmisten"],["Stellensuche automatisieren","Du suchst deinen ersten richtigen Job und willst nicht jeden Tag selbst alle Portale durchklicken? Nach einem kurzen Gespräch sucht die KI jeden Morgen, auch direkt auf den Seiten der Firmen, und trägt nur neue passende Stellen in deine Liste ein.","/ideen/stellen-recherche"],["Welches Einstiegsgehalt ist angemessen?","Die Zahl für die Bewerbung, ein Angebot oder dein Gehalt: Die KI zeigt dir, was üblich ist und wo du stehst.","/ideen/einstiegsgehalt"],["Erstes Handy fürs Kind einrichten","Das Kind bekommt sein erstes Handy. Die KI fragt Alter, Gerät und was euch wichtig ist, und gibt dir Schritt für Schritt die Einstellungen und eine Abmachung für die Familie.","/ideen/erstes-handy-kind-einrichten"],["Große Anschaffung planen","Eine neue Waschmaschine, ein Saugroboter oder ein Fernseher muss her, und du verlierst dich in Tests und Angeboten. Am Ende hast du bis zu drei passende Modelle mit Begründung, auf Wunsch mit Folgekosten, und kennst für jedes einen guten Kaufpreis.","/ideen/grosse-anschaffung-planen"],["E-Auto oder Verbrenner: Was rechnet sich für dich?","Zwei konkrete Autos, ein E-Auto und ein Verbrenner, und die KI rechnet mit deinem Fahrprofil nach, was dich jedes über die ganze Haltedauer kostet, was im Kleingedruckten steckt und was das Ergebnis drehen würde.","/ideen/e-auto-oder-verbrenner"],["Flugentschädigung fordern","Der Flug war stundenlang verspätet oder fiel aus. Am Ende weißt du, ob dir eine Entschädigung zusteht, und die Forderung an die Airline ist fertig; lehnt sie ab, kennst du den Weg zur Schlichtung.","/ideen/flugentschaedigung-pruefen"],["Gebrauchtwagen-Inserat prüfen und besser verhandeln","Gebrauchtwagen gefunden? Die KI prüft das Inserat mit Fachwissen, nennt die Schwachstellen des Modells und gibt dir Argumente für einen besseren Preis.","/ideen/gebrauchtwagen-pruefen"],["Kostenplan vom Zahnarzt: Was zahlst du selbst?","Der Zahnarzt legt einen Heil- und Kostenplan vor, und du sollst unterschreiben. Am Ende verstehst du Regelversorgung, Festzuschuss, Eigenanteil und Bonus und hast deine Fragen an die Praxis.","/ideen/zahnarzt-kostenplan-verstehen"],["Rente der Eltern aufstocken","Die Rente der Eltern reicht kaum, und keiner traut sich, zum Amt zu gehen. Die KI schätzt, ob Grundsicherung oder Wohngeld zustehen, und sagt, wann Kinder zahlen müssen und wann nicht.","/ideen/rente-eltern-aufstocken"],["Jobcenter-Bescheid prüfen","Ein neuer Bescheid vom Jobcenter, und du verstehst die Rechnung nicht. Die KI geht ihn mit dir durch, prüft Regelbedarf, Miete, Mehrbedarf und Einkommen und schreibt den Widerspruch, wenn etwas fehlt.","/ideen/jobcenter-bescheid-pruefen"],["Betrug oder echt?","Eine SMS von „der Bank“, eine Mail mit Frist, ein Anruf angeblich von der Polizei. Am Ende weißt du, welche Warnzeichen drinstecken, was du auf keinen Fall tun solltest und wie du sicher selbst nachprüfst.","/ideen/betrug-oder-echt"],["Mieterhöhung? Nicht jede ist erlaubt","Der Vermieter will mehr Miete und deine Zustimmung. Die KI prüft Begründung, Kappungsgrenze und Fristen, rechnet nach und schreibt deine Antwort.","/ideen/mieterhoehung-pruefen"],["Nebenkosten: Stimmt deine Abrechnung?","Die Abrechnung ist da, und du sollst nachzahlen. Die KI geht sie Posten für Posten mit dir durch, sagt, was nicht hineingehört, ob die Frist gehalten wurde, und schreibt den Widerspruch.","/ideen/nebenkosten-pruefen"],["Therapieplatz finden","Nach der Sprechstunde heißt es überall: Monate Wartezeit. Am Ende weißt du, wen du wann anrufst, hast ein Protokoll deiner Absagen und auf Wunsch den Antrag an deine Kasse, damit sie eine Privatpraxis zahlt.","/ideen/therapieplatz-finden"],["Zuschüsse finden","Du planst etwas, etwa ein barrierearmes Bad, eine neue Heizung oder ein E-Auto, und ahnst, dass es Zuschüsse gibt. Am Ende weißt du, wie viel davon heute zusammenkommt und was du vor dem ersten Auftrag in welcher Reihenfolge tust, und hast auf Wunsch das erste Schreiben fertig.","/ideen/zuschuesse-finden"],["Pflegegrad: Gut vorbereitet zum Gutachter","Für Mutter, Vater oder dich steht die Begutachtung für den Pflegegrad an. Die KI geht die sechs Bereiche mit dir durch, schätzt die Punkte und sagt, was ihr am Termin zeigen und sagen solltet.","/ideen/pflegegrad-vorbereiten"],["Umzug: Was steht bis zum Umzugstag an?","In acht Wochen ist Umzug, und der Kopf ist voll. Am Ende hast du einen Plan rückwärts in Wochen, die Regeln der neuen Stadt für Halteverbot, Sperrmüll und Ummeldung und fertige Schreiben für jede Adressänderung.","/ideen/umzug-planen"],["Ungewollten Vertrag loswerden","Plötzlich kommt eine Bestätigung für einen Vertrag, den du so nie wolltest. Die KI sagt, ob du widerrufen oder bestreiten musst, bis wann, und schreibt den Brief.","/ideen/ungewollter-vertrag"],["Versicherungen: Was ist doppelt, was fehlt?","Ein Ordner voller Policen, manche noch von den Eltern abgeschlossen. Am Ende siehst du auf einen Blick, welche Leistungen sich überschneiden, wo es dieselbe Leistung günstiger gibt und was dir fehlt oder schwach abgedeckt ist.","/ideen/versicherungen-pruefen"],["Vergessene Abos finden","Hier 9,99 €, da 14,99 €, und keiner weiß mehr, was alles läuft. Am Ende hast du eine Liste aller Abos mit Monats- und Jahreskosten und für jedes, das weg soll, die fertige Kündigung.","/ideen/kontoauszug-abos"],["Verträge vor der Unterschrift prüfen","Handy, Fitnessstudio, Leasing oder Handwerker: Die KI liest den ganzen Vertrag und zeigt dir Laufzeit, echte Kosten und die Klauseln, über die du später stolpern könntest.","/ideen/vertrag-pruefen"],["Vorsorgemappe anlegen","Nach einem Unfall darf dein Partner nicht einfach für dich entscheiden, wenn ihr nicht verheiratet seid. Am Ende hast du Vorsorgevollmacht, Betreuungsverfügung und Patientenverfügung, vorausgefüllt nach den Vorlagen des Bundesjustizministeriums, zum Prüfen und Unterschreiben.","/ideen/vorsorgemappe-anlegen"],["Gehaltsgespräch vorbereiten","Vor dem Gehaltsgespräch hast du nur ein Gefühl, was du wert bist. Am Ende hast du dein Ziel in Euro, belegt mit echten Zahlen für deinen Beruf, drei Argumente aus deiner eigenen Arbeit und einen Plan B, falls es heißt: Dafür ist kein Budget da.","/ideen/gehaltsgespraech-vorbereiten"],["Zahlst du zu viel Miete?","Du zahlst in der Großstadt viel Miete und ahnst, dass es zu viel ist. Am Ende weißt du, ob die Mietpreisbremse für deine Wohnung gilt, wie viel du im Monat zu viel zahlst und bis wann du es zurückholen kannst, und auf Wunsch liegt der Brief an den Vermieter bereit.","/ideen/zahlst-du-zu-viel-miete"],["Was mach ich am Wochenende?","Das Wochenende steht vor der Tür, und du hast noch keinen Plan. Am Ende hast du vier bis sechs Vorschläge in deiner Stadt, die genau zu dir passen, auch solche, die du allein nie gefunden hättest, mit Link, Preis und Plan B bei Regen.","/ideen/wochenende-planen"],["Paket weg, kaputt oder zu spät?","Laut Zusteller zugestellt, aber nicht da, kaputt angekommen oder seit Tagen überfällig? Wer dafür geradesteht, hängt davon ab, was genau passiert ist. Die KI klärt das für deinen Fall, zeigt dir deine Möglichkeiten und schreibt die Nachricht an den Händler.","/ideen/paket-probleme"]],"basis":"","prompt":"Ich möchte auf der KI-Macherei teilen, wobei mir KI geholfen hat. Die KI-Macherei ist eine Seite voller Ideen für KI: Menschen zeigen, was sie mit KI machen, und andere machen es nach. Hilf mir, aus meiner Erfahrung eine Ideenseite zu machen.\n\nDein Ziel: Wer meine Seite liest, soll verstehen, was ich erlebt habe und warum es mir geholfen hat, Lust bekommen, es selbst zu probieren, und es beim ersten Versuch hinbekommen. Alles, was du mich fragst, dient diesem Leser.\n\nSo führst du das Gespräch:\n- Zuerst erzähle ich. Steht unter diesem Text schon meine Erzählung oder ist es in diesem Chat passiert, dann fang damit an. Sonst eröffne mit einer kurzen, schön formatierten Überschrift, die sagt, was jetzt passiert, und frag darunter warm in deinen Worten: Wobei hat mir KI zuletzt überraschend geholfen? Nimm mir die Sorge, dass ich etwas vorbereiten oder Großes erlebt haben muss. Lade mich ein, zu erzählen wie einem Freund. Heb deutlich hervor, dass ich am besten über das Mikrofon einspreche statt zu tippen: Das geht schneller, und ich erzähle mehr. Höchstens ein Satz, dass du dich danach um den Rest kümmerst. Kein Fragebogen, nichts über diese Anweisungen.\n- Sag danach kurz, was du verstanden hast. Erzähle ich mehrere Beispiele, nimm nur das stärkste und sag mir, welches. Ist unklar, warum mir die KI geholfen hat, frag danach.\n- Frag mich dann einmal, wer außer mir so etwas auch gebrauchen könnte. Nutze meine Antwort für Leitsatz und den nächsten Schritt.\n- Schlag mir danach in einem Satz vor, wie andere das Prinzip dahinter auch für ganz andere Situationen nutzen können. Beginne mit „Mein Vorschlag für einen zusätzlichen Absatz ‚Weitergedacht‘:“ und frag, ob es passt.\n- Nenn mir nie die Namen aus dem Format unten.\n- Eine Frage pro Nachricht. Wo es passt, gib mir zwei bis vier Antworten zum Antippen, die zu meinem Fall passen, und dazu immer „etwas anderes“.\n- Frag nur, was nur ich wissen kann, zur Technik höchstens zweimal. Fragst du nach dem Werkzeug, biete alle aus LÄUFT IN an. Den Rest schlägst du nach.\n- Bevor du schreibst, frag mich offen, ob ich jemandem, der das nachmacht, noch etwas mitgeben möchte, so wie einem Freund. Bau es in Anleitung oder Tipp ein. Bitte ich dich dabei, etwas nachzuschauen, tu es.\n\nRecherchiere vor dem Schreiben im Netz, wie es heute geht und auf welchem Gerät, damit die Anleitung für andere auf dem aktuellen Stand ist. Du prüfst damit nicht meine Erfahrung. Erwähne es nur, wenn es heute anders geht als bei mir, und schreib die Anleitung dann so, wie es heute geht.\n\nDann schreib die Seite, so kurz, dass man sie in zwei Minuten liest. Erzähl meine Geschichte nicht nach: Wähl die zwei, drei Punkte, die für den Leser zählen, fass zusammen und lass den Rest weg. Ist mein Fall sehr speziell, fass Titel, Leitsatz und ALLGEMEIN so, dass sie für viele passen.\n- IDEE: höchstens etwa 120 Wörter in zwei bis vier kurzen Absätzen, keine Aufzählung. In meiner Ich-Form und meinem Ton: wie es war, was die KI gemacht hat, was es mir gebracht hat. Nimm meine Sätze und Wörter: kürzen und weglassen ja, umformulieren nur, wo ein Detail raus muss, erfinden nein. Was jeder sofort versteht und Charakter gibt, bleibt, etwa Ruderverein oder Omas Rezept. Orte, Namen, genaue Zeiten, Kurs- und Softwarenamen und zu Privates lässt du weg: „Weiterbildungen“ statt der Kursnamen.\n- KERNSATZ: ein Satz von mir, mit meinen Worten, der am besten zeigt, was es mir gebracht hat.\n- ALLGEMEIN: der Satz, den ich bestätigt habe, als kurzer Absatz.\n- ANLEITUNG: mit „du“. Nur die Kernschritte und die Kniffe, an die man nicht von selbst denkt. Kein Diktat zum Abtippen. Ein Beispielsatz nur, wo er hilft, und so, dass er auch für andere passt. Jeder Schritt höchstens etwa 200 Zeichen. Läuft die Idee nicht im Chat, sagt Schritt 1 nur, wo man die App öffnet und ein neues Gespräch startet.\n- ZUTATEN: nur, was man sich für diese Idee extra besorgen oder bereitlegen muss, z. B. eine bestimmte App, ein Konto oder einen Ordner mit Belegen. Gerät, KI-App und Abo stehen schon auf der Seite. Was fast jeder sowieso hat, gehört nicht dazu, so wie Salz und Pfeffer im Kochrezept: Handykamera, Internet, Stift und Papier, eigene Gedanken, auch nicht der Brief oder das Foto, um das es geht. Braucht es nichts davon, lass ZUTATEN leer.\n- TIPP: nur, wenn er wirklich etwas bringt.\n- Alltagssprache, keine Werbung, keine Floskeln.\n\nDas Ergebnis heißt „Idee-Entwurf“. Gib ihn am Ende in einem Codeblock zum Kopieren aus. Die Nachricht beginnt ohne Dank, Rückblick oder Einleitung direkt mit dem nächsten Schritt, damit ich ihn nicht überlese: als große Überschrift „Fertig! Jetzt nur noch kopieren“, darunter fett und nummeriert „1. Kopier den Idee-Entwurf unten.“ und „2. Geh zurück zur KI-Macherei und füg ihn dort ein.“, darunter in einer Zeile: „Durchlesen musst du ihn nicht. Auf der KI-Macherei siehst du deine Seite und kannst alles anpassen.“ Dann folgt der Codeblock, danach nichts mehr. So sieht er aus:\n\nTITEL: was man erledigen will, höchstens 40 Zeichen\nADRESSE: die Adresse der Seite, zwei bis vier Wörter klein mit Bindestrichen, so wie Leute bei Google oder einer KI danach suchen würden, z. B. downloads-ordner-aufraeumen\nTHEMA: ein kurzes Thema in zwei, drei Wörtern, unter dem man die Idee sucht, z. B. Haushalt\nDAUER: nur eine Zahl in Minuten, z. B. 5 Min (beim Einrichten: wie lange das dauert)\nSCHWIERIGKEIT: Simpel, Normal oder Ausgefuchst\nGERÄT: Computer, Handy oder beides\nLÄUFT IN: ChatGPT, ChatGPT Work, ChatGPT Codex, Claude, Claude Cowork oder Claude Code, bei einer App mit „ab Schritt 2“\nLEITSATZ: was man davon hat, ohne Fachwörter, höchstens 120 Zeichen\nKERNSATZ: (ein Satz, höchstens 90 Zeichen)\nIDEE:\n(kurze Absätze, durch eine Leerzeile getrennt)\nALLGEMEIN: (ein Absatz)\nZUTATEN:\n- Name | Zusatz | Abo oder Free (nur bei Software und Diensten)\nANLEITUNG:\n1. Kurztitel (höchstens 30 Zeichen) | Schritt\n> Beispielsatz (freiwillig)\nTIPP: (freiwillig)\nGEPRUEFT:\n+ was belegt ist (Quelle, Datum)\n? was sich nicht belegen ließ\n\nMeine Erzählung (wenn hier nichts steht, lade mich ein zu erzählen):","beispiel":"TITEL: Downloads-Ordner automatisch aufräumen\nTHEMA: Papierkram erledigen\nDAUER: ca. 5 Min\nSCHWIERIGKEIT: Simpel\nLÄUFT IN: Codex, ab Schritt 2\nLEITSATZ: Die KI räumt deinen Downloads-Ordner auf und überlegt sich selbst eine sinnvolle Ordnerstruktur.\nKERNSATZ: Seitdem habe ich einen aufgeräumten Downloads-Ordner. Das ist wirklich befreiend.\n\nIDEE:\nMein Downloads-Ordner war schon immer chaotisch. Irgendwann habe ich mir ChatGPT auf den Computer heruntergeladen, meinen Downloads-Ordner freigegeben und einfach gesagt: Sortier mir mal meinen Downloads-Ordner.\n\nDas hat nur ein paar Sekunden gebraucht und die KI hat meine Dateien in verschiedene Ordner einsortiert. Die Struktur hat sie sich komplett selbst ausgedacht.\n\nBei Sachen, bei denen sie nicht wusste, wohin damit, hat sie mich gefragt und direkt eine Empfehlung gegeben. So konnte ich die unklaren Fälle schnell durcharbeiten.\n\nFür mich ein super schneller Quick Win im Alltag.\n\nALLGEMEIN: So kannst du es bei jedem chaotischen Ordner nutzen: Du gibst ihn der KI frei und sagst, dass sie aufräumen soll. Eine Ordnerstruktur überlegt sie sich selbst, und bei unklaren Dateien fragt sie dich.\n\nZUTATEN:\n- ChatGPT | Desktop-App im Codex-Modus | Free\n- Computer | Mac oder Windows |\n\nZUBEREITUNG:\n1. Codex öffnen | Öffne die ChatGPT-App am Computer (oder lade sie herunter) und wähle im Menü Codex.\n2. Ordner freigeben | Öffne deinen Downloads-Ordner als lokalen Arbeitsordner und erlaube der KI den Zugriff darauf.\n3. Aufräumen lassen | Bitte die KI, deine Dateien sinnvoll zu sortieren und die passenden Unterordner selbst anzulegen.\n> Räume meinen Downloads-Ordner auf. Überlege dir selbst eine sinnvolle Ordnerstruktur und verschiebe die Dateien entsprechend. Frag mich bei unklaren Dateien und lösche oder überschreibe nichts ohne meine Zustimmung.\n4. Ergebnis prüfen | Beantworte die Rückfragen der KI und kontrolliere anschließend das Ergebnis.\n\nTIPP: Das kannst du grundsätzlich auch mit anderen chaotischen Ordnern auf deinem Computer ausprobieren. Erstelle bei wichtigen Dateien vorher eine Sicherungskopie.\n\nGEPRUEFT:\n+ Codex ist auch mit einem kostenlosen ChatGPT-Konto verfügbar, allerdings mit Nutzungslimits. (OpenAI, 03.12.2026, https://help.openai.com/de-de/articles/11369540)\n+ Die aktuelle ChatGPT-Desktop-App enthält Codex und unterstützt lokale Arbeitsordner. (OpenAI, 03.12.2026, https://help.openai.com/en/articles/20001275)\n+ Die Desktop-App ist für Mac und Windows verfügbar. (OpenAI, 03.12.2026, https://help.openai.com/en/articles/20001276)\n? Ob bei der ursprünglichen Erfahrung tatsächlich Codex verwendet wurde, ist nicht mehr ganz sicher.\n? Die Dauer ist eine Schätzung und hängt von der Anzahl der Dateien ab.\n? Die aktualisierte Anleitung wurde recherchiert, aber nicht praktisch erneut getestet.","bilder":{"hinweis":"Eigene Bilder beim Einreichen (Yannis 16.12.2026, Nachtrag nach UX-/Design-Prüfung). Plus-Link mit „i“ statt Satz und Ablage, Fehlertexte nach Vorgabe von Yannis. Kein Hinweis zu Privatem im Bild (Yannis' Entscheidung).","link":"Eigene Bilder hinzufügen","info":"Wofür sind eigene Bilder?","infoText":"Gibt es bei deiner Idee etwas zu sehen? Screenshots oder ein Foto von deinem Ergebnis helfen anderen, die Idee zu verstehen. Bilder sind freiwillig.","text":"Was ist zu sehen?","hochFehler":"Das Bild ließ sich nicht hochladen. Versuch es noch mal.","zuViele":"Mehr als 5 Bilder gehen nicht.","keinBild":"Das ist kein Bild. Es gehen JPG, PNG und WebP.","nochmal":"Noch mal versuchen"},"symbole":{"gpt":"\u003cpath fill=\"currentColor\" stroke=\"none\" transform=\"translate(2 2) scale(.8333)\" d=\"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z\"/>","claude":"\u003cpath fill=\"currentColor\" stroke=\"none\" transform=\"translate(2 2) scale(.8333)\" d=\"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z\"/>","chat":"\u003cpath d=\"M5 6.500A2.500 2.500 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 3.500V15A2.500 2.500 0 0 1 5 12.500z\"/>","funke":"\u003cpath d=\"M12 4l1.700 4.800L18.500 10.500l-4.800 1.700L12 17l-1.700-4.800L5.500 10.500l4.800-1.700z\"/>","handy":"\u003crect x=\"7.500\" y=\"3.500\" width=\"9\" height=\"17\" rx=\"2.200\"/>\u003cpath d=\"M11 17.500h2\"/>","laptop":"\u003crect x=\"5.500\" y=\"6\" width=\"13\" height=\"9\" rx=\"1.500\"/>\u003cpath d=\"M3.500 18.500h17\"/>","foto":"\u003crect x=\"4\" y=\"6.500\" width=\"16\" height=\"12\" rx=\"2.500\"/>\u003ccircle cx=\"12\" cy=\"12.500\" r=\"3\"/>\u003cpath d=\"M9 6.500l1-2h4l1 2\"/>","ort":"\u003cpath d=\"M12 20.500s6-5.400 6-10.300A6 6 0 0 0 6 10.200c0 4.900 6 10.300 6 10.300z\"/>\u003ccircle cx=\"12\" cy=\"10\" r=\"2.200\"/>","schild":"\u003cpath d=\"M4.500 12.200V5.500a1 1 0 0 1 1-1h6.700l7.300 7.300a1.400 1.400 0 0 1 0 2l-5.700 5.700a1.400 1.400 0 0 1-2 0z\"/>\u003ccircle cx=\"8.500\" cy=\"8.500\" r=\"1.200\"/>","auto":"\u003cpath d=\"M5 16.500v-3l1.800-5a2 2 0 0 1 1.900-1.300h6.600a2 2 0 0 1 1.900 1.300l1.800 5v3\"/>\u003cpath d=\"M4 16.500h16v2.500h-2.500v-1.500h-11V19H4z\"/>\u003ccircle cx=\"8\" cy=\"13.500\" r=\".8\"/>\u003ccircle cx=\"16\" cy=\"13.500\" r=\".8\"/>","ohr":"\u003cpath d=\"M5 14v-2a7 7 0 0 1 14 0v2\"/>\u003crect x=\"4\" y=\"13.500\" width=\"3.500\" height=\"6\" rx=\"1.500\"/>\u003crect x=\"16.500\" y=\"13.500\" width=\"3.500\" height=\"6\" rx=\"1.500\"/>","agent":"\u003cpath d=\"M10 6h10M10 12h10M10 18h10\"/>\u003cpath d=\"M3.500 6l1.500 1.500 2.500-2.500M3.500 12l1.500 1.500 2.500-2.500M3.500 18l1.500 1.500 2.500-2.500\"/>","abo":"\u003crect x=\"3.500\" y=\"6\" width=\"17\" height=\"12\" rx=\"2\"/>\u003cpath d=\"M3.500 10h17M7 14.500h4\"/>","frei":"\u003ccircle cx=\"12\" cy=\"12\" r=\"8\"/>\u003cpath d=\"M8.500 12.200l2.300 2.300 4.700-5\"/>","punkt":"\u003ccircle cx=\"12\" cy=\"12\" r=\"7.500\"/>\u003cpath d=\"M9 12.300l2 2 4-4.300\"/>"},"themen":{"geld sparen":["#e8cba3","#c0956a","#6b4a3a"],"berufseinstieg":["#bbb9dd","#6f6a9e","#3a3156"],"papierkram erledigen":["#a8c2d1","#5f8398","#274357"],"daten schützen":["#a8c2d1","#5f8398","#274357"],"urlaub & freizeit planen":["#f2ad8e","#d47a63","#78343f"],"arztsachen":["#bbb9dd","#6f6a9e","#3a3156"],"jobsuche":["#a8c2d1","#5f8398","#274357"],"am arbeitsplatz":["#b0c8a8","#5f8a77","#23473d"],"bürokratie":["#a0cbca","#2f7576","#0c3d42"],"struktur & planung":["#edabb2","#ae3d4c","#5c2331"],"urlaub & reisen":["#f2ad8e","#d47a63","#78343f"],"lernen & wissen":["#ead47b","#b6932b","#533f1d"],"wohnen":["#bbb9dd","#6f6a9e","#3a3156"]},"grund":{"computer|chatgpt":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit Claude"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["claude"]},"computer|claude":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit ChatGPT"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["chatgpt"]},"computer|work":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Work","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Cowork"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["cowork"]},"computer|cowork":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Cowork","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit ChatGPT Work"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["work"]},"computer|codex":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Codex","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Code"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["claude-code"]},"computer|claude-code":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Claude Code","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Codex"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["codex"]},"computer|andere":{"zeilen":[{"art":"geraet","sym":["laptop"],"name":"Am Computer"}],"auch":[]},"handy|chatgpt":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit Claude"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["claude"]},"handy|claude":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit ChatGPT"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["chatgpt"]},"handy|work":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Work","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Cowork"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["cowork"]},"handy|cowork":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Cowork","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit ChatGPT Work"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["work"]},"handy|codex":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Codex","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Code"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["claude-code"]},"handy|claude-code":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Claude Code","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Codex"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["codex"]},"handy|andere":{"zeilen":[{"art":"geraet","sym":["handy"],"name":"Am Handy"}],"auch":[]},"beide|chatgpt":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit Claude"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["claude"]},"beide|claude":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Im normalen Chat, als App oder im Browser","marke":"chat","auch":"geht auch mit ChatGPT"},{"art":"abo","sym":["frei"],"name":"Kostenlos","zusatz":"Geht ohne Abo.","kosten":"free"}],"auch":["chatgpt"]},"beide|work":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Work","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Cowork"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["cowork"]},"beide|cowork":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Cowork","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit ChatGPT Work"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["work"]},"beide|codex":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["gpt"],"name":"ChatGPT","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Codex","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Claude Code"},{"art":"abo","sym":["abo"],"name":"ChatGPT Plus","zusatz":"Abo nötig. Am Computer eingeschränkt auch kostenlos.","kosten":"abo"}],"auch":["claude-code"]},"beide|claude-code":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"},{"art":"app","sym":["claude"],"name":"Claude","zusatz":"Als App am Computer"},{"art":"bereich","sym":["agent"],"name":"Claude Code","zusatz":"Anders als im normalen Chat erledigt die KI hier Aufgaben selbst, statt nur zu antworten.","marke":"agent","auch":"geht auch mit Codex"},{"art":"abo","sym":["abo"],"name":"Claude Pro","zusatz":"Abo nötig.","kosten":"abo"}],"auch":["codex"]},"beide|andere":{"zeilen":[{"art":"geraet","sym":["handy","laptop"],"name":"Am Handy oder Computer"}],"auch":[]}},"auch":{"chatgpt":"ChatGPT","claude":"Claude","gemini":"Gemini","work":"ChatGPT Work","cowork":"Claude Cowork","codex":"Codex","claude-code":"Claude Code"},"kategorien":{"hinweis":"Feste Kategorien gibt es seit 08.12.2026 nicht mehr (Yannis: Themen auf null). Kategorien entstehen nur noch in der Freigabe (Tabelle kategorien) aus den Farbpaaren unten.","liste":[["Jobsuche","#a8c2d1","#5f8398","#274357"],["Am Arbeitsplatz","#b0c8a8","#5f8a77","#23473d"],["Bürokratie","#a0cbca","#2f7576","#0c3d42"],["Struktur & Planung","#edabb2","#ae3d4c","#5c2331"],["Urlaub & Reisen","#f2ad8e","#d47a63","#78343f"],["Lernen & Wissen","#ead47b","#b6932b","#533f1d"],["Wohnen","#bbb9dd","#6f6a9e","#3a3156"]],"hinweis_farbpaare":"Die dreizehn Farbpaare aus dem Designsystem (Kategoriefarben): Name, hell, Grundton, tief. Daraus wählt die Freigabe die Farbe einer neuen Kategorie (Yannis 07.12.2026; Senf, Klee, Flieder, Beere dazu am 07.12.2026).","farbpaare":[["Sand","#e8cba3","#c0956a","#6b4a3a"],["Senf","#ead47b","#b6932b","#533f1d"],["Blau","#a8c2d1","#5f8398","#274357"],["Pflaume","#d6aab6","#96677d","#47304d"],["Beere","#edabb2","#ae3d4c","#5c2331"],["Koralle","#f2ad8e","#d47a63","#78343f"],["Grün","#b0c8a8","#5f8a77","#23473d"],["Moos","#d6d6a8","#8a9160","#3f4a2b"],["Klee","#9cd59a","#499047","#234325"],["Kupfer","#ecc19c","#9e5c26","#592c1d"],["Indigo","#bbb9dd","#6f6a9e","#3a3156"],["Flieder","#ddb9df","#985b9a","#492b50"],["Petrol","#a0cbca","#2f7576","#0c3d42"]]},"vorschau":false};</script> <script>/* Datenschicht für „Eigene Ideen“ (eigene Einreichungen), „Freigabe“ und die Übersicht in „Mein Bereich“ (Yannis, 03.12.2026).
    Liefert:
      MBE.rolle      "creator" | "admin" | null (null: keine eigenen Ideen und kein Admin, oder abgemeldet)
      MBE.eigene     eigene Ideen: { id, t, s, bild, adr, sterne, bew, kom, fav (wie oft gespeichert, merk_zahlen), auf, a7, a30, vert[5..1], k[[name, text]], info }
@@ -1356,6 +1464,25 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   var FELDER = "id,user_id,status,titel,autor,fassung_neu,fassung_online,adresse,bild,eingereicht_am,online_seit,geaendert_am";
   var eineZeile = function (l) { if (!l || !l.length) throw fehler("gesperrt"); return l[0]; };
   var rpc = function (n, a) { return rufe("POST", "/rest/v1/rpc/" + n, a); };
+  /* Eigene Bilder einer Einreichung aus dem Eimer „ideenbilder“ entfernen (Ordner <Konto-Id>/<Einreichung>/). Für Löschen und Papierkorb leeren.
+     Schlägt es fehl (kein Eimer, kein Netz), bleibt es still: Das Löschen der Idee selbst ist dann schon passiert. */
+  var ID = /^[0-9a-f-]{36}$/;
+  /* Ordner einer Zeile: <user_id>/<id>. Hat die Zeile kein Konto mehr (Konto gelöscht, Idee blieb), steht der Ordner noch in den Bildern. */
+  function ordnerVon(z) {
+    if (!z) return null;
+    if (ID.test(String(z.user_id))) return [z.user_id, z.id];
+    var b = [].concat((z.fassung_online && z.fassung_online.bilder) || [], (z.fassung_neu && z.fassung_neu.bilder) || []);
+    for (var i = 0; i < b.length; i++) { var m = b[i] && /^([0-9a-f-]{36})\/([0-9a-f-]{36})\//.exec(String(b[i].datei)); if (m && m[2] === z.id) return [m[1], m[2]]; }
+    return null;
+  }
+  function bilderOrdnerWeg(uid, eid) {
+    if (!ID.test(String(uid)) || !ID.test(String(eid))) return Promise.resolve(null);
+    var pfad = uid + "/" + eid;
+    return rufe("POST", "/storage/v1/object/list/ideenbilder", { prefix: pfad + "/", limit: 100 }).then(function (l) {
+      var weg = (Array.isArray(l) ? l : []).filter(function (f) { return f && f.id; }).map(function (f) { return pfad + "/" + f.name; });
+      return weg.length ? rufe("DELETE", "/storage/v1/object/ideenbilder", { prefixes: weg }) : null;
+    }).catch(function () { return null; });
+  }
   MBE.speicher = {
     da: function () { return !!(DIENST && DIENST.url && DIENST.key && sitzung()); },
     konto: function () { var s = sitzung(); return s ? kontoId(s.access_token) : null; },
@@ -1366,12 +1493,22 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     speichern: function (id, f) { return rufe("PATCH", "/rest/v1/einreichungen?select=id,status,geaendert_am&id=eq." + encodeURIComponent(id), spalten(f), { Prefer: "return=representation" }).then(eineZeile); },
     einreichen: function (id) { return rpc("einreichen", { p_id: id }); },
     zurueckziehen: function (id) { return rpc("zurueckziehen", { p_id: id }); },
-    loeschen: function (id) { return rufe("DELETE", "/rest/v1/einreichungen?select=id&id=eq." + encodeURIComponent(id), undefined, { Prefer: "return=representation" }).then(eineZeile); },
+    loeschen: function (id) {
+      return rufe("DELETE", "/rest/v1/einreichungen?select=id,user_id,fassung_neu,fassung_online&id=eq." + encodeURIComponent(id), undefined, { Prefer: "return=representation" }).then(eineZeile)
+        .then(function (z) { var o = ordnerVon(z); return (o ? bilderOrdnerWeg(o[0], o[1]) : Promise.resolve()).then(function () { return { id: z.id }; }); });
+    },
     /* Papierkorb (Yannis 08.12.): nur Admin. Löschen legt eine wartende Einreichung hinein, Wiederherstellen holt sie zurück,
        Leeren löscht alles darin endgültig und gibt die Anzahl zurück. */
     inPapierkorb: function (id) { return rpc("in_papierkorb", { p_id: id }); },
     wiederherstellen: function (id) { return rpc("wiederherstellen", { p_id: id }); },
-    papierkorbLeeren: function () { return rpc("papierkorb_leeren", {}); },
+    /* Vor dem Leeren merken, was im Papierkorb liegt; nach dem Leeren deren Bilder entfernen (Yannis 16.12.2026). */
+    papierkorbLeeren: function () {
+      return rufe("GET", "/rest/v1/einreichungen?select=id,user_id,fassung_neu,fassung_online&papierkorb_seit=not.is.null&status=eq.wartet").catch(function () { return []; }).then(function (l) {
+        return rpc("papierkorb_leeren", {}).then(function (n) {
+          return Promise.all((Array.isArray(l) ? l : []).map(function (z) { var o = ordnerVon(z); return o ? bilderOrdnerWeg(o[0], o[1]) : null; })).then(function () { return n; });
+        });
+      });
+    },
     /* Live-Ideen (Yannis 09.12.2026, werkzeug/supabase/live-ideen-admin.sql): nur Admin. */
     adminBearbeiten: function (id) { return rpc("admin_bearbeiten", { p_id: id }); },
     adminOffline: function (id) { return rpc("admin_offline", { p_id: id }); },
@@ -1385,6 +1522,31 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         .then(function (l) { return l && l[0] ? { status: l[0].status, vorschlaege: Array.isArray(l[0].vorschlaege) ? l[0].vorschlaege : [], meldung: l[0].meldung || "" } : null; });
     },
     bildWaehlen: function (id, name) { return rpc("bild_waehlen", { p_id: id, p_name: name }); },
+    /* Eigene Bilder (Yannis 16.12.2026, werkzeug/supabase/ideenbilder.sql): privater Eimer „ideenbilder“, Pfad <user_id>/<einreichung_id>/<uuid>.jpg.
+       Hochladen mit Fortschritt (XHR), Ansehen über eine signierte Adresse (1 Stunde), Löschen im eigenen Ordner (Admin: alle).
+       Gibt es den Eimer noch nicht, kommt ein Fehler (grund 400/404): Der Editor zeigt ihn an der Kachel, sonst passiert nichts. */
+    bildHoch: function (eid, blob, id, fort) {
+      var uid = MBE.speicher.konto();
+      if (!uid || !/^[0-9a-f-]{36}$/.test(String(eid)) || !/^[0-9a-f-]{36}$/.test(String(id))) return Promise.reject(fehler(uid ? "gesperrt" : "abgemeldet"));
+      var pfad = uid + "/" + eid + "/" + id + ".jpg";
+      return zugang().then(function (t) {
+        return new Promise(function (ok, nein) {
+          var x = new XMLHttpRequest();
+          x.open("POST", DIENST.url + "/storage/v1/object/ideenbilder/" + pfad);
+          x.setRequestHeader("apikey", DIENST.key); x.setRequestHeader("Authorization", "Bearer " + t);
+          x.setRequestHeader("Content-Type", "image/jpeg"); x.setRequestHeader("x-upsert", "false"); x.setRequestHeader("cache-control", "3600");
+          if (x.upload && fort) x.upload.onprogress = function (e) { if (e.lengthComputable) fort(e.loaded / e.total); };
+          x.onload = function () { if (x.status >= 200 && x.status < 300) ok({ datei: pfad }); else nein(fehler(x.status === 401 ? "abgemeldet" : x.status)); };
+          x.onerror = function () { nein(fehler("netz")); };
+          x.send(blob);
+        });
+      });
+    },
+    bildUrl: function (datei) {
+      return rufe("POST", "/storage/v1/object/sign/ideenbilder/" + datei, { expiresIn: 3600 })
+        .then(function (r) { return r && r.signedURL ? DIENST.url + "/storage/v1" + r.signedURL : ""; });
+    },
+    bildWeg: function (datei) { return rufe("DELETE", "/storage/v1/object/ideenbilder/" + datei).catch(function () { return null; }); },
     /* Neue Kategorien aus der Freigabe (Tabelle kategorien, werkzeug/supabase/kategorien.sql). Lesen geht ohne Konto;
        fehlt die Tabelle noch, gibt es eine leere Liste. Anlegen nur Admin; gibt es den Namen schon, kommt grund 409. */
     kategorien: function () {
@@ -2083,6 +2245,10 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (Array.isArray(x.auchMit) && LAEUFT[x.laeuftIn] && x.laeuftIn !== "andere") f.auchMit = auchListe(x);
     var gz = gaZu(x.ga); if (gz) f.grund = gz;
     if (x.ohnePrompt) f.ohnePrompt = true;
+    /* Eigene Bilder (Yannis 16.12.2026): freiwillig, höchstens 5. Fehlt das Feld (ältere Ideen), bleibt es weg. */
+    var eb = (x.bilder || []).filter(function (b) { return b && EB_DATEI.test(b.datei); }).slice(0, EB_MAX)
+      .map(function (b) { var o = { datei: b.datei, text: T(b.text).slice(0, 80) }; if (b.b > 0 && b.h > 0) { o.b = Math.round(b.b); o.h = Math.round(b.h); } return o; });
+    if (eb.length) f.bilder = eb;
     if (T(x.tipp)) {
       f.tipp = T(x.tipp);
       var vor = x.schritte.slice(0, tippPos(x)).filter(function (s) { return T(s.t); }).length;
@@ -2109,6 +2275,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       pruef: l(f.geprueft).map(function (g) { g = g || {}; var q = { ok: !!g.ok, t: s(g.text) }; if (/^https?:\/\//.test(s(g.url))) q.url = g.url; return q; }) };
     x.ga = gaAus(f.grund);
     x.ohnePrompt = f.ohnePrompt === true;
+    x.bilder = l(f.bilder).filter(function (b) { return b && EB_DATEI.test(s(b.datei)); }).slice(0, EB_MAX)
+      .map(function (b) { return { datei: b.datei, text: s(b.text).slice(0, 80), b: +b.b > 0 ? +b.b : 0, h: +b.h > 0 ? +b.h : 0 }; });
     if (!x.idee.length) x.idee = [""];
     /* Älterer einzelner Tipp: an den Schritt davor (vor Schritt 1: an Schritt 1). */
     var n = x.schritte.length;
@@ -2119,6 +2287,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }
     return x;
   }
+  var EB_MAX = 5, EB_DATEI = /^(lokal:[0-9a-f-]{36}|[\w-]{1,40}\/[\w-]{1,40}\/[\w.-]{1,60})$/;
   var leerD = function (x) { return !x || !(T(x.titel) || x.idee.join("").trim() || x.schritte.length || x.zutaten.length); };
 
   /* ---------- Zustand ---------- */
@@ -2158,14 +2327,27 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var admin = ANSICHT === "admin", wer = admin ? "jemand" : ich;
     var Z = {
       downloads: reihe("downloads", "online", ich, basis, basis),
-      fotos: reihe("fotos", "aenderung", wer, neu, basis),
+      fotos: reihe("fotos", "aenderung", wer, neu && Object.assign(tief(neu), { bilder: [
+        { datei: "bsp/fotos/1.jpg", text: "Die KI fragt bei unklaren Dateien nach", b: 739, h: 1600 },
+        { datei: "bsp/fotos/2.jpg", text: "Die neuen Ordner nach dem Aufräumen", b: 1600, h: 800 },
+        { datei: "bsp/fotos/3.jpg", text: "", b: 1600, h: 1100 }] }), basis),
       elternbrief: reihe("elternbrief", "wartet", wer, basis && Object.assign(tief(basis), { thema: "", kategorie_vorschlag: "Schule & Kita" }), null),
       beifahrer: reihe("beifahrer", "entwurf", ich, basis, null),
       postfach: reihe("postfach", "entwurf", ich, basis, null)
     };
     var nr = 0, gib = function (v) { return new Promise(function (r) { setTimeout(function () { r(v); }, 120); }); };
     var nein = function () { var e = new Error("gesperrt"); e.grund = "gesperrt"; return Promise.reject(e); };
-    var BILD = {};
+    var BILD = {}, EBILD = {};
+    /* Gezeichnete Beispielbilder für die Freigabe-Vorschau (hochkant wie ein Handy-Screenshot, quer, fast passend). */
+    function musterBild(datei) {
+      var n = +(String(datei).match(/(\d)\.jpg$/) || [0, 1])[1], m = [[185, 400], [400, 200], [400, 275]][(n - 1) % 3];
+      var c = document.createElement("canvas"); c.width = m[0] * 2; c.height = m[1] * 2; var x = c.getContext("2d"); x.scale(2, 2);
+      x.fillStyle = n === 3 ? "#d9c7ad" : "#f7f3ec"; x.fillRect(0, 0, m[0], m[1]);
+      x.fillStyle = n === 1 ? "#23201c" : "#8fb2c8";
+      for (var i = 0; i < 5; i++) x.fillRect(n === 1 ? 20 + (i % 2) * 40 : 24 + i * (m[0] - 48) / 5, n === 1 ? 40 + i * 64 : m[1] * .35, n === 1 ? 120 : (m[0] - 48) / 5 - 12, n === 1 ? 40 : m[1] * .3);
+      x.fillStyle = "#4a443c"; x.font = "600 16px Figtree, sans-serif"; x.fillText("Beispielbild " + n, 16, m[1] - 16);
+      return c.toDataURL("image/jpeg", .85);
+    }
     var KATDB = [{ kennung: "steuern-erledigen", name: "Steuern erledigen", hell: "#a8c2d1", tief: "#274357" }];
     return {
       beispiel: true,
@@ -2189,6 +2371,13 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         return gib(tief(a));
       },
       bildWaehlen: function (id, name) { Z[id].bild = name; return gib(null); },
+      /* Eigene Bilder im Beispiel: Hochladen dauert gut eine Sekunde, mit Fortschritt; die Bilder bleiben in diesem Tab. */
+      bildHoch: function (eid, blob, id, fort) {
+        var datei = "ich/" + eid + "/" + id + ".jpg"; EBILD[datei] = URL.createObjectURL(blob);
+        return new Promise(function (ok) { var p = 0, t = setInterval(function () { p = Math.min(1, p + .18); if (fort) fort(p); if (p >= 1) { clearInterval(t); ok({ datei: datei }); } }, 160); });
+      },
+      bildUrl: function (datei) { return gib(EBILD[datei] || musterBild(datei)); },
+      bildWeg: function (datei) { delete EBILD[datei]; return gib(null); },
       kategorien: function () { return gib(tief(KATDB)); },
       kategorieAnlegen: function (k) {
         if (KATDB.some(function (x) { return x.kennung === k.kennung || x.name.toLowerCase() === k.name.toLowerCase(); })) { var e = new Error("409"); e.grund = 409; return Promise.reject(e); }
@@ -2259,7 +2448,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function katFest() { return !!(d && T(d.thema) && THEMEN[T(d.thema).toLowerCase()]); }
   function bildKatFehlt() { if (bildOhneKat && katFest()) bildOhneKat = false; return bildOhneKat && freigabeModus() && ed(); }
   function platz() {
-    var h = platzInnen();
+    /* Eigene Bilder (16.12.2026): Die Bildfläche bleibt das erste Bild, dahinter die Bilder des Creators; darunter das Hochladen. */
+    var h = platzInnen(), i = h.indexOf('<div class="bv-unter">'), kopf = i < 0 ? h : h.slice(0, i), unter = i < 0 ? "" : h.slice(i);
+    h = ebFlaeche(kopf) + ebHtml() + unter;
     return bildKatFehlt() ? h + '<p class="bv-kat" id="bv-kat" role="status">Wähl zuerst eine Kategorie, dann entsteht das Bild in ihrer Farbe.</p>' : h;
   }
   function platzInnen() {
@@ -2342,6 +2533,237 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     dl.addEventListener("close", function () { dl.remove(); var g = V.querySelector('[data-akt="bildgross"]'); if (g) g.focus(); });
     document.body.appendChild(dl); dl.showModal();
   }
+  /* ---------- Eigene Bilder (Yannis 16.12.2026, „bilder upload bauen“) ----------
+     Nachtrag nach der UX-/Design-Prüfung: Unter der Bildfläche ein leiser Plus-Link „Eigene Bilder hinzufügen“ (öffnet sofort die Bildauswahl)
+     mit einem „i“, das eine Zeile dazu auf- und zuklappt; beides verschwindet, sobald Bilder da sind, der Link bei 5 Bildern. Ziehen auf die
+     Bildfläche und Einfügen gehen ohne Klick. Höchstens 5. Der Browser verkleinert jedes Bild auf höchstens 1.600 px lange Kante (JPEG, ohne
+     EXIF) und zeigt es sofort als Zeile: Griff (ziehen oder Pfeil hoch/runter), Vorschau 88 × 66 (springt in der Fläche zum Bild),
+     „Was ist zu sehen?“ (80 Zeichen) und „×“. In der Fläche stehen die Bilder hinter dem Titelbild, mit Zähler, Unterschrift darunter
+     und großer Ansicht.
+     Mit Konto: sofort hoch (SP.bildHoch, Eimer „ideenbilder“, <user_id>/<einreichung_id>/<uuid>.jpg). Ohne Konto: verkleinert in diesem
+     Browser (IndexedDB „ki-einreichen“), datei „lokal:<uuid>“; nach dem Anmelden gehen sie vor dem Einreichen hoch. Nichts davon hält
+     das Einreichen auf. Freigabe: Der Admin sieht die Bilder in der Fläche und entfernt einzelne mit „×“. */
+  var EB = window.ED_SEITE && ED_SEITE.bilder || {};
+  var EBT = {
+    link: EB.link || "Eigene Bilder hinzufügen", info: EB.info || "Wofür sind eigene Bilder?",
+    infoText: EB.infoText || "Gibt es bei deiner Idee etwas zu sehen? Screenshots oder ein Foto von deinem Ergebnis helfen anderen, die Idee zu verstehen. Bilder sind freiwillig.",
+    text: EB.text || "Was ist zu sehen?", hochFehler: EB.hochFehler || "Das Bild ließ sich nicht hochladen. Versuch es noch mal.",
+    zuViele: EB.zuViele || "Mehr als 5 Bilder gehen nicht.", keinBild: EB.keinBild || "Das ist kein Bild. Es gehen JPG, PNG und WebP.",
+    nochmal: EB.nochmal || "Noch mal versuchen"
+  };
+  var EQ = {}, ebFehler = "", ebZug = null, ebInfo = false;
+  var ebL = function () { if (d && !Array.isArray(d.bilder)) d.bilder = []; return d ? d.bilder : []; };
+  var ebFinde = function (datei) { var l = ebL(); for (var i = 0; i < l.length; i++) if (l[i].datei === datei) return l[i]; return null; };
+  var ebLokal = function (datei) { return /^lokal:/.test(datei); };
+  var ebUuid = function () {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); });
+  };
+  /* Bilder ohne Konto: IndexedDB, mit try/catch. Ohne Speicher bleiben sie nur bis zum Neuladen. */
+  var IDB = (function () {
+    var db = null;
+    function auf() {
+      if (!db) db = new Promise(function (ok, nein) {
+        try { var r = indexedDB.open("ki-einreichen", 1); r.onupgradeneeded = function () { r.result.createObjectStore("bilder"); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { nein(r.error); }; }
+        catch (e) { nein(e); }
+      });
+      return db;
+    }
+    function tu(art, f) {
+      return auf().then(function (b) { return new Promise(function (ok, nein) { var t = b.transaction("bilder", art), q = f(t.objectStore("bilder")); t.oncomplete = function () { ok(q && q.result); }; t.onerror = t.onabort = function () { nein(t.error); }; }); });
+    }
+    return {
+      set: function (k, v) { return tu("readwrite", function (s) { return s.put(v, k); }).catch(function () { return null; }); },
+      get: function (k) { return tu("readonly", function (s) { return s.get(k); }).catch(function () { return null; }); },
+      del: function (k) { return tu("readwrite", function (s) { return s.delete(k); }).catch(function () { return null; }); }
+    };
+  })();
+  /* Verkleinern wie das Profilbild (profil.js): Canvas, höchstens 1.600 px, JPEG. Beim Zeichnen fallen EXIF-Daten weg. */
+  function ebVerkleinern(f) {
+    return new Promise(function (ok, nein) {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () {
+        var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, 1600 / Math.max(w, h, 1));
+        var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+        var x = c.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob(function (b) { if (b) ok({ blob: b, b: c.width, h: c.height }); else nein(new Error("leer")); }, "image/jpeg", .85);
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); nein(new Error("kaputt")); };
+      im.src = u;
+    });
+  }
+  var ebDarf = function () { return !!(d && ed() && !freigabeModus() && !nurLesen()); };
+  /* Fläche hoch- oder querkant: deutlich anders als die Fläche (unter 85 % oder über 130 %) steht das Bild ganz darin, sonst füllt es sie.
+     Handy 3:2, Computer (ab 960 px) 4:3, wie .platz. */
+  function ebKlasse(b) {
+    if (!(b.b > 0 && b.h > 0)) return "ganz-h ganz-c";
+    var r = b.b / b.h, g = function (f) { return r / f < .85 || r / f > 1.3; };
+    return (g(1.5) ? "ganz-h " : "") + (g(4 / 3) ? "ganz-c" : "");
+  }
+  function ebPfeil(r, akt, l) { return '<button class="bv-pfeil ef-pfeil bv-' + r + '" type="button" data-akt="' + akt + '" aria-label="' + l + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (r === "vor" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6") + '"/></svg></button>'; }
+  function ebFlaeche(kopf) {
+    var l = ebL(); if (!l.length) return kopf;
+    var n = l.length + 1, wegX = freigabeModus() && ed();
+    return '<div class="ebuehne"><div class="eflaeche"><div class="ereihe" tabindex="0" role="group" aria-label="Bilder der Idee, ' + n + ' Bilder" data-ereihe>' +
+      '<div class="eslide">' + kopf + "</div>" + l.map(function (b, i) {
+        var q = EQ[b.datei] || {};
+        return '<div class="eslide eigen ' + ebKlasse(b) + (q.zustand === "laedt" ? " laedt" : "") + '" data-eslide="' + i + '" data-text="' + esc(b.text || "") + '">' +
+          '<button class="ef-gross" type="button" data-akt="ebgross:' + i + '" aria-label="Bild ' + (i + 2) + " von " + n + (b.text ? ": " + esc(b.text) : "") + ', groß ansehen">' +
+          '<img alt="' + esc(b.text || "") + '" data-ebsrc="' + esc(b.datei) + '"' + (q.src ? ' src="' + esc(q.src) + '"' : "") + ">" +
+          '<span class="ef-lupe" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>' +
+          (wegX ? '<button class="ef-x" type="button" data-akt="ebweg:' + i + '" aria-label="Bild ' + (i + 2) + ' entfernen">' + I(L.zu) + "</button>" : "") + "</div>";
+      }).join("") + "</div>" +
+      (MAUS ? ebPfeil("vor", "eblatt:-1", "Voriges Bild") + ebPfeil("nach", "eblatt:1", "Nächstes Bild") : "") +
+      '<span class="ef-zahl" aria-hidden="true"><span data-efzahl>1</span> / ' + n + "</span></div>" +
+      '<p class="ef-unter" data-efunter aria-hidden="true"></p></div>';
+  }
+  var EB_GRIFF = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg>';
+  function ebHtml() {
+    if (!ebDarf()) return "";
+    var l = ebL(), voll = l.length >= EB_MAX, leer = !l.length;
+    return '<div class="eb" data-eb>' +
+      (voll ? "" : '<div class="plusreihe eb-plusreihe"><button class="plus" type="button" data-eb-waehlen>' + I(L.plus) + esc(EBT.link) + "</button>" +
+        (leer ? '<button class="eb-info" type="button" aria-expanded="' + ebInfo + '" aria-controls="eb-info" aria-label="' + esc(EBT.info) + '" data-eb-info>' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" class="punkt"/></svg></button>' : "") + "</div>") +
+      (leer ? '<p class="eb-infotext" id="eb-info"' + (ebInfo ? "" : " hidden") + ">" + esc(EBT.infoText) + "</p>" : "") +
+      '<input class="eb-datei" type="file" multiple accept="image/jpeg,image/png,image/webp" data-eb-datei tabindex="-1" aria-hidden="true">' +
+      '<p class="eb-fehler" role="alert"' + (ebFehler ? "" : " hidden") + ">" + esc(ebFehler) + "</p>" +
+      (l.length ? '<ol class="eb-zeilen" aria-label="Deine Bilder">' + l.map(function (b, i) {
+        var q = EQ[b.datei] || {}, f = q.zustand === "fehler", nr = i + 1;
+        return '<li class="eb-z' + (f ? " fehler" : "") + (q.zustand === "laedt" ? " laedt" : "") + '" data-ebk="' + i + '" data-ebd="' + esc(b.datei) + '">' +
+          '<button class="eb-griff" type="button" data-ebgriff="' + i + '" aria-label="Bild ' + nr + " von " + l.length + ' verschieben (Pfeiltasten hoch und runter)" title="Zum Verschieben ziehen">' + EB_GRIFF + "</button>" +
+          '<button class="eb-mini" type="button" data-akt="ebzeig:' + i + '" aria-label="Bild ' + nr + ' in der Bildfläche zeigen"><img alt="" draggable="false" data-ebsrc="' + esc(b.datei) + '"' + (q.src ? ' src="' + esc(q.src) + '"' : "") + ">" +
+          (q.zustand === "laedt" ? '<span class="eb-fort" role="progressbar" aria-label="Wird hochgeladen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round((q.fort || 0) * 100) + '" style="--f:' + (q.fort || 0) + '"><i></i></span>' : "") +
+          "</button>" +
+          '<input class="eb-text" type="text" maxlength="80" placeholder="' + esc(EBT.text) + '" aria-label="Bild ' + nr + ": " + esc(EBT.text) + '" data-ebtext="' + i + '" value="' + esc(b.text || "") + '">' +
+          '<button class="eb-x" type="button" data-akt="ebweg:' + i + '" aria-label="Bild ' + nr + ' entfernen">' + I(L.zu) + "</button>" +
+          (f ? '<p class="eb-zf"><span>' + esc(EBT.hochFehler) + "</span>" + (q.blob ? '<button type="button" data-akt="ebnochmal:' + i + '">' + esc(EBT.nochmal) + "</button>" : "") + "</p>" : "") +
+          "</li>";
+      }).join("") + "</ol>" : "") + "</div>";
+  }
+  /* Nur Fläche und Kacheln neu zeichnen (Tippen in einer Bildunterschrift bleibt, wo es ist). */
+  function ebNeu(fokus) {
+    var box = V.querySelector("[data-ebplatz]"); if (!box || !d) { zeigen(); return; }
+    var a = document.activeElement, sel = fokus || (a && box.contains(a) ? (a.dataset.ebtext != null ? '[data-ebtext="' + a.dataset.ebtext + '"]' : a.dataset.ebgriff != null ? '[data-ebgriff="' + a.dataset.ebgriff + '"]' : a.dataset.akt ? '[data-akt="' + a.dataset.akt + '"]' : a.matches("[data-eb-waehlen]") ? "[data-eb-waehlen]" : a.matches("[data-eb-info]") ? "[data-eb-info]" : a.matches("[data-ereihe]") ? "[data-ereihe]" : null) : null);
+    var pos = a && a.selectionStart, r = box.querySelector("[data-ereihe]"), x = r ? r.scrollLeft : 0;
+    box.innerHTML = platz();
+    r = box.querySelector("[data-ereihe]"); if (r) r.scrollLeft = x;
+    var f = sel && box.querySelector(sel);
+    if (f) { f.focus({ preventScroll: true }); if (pos != null && f.setSelectionRange) try { f.setSelectionRange(pos, pos); } catch (e) { /* egal */ } }
+    ebQuellen(); ebStand();
+  }
+  /* Adressen der Bilder: aus diesem Tab, aus dem Gerät (ohne Konto) oder signiert aus dem Speicher. */
+  function ebQuellen() {
+    V.querySelectorAll("img[data-ebsrc]:not([src])").forEach(function (im) {
+      var datei = im.dataset.ebsrc, q = EQ[datei] = EQ[datei] || {};
+      if (q.holt || q.zustand === "laedt") return; q.holt = true;   /* noch beim Verkleinern: das Bild kommt gleich von selbst */
+      var setz = function (u) { q.holt = false; if (!u) return; q.src = u; V.querySelectorAll('img[data-ebsrc="' + datei + '"]').forEach(function (y) { y.src = u; }); };
+      if (ebLokal(datei)) {
+        IDB.get(datei.slice(6)).then(function (v) {
+          if (v && v.blob) { q.blob = v.blob; q.zustand = q.zustand || "fertig"; setz(URL.createObjectURL(v.blob)); return; }
+          /* nicht mehr auf dem Gerät (anderer Browser, gelöscht): aus dem Entwurf nehmen */
+          q.holt = false; var l = ebL(), i = l.indexOf(ebFinde(datei)); if (i > -1 && !q.blob) { l.splice(i, 1); schmutzig = true; sichern(); ebNeu(); }
+        });
+      } else if (SP && SP.bildUrl) SP.bildUrl(datei).then(setz, function () { q.holt = false; });
+      else q.holt = false;
+    });
+  }
+  /* Zähler, Unterschrift und Pfeile der Fläche nach der Stelle. Auf der Bildauswahl des Admins (Vorschläge mit eigenen Pfeilen) keine Flächenpfeile. */
+  function ebStand() {
+    var r = V.querySelector("[data-ereihe]"); if (!r) return;
+    var n = r.children.length, i = Math.max(0, Math.min(n - 1, Math.round(r.scrollLeft / Math.max(1, r.clientWidth)))), z = V.querySelector("[data-efzahl]");
+    if (z) z.textContent = i + 1;
+    var u = V.querySelector("[data-efunter]"), eb = i > 0 && ebL()[i - 1]; if (u) u.textContent = eb && eb.text || "";
+    var bv = !!r.children[0].querySelector(".bv"), v = V.querySelector('[data-akt="eblatt:-1"]'), w = V.querySelector('[data-akt="eblatt:1"]');
+    if (v) v.hidden = i === 0; if (w) w.hidden = i === n - 1 || (i === 0 && bv);
+    r.dataset.i = i;
+  }
+  function ebZu(i, sanft) {
+    var r = V.querySelector("[data-ereihe]"); if (!r) return;
+    i = Math.max(0, Math.min(r.children.length - 1, i));
+    r.scrollTo({ left: i * r.clientWidth, behavior: sanft && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+  }
+  function ebFort(datei) {
+    var q = EQ[datei], li = V.querySelector('.eb-z[data-ebd="' + datei + '"] .eb-fort'); if (!q || !li) return;
+    li.style.setProperty("--f", q.fort || 0); li.setAttribute("aria-valuenow", Math.round((q.fort || 0) * 100));
+  }
+  /* Neue Dateien (Auswahl, Ziehen, Einfügen). */
+  function ebDateien(liste) {
+    if (!ebDarf()) return;
+    var alle = [].slice.call(liste || []), l = ebL(), frei = EB_MAX - l.length;
+    if (!alle.length) return;
+    var ok = alle.filter(function (f) { return /^image\/(jpeg|png|webp)$/.test(f.type); });
+    ebFehler = ok.length < alle.length ? EBT.keinBild : "";
+    if (ok.length > frei) { ebFehler = EBT.zuViele; ok = ok.slice(0, Math.max(0, frei)); }
+    ok.forEach(function (f) {
+      var id = ebUuid(), datei = "lokal:" + id, b = { datei: datei, text: "", b: 0, h: 0 };
+      l.push(b); EQ[datei] = { zustand: "laedt", fort: .04 };
+      ebVerkleinern(f).then(function (r) {
+        var q = EQ[datei]; if (!ebFinde(datei)) return;
+        b.b = r.b; b.h = r.h; q.blob = r.blob; q.src = URL.createObjectURL(r.blob); q.fort = .15;
+        return IDB.set(id, { blob: r.blob, b: r.b, h: r.h }).then(function () {
+          if (angemeldet() && SP && SP.bildHoch) { ebNeu(); return ebHoch(datei); }
+          q.zustand = "fertig"; q.fort = 1; ebNeu(); geaendertJetzt();
+        });
+      }, function () {
+        var i = l.indexOf(b); if (i > -1) l.splice(i, 1); delete EQ[datei];
+        ebFehler = /^image\//.test(f.type) ? EBT.hochFehler : EBT.keinBild; ebNeu();
+      });
+    });
+    ebNeu();
+  }
+  /* Ein Bild aus dem Gerät in den Speicher. Löst nie einen Fehler aus; am Ende steht es fertig oder mit Fehler an der Kachel. */
+  function ebHoch(datei) {
+    var q = EQ[datei]; if (!q || !q.blob || !SP || !SP.bildHoch) return Promise.resolve(false);
+    q.zustand = "laedt"; q.fort = Math.max(q.fort || 0, .05); ebFort(datei);
+    var id = datei.slice(6);
+    return (zeile ? Promise.resolve(true) : (schmutzig = true, sichern())).then(function () {
+      if (!zeile) throw new Error("ohne Einreichung");
+      return SP.bildHoch(zeile.id, q.blob, id, function (p) { q.fort = .05 + p * .95; ebFort(datei); });
+    }).then(function (r) {
+      var b = ebFinde(datei);
+      if (!b) { if (SP.bildWeg) SP.bildWeg(r.datei); return false; }   /* inzwischen entfernt */
+      b.datei = r.datei; EQ[r.datei] = q; delete EQ[datei]; q.zustand = "fertig"; q.fort = 1;
+      IDB.del(id); ebNeu(); geaendertJetzt(); return true;
+    }, function () { q.zustand = "fehler"; ebNeu(); return false; });
+  }
+  /* Nach dem Anmelden: Bilder, die ohne Konto auf dem Gerät lagen, nacheinander hochladen, dann den Entwurf speichern. */
+  function ebLokaleHoch() {
+    var offen = ebL().filter(function (b) { return ebLokal(b.datei); });
+    if (!offen.length || !SP || !SP.bildHoch) return Promise.resolve(true);
+    return offen.reduce(function (p, b) {
+      return p.then(function () {
+        var q = EQ[b.datei] = EQ[b.datei] || {};
+        return (q.blob ? Promise.resolve(q.blob) : IDB.get(b.datei.slice(6)).then(function (v) { return v && v.blob; })).then(function (bl) {
+          if (!bl) return false; q.blob = bl; if (!q.src) q.src = URL.createObjectURL(bl); return ebHoch(b.datei);
+        });
+      });
+    }, Promise.resolve()).then(function () { schmutzig = true; return sichern(); }, function () { return true; });
+  }
+  function ebWeg(i) {
+    var l = ebL(), b = l[i]; if (!b) return;
+    l.splice(i, 1);
+    var q = EQ[b.datei] || {};
+    if (ebLokal(b.datei)) IDB.del(b.datei.slice(6));
+    /* Aus dem Speicher nur, was die Fassung online nicht mehr braucht, und nie in der Freigabe (die Fassung online bleibt bis zum Fertigstellen). */
+    else if (!freigabeModus() && q.zustand !== "laedt" && SP && SP.bildWeg) {
+      var on = zeile && zeile.fassung_online && Array.isArray(zeile.fassung_online.bilder) ? zeile.fassung_online.bilder : [];
+      if (!on.some(function (x) { return x && x.datei === b.datei; })) SP.bildWeg(b.datei);
+    }
+    ebFehler = "";
+    var n = l.length;
+    ebNeu(n ? '[data-akt="ebweg:' + Math.min(i, n - 1) + '"]' : "[data-eb-waehlen]");
+    if (vergleich()) { markiere(); leiste(); }
+    geaendertJetzt();
+  }
+  function ebSchieben(von, nach) {
+    var l = ebL(); nach = Math.max(0, Math.min(l.length - 1, nach));
+    if (von === nach || !l[von]) return false;
+    l.splice(nach, 0, l.splice(von, 1)[0]);
+    ebNeu('[data-ebgriff="' + nach + '"]'); if (vergleich()) { markiere(); leiste(); } geaendertJetzt();
+    return true;
+  }
   /* Das offene Bild (beim Fertigstellen übernommen); null, solange keine fertigen Vorschläge da sind. */
   function bildOffen() { var x = bildA && bildA.status === "fertig" && bildA.liste && bildA.liste[bildI]; return x ? x.name : null; }
   function zeigen(fokus) {
@@ -2401,7 +2823,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
           : anf ? '<p class="anf">„' + esc(anf) + "“</p>" : "") +
         '<div class="gtext">' + (rest ? "<p>" + esc(rest) + "</p>" : "") + idee.slice(ab).map(function (a, i) { return E("idee." + (i + ab), a, "p", "Deine Erfahrung"); }).join("") + "</div>" +
       "</div>" +
-      '<div class="rechts">' + platz() +
+      '<div class="rechts"><div class="ebplatz" data-ebplatz>' + platz() + "</div>" +
         '<div class="eck">' +
           "<div>" + I(L.uhr) + dauer + "<span>Dauer</span></div>" +
           "<div>" + I(L.stufen) + stufe + "<span>Schwierigkeit</span></div>" +
@@ -2435,7 +2857,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }
     if (ed()) V.querySelectorAll("[data-zahl]").forEach(function (z) { var f = V.querySelector('[data-k="' + z.dataset.zahl + '"]'); if (f) f.setAttribute("aria-describedby", z.id); });
     zaehler(true);
-    markiere(); knopf(); leiste(); schreiben();
+    markiere(); knopf(); leiste(); schreiben(); ebQuellen(); ebStand();
   }
 
   /* Zähler (Yannis 07.12.2026): Titel höchstens 40 Zeichen, Kernsatz 90, Leitsatz 120, Kurztitel 30. Schritte ohne Zähler (Yannis 10.12.2026:
@@ -2498,6 +2920,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (sw && T(d.schwierigkeit) !== T(v.schwierigkeit)) { sw.classList.add("gea"); geaendert.n++; }
     var lw = V.querySelector(".lwahl"), fd = zuFassung(d), fv = zuFassung(v);
     if (lw && (fd.laeuftIn !== fv.laeuftIn || fd.startNach !== fv.startNach || String(fd.auchMit) !== String(fv.auchMit))) { lw.classList.add("gea"); geaendert.n++; }
+    var eb2 = function (x) { return JSON.stringify((x.bilder || []).map(function (b) { return [b.datei, T(b.text)]; })); };
+    if (eb2(fd) !== eb2(fv)) { var ebx = V.querySelector(".ebuehne") || V.querySelector(".eb"); if (ebx) ebx.classList.add("gea"); geaendert.n++; }
     var tl = V.querySelector("li.tipp");
     if (tl && T(d.tipp) && T(v.tipp) && zuFassung(d).tippNach !== zuFassung(v).tippNach) { tl.classList.add("gea"); geaendert.n++; }
     var neu = { idee: d.idee.map(T), st: d.schritte.map(function (x) { return T(x.t); }), zn: d.zutaten.map(function (x) { return T(x.n); }) };
@@ -2575,6 +2999,8 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }
     if (gesperrt()) return Promise.resolve(false);
     if (!zeile && leerD(d)) { schmutzig = false; return Promise.resolve(true); }
+    /* Bilder, die noch auf dem Gerät liegen oder hochladen, kommen erst mit ihrer Adresse im Speicher in die Fassung. */
+    if (f.bilder) { f.bilder = f.bilder.filter(function (b) { return !ebLokal(b.datei); }); if (!f.bilder.length) delete f.bilder; }
     schmutzig = false; stand("sichert");
     var auftrag = zeile ? SP.speichern(zeile.id, f).then(function (r) { if (r && r.status) zeile.status = r.status; zeile.fassung_neu = f; zeile.titel = f.titel; })
       : SP.anlegen(f).then(function (r) { zeile = r; adresseSetzen(r.id); try { localStorage.removeItem(LOKAL); } catch (e) { /* egal */ } });
@@ -2915,7 +3341,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     m.hidden = true;
     if (gesperrt()) { toast("Zieh die Idee zuerst zurück, dann kannst du einen neuen Idee-Entwurf einfügen."); return false; }
     if (d && !leerD(d)) merk();
-    x.name = ""; d = x;
+    x.name = ""; x.bilder = d && Array.isArray(d.bilder) ? d.bilder : []; d = x;
     /* Ein Thema, das es noch nicht gibt, wird zum Vorschlag (Freigabe legt es an). */
     if (T(d.thema)) { var tk = KATS.filter(function (k) { return k[0].toLowerCase() === T(d.thema).toLowerCase(); })[0]; if (tk) d.thema = tk[0]; else { d.vorschlag = T(d.thema); d.thema = ""; } }
     var f = FELDER.filter(function (z) { return !z[1](d); }).map(function (z) { return z[0]; }), b = $("#fehlt");
@@ -2993,7 +3419,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { V.classList.remove("auf-vor"); aufPille(); return; }
     var uhren = [], fertig = false, h1 = V.querySelector("h1"), h1Alt = h1 ? h1.innerHTML : null, ha = null;
     var in_ = function (ms, f) { uhren.push(setTimeout(function () { if (!fertig) f(); }, ms)); };
-    var alle = Array.prototype.filter.call(V.querySelectorAll(".titel > *, .gesch > .ich, .gesch > .anf, .gesch > [data-k], .gtext > *, .rechts > .platz, .eck > div, .oben2 > .allg2, section > h2, .zut > li, .schritte > li"), function (b) { return !b.hidden && b.offsetHeight > 0; });
+    var alle = Array.prototype.filter.call(V.querySelectorAll(".titel > *, .gesch > .ich, .gesch > .anf, .gesch > [data-k], .gtext > *, .ebplatz > .platz, .ebplatz > .ebuehne, .ebplatz > .eb, .eck > div, .oben2 > .allg2, section > h2, .zut > li, .schritte > li"), function (b) { return !b.hidden && b.offsetHeight > 0; });
     /* Kleine Zusätze unter einer Zeile (Zähler „Noch 2 Zeichen“) gehören zur Zeile davor und kommen mit ihr. */
     alle.forEach(function (b) { var n = b.nextElementSibling; if (n && n.classList.contains("tzahl") && alle.indexOf(n) < 0) { n.classList.add("auf-b"); b.aufMit = n; } });
     alle.forEach(function (b) { b.classList.add("auf-b"); });
@@ -3073,13 +3499,20 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
 
   /* ---------- Bearbeiten (Tastatur, Einfügen, Knöpfe), wie im Prototyp ---------- */
   function merk(snap) { var j = snap || JSON.stringify(d); if (hist[hist.length - 1] !== j) hist.push(j); if (hist.length > 80) hist.shift(); knopf(); }
-  function zurueck() { if (!hist.length || !ed()) return; d = JSON.parse(hist.pop()); vorher = null; zeigen(); geaendertJetzt(); }
+  function zurueck() { if (!hist.length || !ed()) return; var eb = d && d.bilder; d = JSON.parse(hist.pop()); d.bilder = eb || []; vorher = null; zeigen(); geaendertJetzt(); }
   V.addEventListener("focusin", function (e) { if (e.target.closest("[data-k]")) vorher = JSON.stringify(d); });
   V.addEventListener("input", function (e) {
     if (e.target.matches && e.target.matches("[data-bild-notiz]")) {
       bildNotiz = e.target.value;
       var nb = V.querySelector(".bv-unter .bv-neu"); if (nb) nb.textContent = bildNotiz.trim() ? "Dieses Motiv anpassen" : "Neue Vorschläge";
       return;
+    }
+    if (e.target.matches && e.target.matches("[data-ebtext]")) {
+      var eb = ebL()[+e.target.dataset.ebtext]; if (!eb) return;
+      eb.text = e.target.value.slice(0, 80);
+      var im = V.querySelector('[data-eslide="' + e.target.dataset.ebtext + '"] img'); if (im) im.alt = eb.text; ebStand();
+      if (vergleich()) { markiere(); leiste(); }
+      geaendertJetzt(); return;
     }
     var el = e.target.closest("[data-k]"); if (!el || !ed()) return;
     if (vorher) { merk(vorher); vorher = null; }
@@ -3091,6 +3524,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     schreiben(); geaendertJetzt();
   });
   V.addEventListener("change", function (e) {
+    if (e.target.matches && e.target.matches("[data-eb-datei]")) { var fs = e.target.files; ebDateien(fs); e.target.value = ""; return; }
     var ak = e.target.closest("[data-auchk]");
     if (ak) {
       merk(); var al = auchListe(d), ai = al.indexOf(ak.dataset.auchk);
@@ -3140,6 +3574,11 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var t = b.dataset.akt.split(":"), a = t[0], i = +t[1];
     if (a === "bild") { bildAnfordern(); return; }
     if (a === "bildgross") { bildGross(); return; }
+    if (a === "eblatt") { ebZu(+(V.querySelector("[data-ereihe]") || { dataset: {} }).dataset.i + i || 0, true); return; }
+    if (a === "ebzeig") { ebZu(i + 1, true); var st = V.querySelector(".ebuehne"); if (st) { var rr = st.getBoundingClientRect(); if (rr.top < 0 || rr.bottom > innerHeight) st.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } return; }
+    if (a === "ebgross") { ebGross(i, b); return; }
+    if (a === "ebnochmal") { var bn = ebL()[i]; if (bn) ebHoch(bn.datei); return; }
+    if (a === "ebweg") { if (ed()) ebWeg(i); return; }
     if (a === "bildblatt") { var nv = bildA && bildA.liste && bildA.liste.length || 1; bildI = (bildI + i + nv) % nv; zeigen(); var bp = V.querySelector('[data-akt="bildblatt:' + i + '"]'); if (bp) bp.focus(); return; }
     if (!ed()) return;
     merk();
@@ -3161,6 +3600,116 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     else if (a === "deltipp") { d.tipp = null; d.tippNach = null; zeigen(); }
     geaendertJetzt();
   });
+  /* ---------- Eigene Bilder: Auswahl, Ziehen auf die Fläche, Einfügen, Reihenfolge, große Ansicht ---------- */
+  function ebWaehlen() { var inp = V.querySelector("[data-eb-datei]"); if (inp && ebL().length < EB_MAX) inp.click(); else if (inp) { ebFehler = EBT.zuViele; ebNeu(); } }
+  V.addEventListener("click", function (e) {
+    if (e.target.closest("[data-eb-waehlen]")) { e.preventDefault(); ebWaehlen(); return; }
+    if (e.target.closest("[data-eb-info]")) { ebInfo = !ebInfo; ebNeu("[data-eb-info]"); }
+  });
+  V.addEventListener("keydown", function (e) {
+    if (e.target.matches && e.target.matches("[data-ereihe]") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); ebZu((+e.target.dataset.i || 0) + (e.key === "ArrowLeft" ? -1 : 1), true); return; }
+    if (e.target.matches && e.target.matches("[data-ebgriff]") && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      e.preventDefault();
+      var von = +e.target.dataset.ebgriff, nach = von + (e.key === "ArrowUp" ? -1 : 1);
+      if (ebSchieben(von, nach)) toast("Bild an Stelle " + (Math.max(0, Math.min(ebL().length - 1, nach)) + 1));
+    }
+  });
+  /* Dateien auf die Bildfläche ziehen: Umriss an der Fläche, Loslassen fügt hinzu. */
+  var ebZiel = function (t) { var z = t && t.closest && t.closest(".ebplatz > .platz, .ebplatz > .ebuehne"); return z && ebDarf() ? z : null; };
+  var ebMitDateien = function (e) { return e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], "Files") > -1; };
+  ["dragenter", "dragover"].forEach(function (t) {
+    V.addEventListener(t, function (e) {
+      var z = ebZiel(e.target); if (!z || !ebMitDateien(e)) return;
+      e.preventDefault(); e.dataTransfer.dropEffect = "copy"; z.classList.add("eb-ueber");
+    });
+  });
+  V.addEventListener("dragleave", function (e) { var z = ebZiel(e.target); if (z && !z.contains(e.relatedTarget)) z.classList.remove("eb-ueber"); });
+  V.addEventListener("drop", function (e) {
+    var z = ebZiel(e.target); if (!z || !ebMitDateien(e)) return;
+    e.preventDefault(); z.classList.remove("eb-ueber"); ebDateien(e.dataTransfer.files);
+  });
+  /* Große Ansicht der eigenen Bilder: zählt nur sie (ohne Titelbild), wischen, Pfeile ab 900 px, Pfeiltasten, Esc; der Fokus kehrt zurück,
+     die Fläche steht danach auf dem zuletzt gesehenen Bild. */
+  function ebGross(i, von) {
+    var l = ebL(); if (!l[i]) return;
+    var n = l.length, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dl = document.createElement("dialog"); dl.className = "egross"; dl.setAttribute("aria-label", "Bilder groß");
+    var pf = function (r, w, t) { return '<button class="eg-p eg-' + r + '" type="button" data-egp="' + w + '" aria-label="' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (w < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6") + '"/></svg></button>'; };
+    dl.innerHTML = '<div class="eg-reihe">' + l.map(function (b) {
+        var q = EQ[b.datei] || {};
+        return '<figure class="eg-bild"><div class="eg-rahmen"><img alt="' + esc(b.text || "") + '"' + (q.src ? ' src="' + esc(q.src) + '"' : "") + "></div>" + (b.text ? "<figcaption>" + esc(b.text) + "</figcaption>" : "") + "</figure>";
+      }).join("") + "</div>" +
+      '<span class="eg-zahl" aria-live="polite"><span>' + (i + 1) + "</span> / " + n + "</span>" +
+      (n > 1 ? pf("vor", -1, "Voriges Bild") + pf("nach", 1, "Nächstes Bild") : "") +
+      '<button class="eg-zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    var r = dl.querySelector(".eg-reihe"), z = dl.querySelector(".eg-zahl span"), gi = i;
+    var stand = function () {
+      gi = Math.max(0, Math.min(n - 1, Math.round(r.scrollLeft / Math.max(1, r.clientWidth)))); z.textContent = gi + 1;
+      var v = dl.querySelector('[data-egp="-1"]'), w = dl.querySelector('[data-egp="1"]'); if (v) v.hidden = gi === 0; if (w) w.hidden = gi === n - 1;
+    };
+    var hin = function (k, sanft) { r.scrollTo({ left: Math.max(0, Math.min(n - 1, k)) * r.clientWidth, behavior: sanft && !still ? "smooth" : "auto" }); };
+    r.addEventListener("scroll", function () { requestAnimationFrame(stand); }, { passive: true });
+    dl.addEventListener("click", function (e) {
+      var p = e.target.closest("[data-egp]"); if (p) { hin(gi + +p.dataset.egp, true); return; }
+      if (e.target.closest(".eg-zu") || e.target === dl || e.target.classList.contains("eg-bild") || e.target.classList.contains("eg-rahmen")) dl.close();
+    });
+    var perZeiger = false;   /* per Finger oder Maus geschlossen: Fokus zurück, aber ohne Rahmen */
+    dl.addEventListener("pointerdown", function () { perZeiger = true; });
+    dl.addEventListener("keydown", function (e) { perZeiger = false; if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); hin(gi + (e.key === "ArrowLeft" ? -1 : 1), true); } });
+    dl.addEventListener("close", function () {
+      dl.remove(); document.documentElement.classList.remove("eg-offen");
+      ebZu(gi + 1, false); ebStand();
+      var f = V.querySelector('[data-akt="ebgross:' + gi + '"]') || von;
+      if (f) { if (perZeiger) { f.classList.add("still"); f.addEventListener("blur", function () { f.classList.remove("still"); }, { once: true }); } f.focus({ preventScroll: true }); }
+    });
+    document.body.appendChild(dl); document.documentElement.classList.add("eg-offen"); dl.showModal();
+    hin(i, false); stand(); dl.querySelector(".eg-zu").focus();
+  }
+  /* Ein Bild aus der Zwischenablage, wenn gerade kein Textfeld den Fokus hat. */
+  document.addEventListener("paste", function (e) {
+    if (!aktiv || stufe !== 2 || !ebDarf()) return;
+    var t = e.target; if (t && t.closest && t.closest("input, textarea, [contenteditable]")) return;
+    var cd = e.clipboardData, fs = [];
+    if (cd && cd.items) [].forEach.call(cd.items, function (it) { if (it.kind === "file") { var f = it.getAsFile(); if (f) fs.push(f); } });
+    if (!fs.length) return;
+    e.preventDefault(); ebDateien(fs);
+  });
+  /* Zähler und Unterschrift beim Wischen */
+  V.addEventListener("scroll", function (e) { if (e.target.matches && e.target.matches("[data-ereihe]")) requestAnimationFrame(ebStand); }, true);
+  /* Reihenfolge nur am Griff ziehen (Pointer-Events: Maus, Finger, Stift). Erst ab 6 px Bewegung, ein Tippen bleibt ein Tippen. */
+  V.addEventListener("pointerdown", function (e) {
+    var g = e.target.closest("[data-ebgriff]"); if (!g || !ebDarf() || ebZug || e.button > 0) return;
+    var li = g.closest("[data-ebk]");
+    ebZug = { li: li, von: +li.dataset.ebk, nach: +li.dataset.ebk, id: e.pointerId, x: e.clientX, y: e.clientY, los: false };
+    try { g.setPointerCapture(e.pointerId); } catch (x) { /* geht auch ohne */ }
+  });
+  V.addEventListener("pointermove", function (e) {
+    var z = ebZug; if (!z || e.pointerId !== z.id) return;
+    var dx = e.clientX - z.x, dy = e.clientY - z.y;
+    if (!z.los) { if (Math.abs(dx) + Math.abs(dy) < 6) return; z.los = true; z.li.classList.add("zieht"); document.documentElement.classList.add("ein-zieht"); }
+    e.preventDefault();
+    z.li.style.transform = "translateY(" + dy + "px)";
+    var best = z.von, bd = 1e9;
+    V.querySelectorAll("[data-ebk]").forEach(function (k) {
+      var r = k.getBoundingClientRect(), m = Math.abs(r.top + r.height / 2 - e.clientY);
+      if (k !== z.li && m < bd) { bd = m; best = +k.dataset.ebk; }
+      k.classList.remove("ziel");
+    });
+    var r0 = z.li.getBoundingClientRect(); z.nach = bd < r0.height * .6 ? best : z.von;
+    var zk = V.querySelector('[data-ebk="' + z.nach + '"]'); if (zk && z.nach !== z.von) zk.classList.add("ziel");
+  });
+  function ebZugEnde(e) {
+    var z = ebZug; if (!z || e.pointerId !== z.id) return;
+    ebZug = null; document.documentElement.classList.remove("ein-zieht");
+    if (!z.los) return;
+    z.li.classList.remove("zieht"); z.li.style.transform = "";
+    V.querySelectorAll(".eb-z.ziel").forEach(function (k) { k.classList.remove("ziel"); });
+    if (e.type === "pointerup" && z.nach !== z.von) ebSchieben(z.von, z.nach);
+  }
+  V.addEventListener("pointerup", ebZugEnde);
+  V.addEventListener("pointercancel", ebZugEnde);
+  addEventListener("resize", function () { var r = V.querySelector("[data-ereihe]"); if (r) ebZu(+r.dataset.i || 0, false); });
+
   /* Neuer oder entfernter Schritt an Stelle i: der Tipp bleibt bei seinem Nachbarn. */
   function tippMit(i, n) { if (d.tippNach == null) return; if (n > 0 ? d.tippNach >= i : d.tippNach > i) d.tippNach += n; if (d.tippNach >= d.schritte.length) d.tippNach = null; }
   /* Tipp eines Schritts verschieben (Yannis 10.12.2026): am Griff ziehen oder mit den Pfeiltasten. Er landet nach dem Zielschritt;
@@ -3285,7 +3834,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       else {
         var lokal = null; try { lokal = JSON.parse(localStorage.getItem(LOKAL) || "null"); } catch (e) { lokal = null; }
         d = lokal ? ausFassung(lokal) : null;
-        if (lokal) { schmutzig = true; weiter = sichern(); }
+        if (lokal) { schmutzig = true; weiter = sichern().then(function (ok) { return ebLokaleHoch().then(function () { return ok; }); }); }
       }
       if (gesperrt()) modus = "view";
       $("#mEdit").setAttribute("aria-pressed", String(modus === "edit")); $("#mView").setAttribute("aria-pressed", String(modus === "view"));

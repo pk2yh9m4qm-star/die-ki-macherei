@@ -1149,6 +1149,29 @@
     d.showModal();
     d.querySelector('[data-abbrechen]').focus();
   }
+  /* Eigene Bilder (Yannis 16.12.2026, Eimer „ideenbilder“, Ordner <Konto-Id>/<Einreichung>/): Was mit dem Konto verschwindet, nimmt seine
+     Bilder mit (Entwürfe, wartende Einreichungen, eine wartende Änderung). Bilder, die eine Online-Fassung zeigt, bleiben, weil die Idee
+     online bleibt (konto-loeschen-behalten.sql). Ein Fehler hält das Löschen des Kontos nicht auf. */
+  function ideenbilderWeg(kid) {
+    if (!kid) return Promise.resolve(null);
+    var behalten = {};
+    var liste = function (p) {
+      return mitSitzung('POST', '/storage/v1/object/list/ideenbilder', { prefix: p, limit: 1000 }).then(function (r) { return r.ok && Array.isArray(r.json) ? r.json : []; });
+    };
+    return Promise.all([liste(kid + '/'), mitSitzung('GET', '/rest/v1/einreichungen?select=fassung_online&user_id=eq.' + kid + '&fassung_online=not.is.null')]).then(function (ab) {
+      (ab[1].ok && Array.isArray(ab[1].json) ? ab[1].json : []).forEach(function (z) {
+        var b = z && z.fassung_online && z.fassung_online.bilder;
+        (Array.isArray(b) ? b : []).forEach(function (x) { if (x && typeof x.datei === 'string') behalten[x.datei] = 1; });
+      });
+      var ordner = ab[0].filter(function (o) { return o && !o.id && /^[0-9a-f-]{36}$/.test(o.name); });
+      return Promise.all(ordner.map(function (o) {
+        return liste(kid + '/' + o.name + '/').then(function (l) { return l.filter(function (f) { return f && f.id; }).map(function (f) { return kid + '/' + o.name + '/' + f.name; }); });
+      }));
+    }).then(function (ll) {
+      var weg = [].concat.apply([], ll).filter(function (p) { return !behalten[p]; });
+      return weg.length ? mitSitzung('DELETE', '/storage/v1/object/ideenbilder', { prefixes: weg }) : null;
+    }).catch(function () { return null; });
+  }
   function loeschen() {
     var d = document.getElementById('r186-loeschen'), knopf = d.querySelector('[data-ja]');
     knopf.disabled = true;
@@ -1156,7 +1179,8 @@
        bleiben ohne Namen stehen (konto-loeschen-behalten.sql, Yannis 09.12.2026). Fehlt das Foto, ist das kein Fehler. */
     var kid = null; try { var tk = (sitzung() || {}).access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); kid = JSON.parse(atob(tk)).sub; } catch (e) { kid = null; }
     var foto = kid && /^[0-9a-f-]{36}$/.test(kid) ? mitSitzung('DELETE', '/storage/v1/object/profilbilder/' + kid + '.jpg').catch(function () { return null; }) : Promise.resolve(null);
-    foto.then(function () { return mitSitzung('POST', '/rest/v1/rpc/konto_loeschen', {}); }).then(function (r) {
+    foto.then(function () { return kid && /^[0-9a-f-]{36}$/.test(kid) ? ideenbilderWeg(kid) : null; })
+      .then(function () { return mitSitzung('POST', '/rest/v1/rpc/konto_loeschen', {}); }).then(function (r) {
       knopf.disabled = false;
       if (r.ok || r.status === 204) {
         lokalAbmelden(); anzeigen(); d.close();
