@@ -203,8 +203,10 @@ html .ki-kopf.ki-kopf .nur-vorleser { position: absolute !important; width: 1px 
   html .ki-kopf.ki-kopf .ki-gl:hover .ki-gl-weg, html .ki-kopf.ki-kopf .ki-gl:focus-within .ki-gl-weg { opacity: 1; }
 }
 
-/* Programmatischer Fokus (Überschriften, Abschnitte mit tabindex=-1) ohne Rahmen; Tastaturfokus auf Bedienelementen bleibt sichtbar. */
-html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
+/* Programmatischer Fokus (Überschriften, Abschnitte mit tabindex=-1) ohne Rahmen; Tastaturfokus auf Bedienelementen bleibt sichtbar.
+   :not(#\#) trifft jedes Element und hebt die Regel über jeden Fokusrahmen aus Klassen, auch über Fenster-Regeln mit !important
+   (16.12.2026: „Dein Konto ist fertig“ hatte sonst einen Rahmen um „Hallo …, schön, dass du dabei bist“). */
+html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none; }
 /* Idee bearbeiten (Yannis 09.12.2026): Am Handy weicht auf Ideenseiten der Satz „Als Admin angemeldet“, damit die Links Platz haben. */
 @media (max-width: 480px) { html .ki-admin .ki-admin__in:has(.ki-admin__bearb) .ki-admin__text { visibility: hidden !important; } }
 
@@ -530,7 +532,7 @@ html body .r187-panel:focus,html body .r187-panel:focus-visible,html body .r187-
 </script> <style id="konto-css">.v25r7,.soon-sheet,.ki-toast,.ki-bubble,.herz-ablage,.herz-toast,.herz-flug{--sh:96 72 46;--lamp:244 172 140;--clay-hi:#fcfaf6;--clay:#f5f0e8;--clay-lo:#ebe4d8;--feder:cubic-bezier(.34, 1.56, .64, 1);--ease:cubic-bezier(.22, 1, .36, 1);--clay-in:#e9e2d7;--spring:cubic-bezier(.34, 1.4, .52, 1);--font-display:"Figtree", "Avenir Next", "Helvetica Neue", Arial, sans-serif;--ink-soft:#4a443c;--muted:#675f56;--ink:#23201c;--focus:#3b5a9a;--herz:#d24b3a;--k-blue:#2f5871;--line-strong:rgba(60, 45, 30, .26);--k-deep:#1f3a4f;--s-hell:#fbf7f0;--s-card:#fbf8f2;--s-ink:#23201c;--s-line-strong:rgba(60,45,30,.26);--s-clay-in:#e9e2d7;--s-gedrueckt:inset 0 1px 1px rgba(96,72,46,.18), inset 0 2px 4px rgba(96,72,46,.3);--s-aus:#e3dcd1;--s-muted:#675f56;--s-focus:#3b5a9a;--s-ink-soft:#4a443c}
 :is(.v25r7,.soon-sheet,.ki-toast,.ki-bubble,.herz-ablage){font-family:Figtree,"Avenir Next","Helvetica Neue",Arial,sans-serif;font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
 :is(.v25r7,.soon-sheet,.ki-toast,.ki-bubble,.herz-ablage) input{line-height:1.5}
-:is(.v25r7,.soon-sheet,.ki-toast,.ki-bubble,.herz-ablage):is(a,button,input):focus-visible,:is(.v25r7,.soon-sheet,.ki-toast,.ki-bubble,.herz-ablage) :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #1f1a14 !important;outline-offset:2px !important;box-shadow:0 0 0 2px #fff !important}
+:is(.v25r7,.soon-sheet,.ki-toast,.ki-bubble,.herz-ablage):is(a,button,input):focus-visible,:is(.v25r7,.soon-sheet,.ki-toast,.ki-bubble,.herz-ablage) :is(a,button,summary,input,select,textarea,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #1f1a14 !important;outline-offset:2px !important;box-shadow:0 0 0 2px #fff !important}
 .sr-only{position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;}
 .icon{width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible;}
 .soon-sheet__links a,.soon-sheet__close{--hi: 255 255 255;
@@ -1052,8 +1054,8 @@ html .herz-toast,html .ra-weitere .herz-toast{transition: opacity .25s ease, tra
     <div class="v25r7__text">
       <p class="r254-ich">Ich bin Yannis.</p>
       <p>Ich habe diese Seite gebaut, weil wir alle gerade erst herausfinden, was mit KI möglich ist.</p>
-      <p>Hilfreiche Ideen entstehen durch Menschen, die etwas für sich selbst ausprobieren. Diese Entdeckungen möchte ich hier sammeln und weitergeben, damit aus einer guten Idee für einen Menschen eine Hilfe für alle werden kann.</p>
-      <p>Alle Ideen haben wir selbst ausprobiert. Wenn etwas nicht klappt oder dir eine Idee fehlt, schreib mir.</p>
+      <p>Hilfreiche Ideen entstehen durch Menschen, die etwas für sich selbst ausprobieren. Diese Entdeckungen wollen wir hier sammeln und zugänglich machen.</p>
+      <p>Wenn du Wünsche oder Feedback hast, schreib mir gerne.</p>
       <p>Ich lese und freue mich über jede Nachricht.</p>
     </div>
     <img class="v25r7__unterschrift r251-unterschrift" src="/gruss-unterschrift.webp" srcset="/gruss-unterschrift.webp 1x, /gruss-unterschrift-2x.webp 2x" width="380" height="172" alt="Unterschrift: Yannis" decoding="async" loading="lazy">

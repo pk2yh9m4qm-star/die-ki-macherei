@@ -18,6 +18,7 @@ So ist eine Idee aufgebaut:
 - [Downloads-Ordner automatisch aufräumen](https://die-ki-macherei.de/idee/downloads-ordner-automatisch-aufraeumen): Lass die KI deinen chaotischen Downloads-Ordner sinnvoll organisieren, ohne jede Datei selbst einsortieren zu müssen. (von Yannis K.)
 - [Ergebnisse einfach dokumentieren lassen](https://die-ki-macherei.de/idee/ergebnisse-einfach-dokumentieren-lassen): Wenn du dich mit Dokumentation oder Präsentationen quälst, hilft dir die KI. (von Malin)
 - [Jobsuche und Bewerbungen automatisieren](https://die-ki-macherei.de/idee/jobsuche-und-bewerbungen-automatisieren): Passende Jobs finden lassen und Bewerbungen fast fertig auf dem Tisch haben. (von Yannis K.)
+- [Kellerchaos mit KI loswerden](https://die-ki-macherei.de/idee/keller-entrumpeln-mit-ki): Aus einem jahrelangen Aufgabenberg wird ein konkreter Plan zum Verkaufen, Spenden und Entsorgen. (von T_Claudii)
 - [Eigene Lernposter mit KI gestalten](https://die-ki-macherei.de/idee/lernposter-mit-ki-erstellen): Verwandle neues Wissen in schöne Lernposter, die dich im Alltag immer wieder ans Gelernte erinnern. (von Malin)
 - [Ein offizielles Schreiben verstehen](https://die-ki-macherei.de/idee/unverstaendliche-schreiben-verstehen): Verstehe, was ein offizielles Schreiben für dich bedeutet und was du als Nächstes tun musst. (von Yannis K.)
 

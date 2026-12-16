@@ -2961,8 +2961,10 @@ html .ki-kopf.ki-kopf .nur-vorleser { position: absolute !important; width: 1px 
   html .ki-kopf.ki-kopf .ki-gl:hover .ki-gl-weg, html .ki-kopf.ki-kopf .ki-gl:focus-within .ki-gl-weg { opacity: 1; }
 }
 
-/* Programmatischer Fokus (Überschriften, Abschnitte mit tabindex=-1) ohne Rahmen; Tastaturfokus auf Bedienelementen bleibt sichtbar. */
-html [tabindex="-1"]:focus { outline: none !important; box-shadow: none; }
+/* Programmatischer Fokus (Überschriften, Abschnitte mit tabindex=-1) ohne Rahmen; Tastaturfokus auf Bedienelementen bleibt sichtbar.
+   :not(#\#) trifft jedes Element und hebt die Regel über jeden Fokusrahmen aus Klassen, auch über Fenster-Regeln mit !important
+   (16.12.2026: „Dein Konto ist fertig“ hatte sonst einen Rahmen um „Hallo …, schön, dass du dabei bist“). */
+html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none; }
 /* Idee bearbeiten (Yannis 09.12.2026): Am Handy weicht auf Ideenseiten der Satz „Als Admin angemeldet“, damit die Links Platz haben. */
 @media (max-width: 480px) { html .ki-admin .ki-admin__in:has(.ki-admin__bearb) .ki-admin__text { visibility: hidden !important; } }
 
@@ -3815,8 +3817,8 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
     <div class="v25r7__text">
       <p class="r254-ich">Ich bin Yannis.</p>
       <p>Ich habe diese Seite gebaut, weil wir alle gerade erst herausfinden, was mit KI möglich ist.</p>
-      <p>Hilfreiche Ideen entstehen durch Menschen, die etwas für sich selbst ausprobieren. Diese Entdeckungen möchte ich hier sammeln und weitergeben, damit aus einer guten Idee für einen Menschen eine Hilfe für alle werden kann.</p>
-      <p>Alle Ideen haben wir selbst ausprobiert. Wenn etwas nicht klappt oder dir eine Idee fehlt, schreib mir.</p>
+      <p>Hilfreiche Ideen entstehen durch Menschen, die etwas für sich selbst ausprobieren. Diese Entdeckungen wollen wir hier sammeln und zugänglich machen.</p>
+      <p>Wenn du Wünsche oder Feedback hast, schreib mir gerne.</p>
       <p>Ich lese und freue mich über jede Nachricht.</p>
     </div>
     <img class="v25r7__unterschrift r251-unterschrift" src="gruss-unterschrift.webp" srcset="gruss-unterschrift.webp 1x, gruss-unterschrift-2x.webp 2x" width="380" height="172" alt="Unterschrift: Yannis" decoding="async" loading="lazy">
