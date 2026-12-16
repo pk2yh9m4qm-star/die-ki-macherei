@@ -1,0 +1,95 @@
+# Die KI-Macherei
+
+> Die KI-Macherei ist eine deutschsprachige Community für Ideen, wofür Menschen KI im Alltag nutzen. Die Ideen aus der Community teilt jemand, der sie selbst ausprobiert hat, mit allem, was man zum Nachmachen braucht.
+
+Die Seite ist für Menschen, die KI im Alltag nutzen möchten, ohne sich erst einzuarbeiten. Eigene Ideen kann jede und jeder über https://die-ki-macherei.de/einreichen teilen. Wer hinter der Seite steht, steht unter https://die-ki-macherei.de/wer-steckt-dahinter, die Anbieterangaben unter https://die-ki-macherei.de/impressum.
+
+So ist eine Idee aufgebaut:
+
+- Die Geschichte: wer die Idee hatte und wobei die KI geholfen hat.
+- Was man dafür braucht und die Schritte zum Nachmachen.
+- Bei vielen Ideen öffnet ein Button den KI-Chat mit einem fertigen Prompt.
+- Andere bewerten und kommentieren die Idee.
+
+## Ideen aus der Community
+
+- [Mit Braindumps alles wichtige festhalten](https://die-ki-macherei.de/idee/braindumps-gedanken-strukturieren): Für alle mit vollem Kopf: Du redest einfach drauflos, und die KI sortiert deine Gedanken dahin, wo sie hingehören. (von Malin)
+- [Ein nützlicher digitaler Beifahrer](https://die-ki-macherei.de/idee/chatgpt-im-auto-nutzen): Erledige Recherchen und organisiere Dinge unterwegs einfach per Sprachunterhaltung. (von Yannis K.)
+- [Downloads-Ordner automatisch aufräumen](https://die-ki-macherei.de/idee/downloads-ordner-automatisch-aufraeumen): Lass die KI deinen chaotischen Downloads-Ordner sinnvoll organisieren, ohne jede Datei selbst einsortieren zu müssen. (von Yannis K.)
+- [Ergebnisse einfach dokumentieren lassen](https://die-ki-macherei.de/idee/ergebnisse-einfach-dokumentieren-lassen): Wenn du dich mit Dokumentation oder Präsentationen quälst, hilft dir die KI. (von Malin)
+- [Jobsuche und Bewerbungen automatisieren](https://die-ki-macherei.de/idee/jobsuche-und-bewerbungen-automatisieren): Passende Jobs finden lassen und Bewerbungen fast fertig auf dem Tisch haben. (von Yannis K.)
+- [Ein offizielles Schreiben verstehen](https://die-ki-macherei.de/idee/unverstaendliche-schreiben-verstehen): Verstehe, was ein offizielles Schreiben für dich bedeutet und was du als Nächstes tun musst. (von Yannis K.)
+
+## Weitere Ideen
+
+- [Betrug oder echt?](https://die-ki-macherei.de/ideen/betrug-oder-echt): Eine SMS von „der Bank“, eine Mail mit Frist, ein Anruf angeblich von der Polizei. Am Ende weißt du, welche Warnzeichen drinstecken, was du auf keinen Fall tun solltest und wie du sicher selbst nachprüfst.
+- [Brief vom Amt verstehen](https://die-ki-macherei.de/ideen/brief-verstehen): Ein Brief vom Amt, der Versicherung oder dem Vermieter, und der Puls geht hoch. Am Ende weißt du in einfachen Worten, worum es geht, was du bis wann tun musst und was passiert, wenn du nichts tust.
+- [Gehaltsgespräch vorbereiten](https://die-ki-macherei.de/ideen/gehaltsgespraech-vorbereiten): Vor dem Gehaltsgespräch hast du nur ein Gefühl, was du wert bist. Am Ende hast du dein Ziel in Euro, belegt mit echten Zahlen für deinen Beruf, drei Argumente aus deiner eigenen Arbeit und einen Plan B, falls es heißt: Dafür ist kein Budget da.
+- [Geld nach Betrug zurückholen](https://die-ki-macherei.de/ideen/geld-nach-betrug-zurueckholen): Du hast auf eine falsche Nachricht reagiert, und Geld ist weg. Am Ende weißt du, was jetzt zuerst kommt und bis wann deine Bank zahlen muss, und hast die Forderung an sie fertig zum Abschicken.
+- [Große Anschaffung planen](https://die-ki-macherei.de/ideen/grosse-anschaffung-planen): Eine neue Waschmaschine, ein Saugroboter oder ein Fernseher muss her, und du verlierst dich in Tests und Angeboten. Am Ende hast du bis zu drei passende Modelle mit Begründung, auf Wunsch mit Folgekosten, und kennst für jedes einen guten Kaufpreis.
+- [Keller ausmisten](https://die-ki-macherei.de/ideen/keller-ausmisten): In der Ecke oder im Keller stapelt sich Zeug, das weg soll. Du machst ein Foto und bekommst eine Liste: was sich zu verkaufen lohnt und was es ungefähr bringt, und wo du den Rest in deiner Nähe spendest, verschenkst oder entsorgst.
+- [Vergessene Abos finden](https://die-ki-macherei.de/ideen/kontoauszug-abos): Hier 9,99 €, da 14,99 €, und keiner weiß mehr, was alles läuft. Am Ende hast du eine Liste aller Abos mit Monats- und Jahreskosten und für jedes, das weg soll, die fertige Kündigung.
+- [Therapieplatz finden](https://die-ki-macherei.de/ideen/therapieplatz-finden): Nach der Sprechstunde heißt es überall: Monate Wartezeit. Am Ende weißt du, wen du wann anrufst, hast ein Protokoll deiner Absagen und auf Wunsch den Antrag an deine Kasse, damit sie eine Privatpraxis zahlt.
+- [Ungewollten Vertrag loswerden](https://die-ki-macherei.de/ideen/ungewollter-vertrag): Plötzlich kommt eine Bestätigung für einen Vertrag, den du so nie wolltest. Die KI sagt, ob du widerrufen oder bestreiten musst, bis wann, und schreibt den Brief.
+- [Umzug: Was steht bis zum Umzugstag an?](https://die-ki-macherei.de/ideen/umzug-planen): In acht Wochen ist Umzug, und der Kopf ist voll. Am Ende hast du einen Plan rückwärts in Wochen, die Regeln der neuen Stadt für Halteverbot, Sperrmüll und Ummeldung und fertige Schreiben für jede Adressänderung.
+- [Kostenplan vom Zahnarzt: Was zahlst du selbst?](https://die-ki-macherei.de/ideen/zahnarzt-kostenplan-verstehen): Der Zahnarzt legt einen Heil- und Kostenplan vor, und du sollst unterschreiben. Am Ende verstehst du Regelversorgung, Festzuschuss, Eigenanteil und Bonus und hast deine Fragen an die Praxis.
+- [Arztbefund: Was steht da eigentlich drin?](https://die-ki-macherei.de/ideen/arztbefund-verstehen): Der Laborbefund oder Arztbrief ist da, der Termin erst in zwei Wochen, und Googeln macht Angst. Am Ende verstehst du, was drinsteht, und gehst mit drei, vier klaren Fragen ins Gespräch.
+- [Versicherungen: Was ist doppelt, was fehlt?](https://die-ki-macherei.de/ideen/versicherungen-pruefen): Ein Ordner voller Policen, manche noch von den Eltern abgeschlossen. Am Ende siehst du auf einen Blick, welche Leistungen sich überschneiden, wo es dieselbe Leistung günstiger gibt und was dir fehlt oder schwach abgedeckt ist.
+- [Flugentschädigung fordern](https://die-ki-macherei.de/ideen/flugentschaedigung-pruefen): Der Flug war stundenlang verspätet oder fiel aus. Am Ende weißt du, ob dir eine Entschädigung zusteht, und die Forderung an die Airline ist fertig; lehnt sie ab, kennst du den Weg zur Schlichtung.
+- [Nebenkosten: Stimmt deine Abrechnung?](https://die-ki-macherei.de/ideen/nebenkosten-pruefen): Die Abrechnung ist da, und du sollst nachzahlen. Die KI geht sie Posten für Posten mit dir durch, sagt, was nicht hineingehört, ob die Frist gehalten wurde, und schreibt den Widerspruch.
+- [Jobcenter-Bescheid prüfen](https://die-ki-macherei.de/ideen/jobcenter-bescheid-pruefen): Ein neuer Bescheid vom Jobcenter, und du verstehst die Rechnung nicht. Die KI geht ihn mit dir durch, prüft Regelbedarf, Miete, Mehrbedarf und Einkommen und schreibt den Widerspruch, wenn etwas fehlt.
+- [Arbeitszeugnis verstehen und anpassen lassen](https://die-ki-macherei.de/ideen/arbeitszeugnis-verstehen): Das Zeugnis klingt freundlich, aber was heißt es? Die KI übersetzt jede Formulierung in eine Note, findet versteckte Abwertungen und schreibt den Wunsch nach Berichtigung.
+- [Gebrauchtwagen-Inserat prüfen und besser verhandeln](https://die-ki-macherei.de/ideen/gebrauchtwagen-pruefen): Gebrauchtwagen gefunden? Die KI prüft das Inserat mit Fachwissen, nennt die Schwachstellen des Modells und gibt dir Argumente für einen besseren Preis.
+- [Pflegegrad: Gut vorbereitet zum Gutachter](https://die-ki-macherei.de/ideen/pflegegrad-vorbereiten): Für Mutter, Vater oder dich steht die Begutachtung für den Pflegegrad an. Die KI geht die sechs Bereiche mit dir durch, schätzt die Punkte und sagt, was ihr am Termin zeigen und sagen solltet.
+- [Verträge vor der Unterschrift prüfen](https://die-ki-macherei.de/ideen/vertrag-pruefen): Handy, Fitnessstudio, Leasing oder Handwerker: Die KI liest den ganzen Vertrag und zeigt dir Laufzeit, echte Kosten und die Klauseln, über die du später stolpern könntest.
+- [Paket weg, kaputt oder zu spät?](https://die-ki-macherei.de/ideen/paket-probleme): Laut Zusteller zugestellt, aber nicht da, kaputt angekommen oder seit Tagen überfällig? Wer dafür geradesteht, hängt davon ab, was genau passiert ist. Die KI klärt das für deinen Fall, zeigt dir deine Möglichkeiten und schreibt die Nachricht an den Händler.
+- [Rente der Eltern aufstocken](https://die-ki-macherei.de/ideen/rente-eltern-aufstocken): Die Rente der Eltern reicht kaum, und keiner traut sich, zum Amt zu gehen. Die KI schätzt, ob Grundsicherung oder Wohngeld zustehen, und sagt, wann Kinder zahlen müssen und wann nicht.
+- [Mieterhöhung? Nicht jede ist erlaubt](https://die-ki-macherei.de/ideen/mieterhoehung-pruefen): Der Vermieter will mehr Miete und deine Zustimmung. Die KI prüft Begründung, Kappungsgrenze und Fristen, rechnet nach und schreibt deine Antwort.
+- [Erstes Handy fürs Kind einrichten](https://die-ki-macherei.de/ideen/erstes-handy-kind-einrichten): Das Kind bekommt sein erstes Handy. Die KI fragt Alter, Gerät und was euch wichtig ist, und gibt dir Schritt für Schritt die Einstellungen und eine Abmachung für die Familie.
+- [E-Auto oder Verbrenner: Was rechnet sich für dich?](https://die-ki-macherei.de/ideen/e-auto-oder-verbrenner): Zwei konkrete Autos, ein E-Auto und ein Verbrenner, und die KI rechnet mit deinem Fahrprofil nach, was dich jedes über die ganze Haltedauer kostet, was im Kleingedruckten steckt und was das Ergebnis drehen würde.
+- [Patientenverfügung schreiben](https://die-ki-macherei.de/ideen/vorsorgemappe-anlegen): Nach einem Unfall darf dein Partner nicht einfach für dich entscheiden, wenn ihr nicht verheiratet seid. Am Ende hast du Vorsorgevollmacht, Betreuungsverfügung und Patientenverfügung, vorausgefüllt nach den Vorlagen des Bundesjustizministeriums, zum Prüfen und Unterschreiben.
+- [Was mach ich am Wochenende?](https://die-ki-macherei.de/ideen/wochenende-planen): Das Wochenende steht vor der Tür, und du hast noch keinen Plan. Am Ende hast du vier bis sechs Vorschläge in deiner Stadt, die genau zu dir passen, auch solche, die du allein nie gefunden hättest, mit Link, Preis und Plan B bei Regen.
+- [Wohnzimmer neu denken](https://die-ki-macherei.de/ideen/wohnzimmer-neu-denken): Im Wohnzimmer steht seit Jahren alles an derselben Stelle, und du kannst dir schwer vorstellen, wie es anders aussähe. Am Ende siehst du drei Stile auf deinem eigenen Foto, bevor du einen Euro ausgibst.
+- [Zahlst du zu viel Miete?](https://die-ki-macherei.de/ideen/zahlst-du-zu-viel-miete): Du zahlst in der Großstadt viel Miete und ahnst, dass es zu viel ist. Am Ende weißt du, ob die Mietpreisbremse für deine Wohnung gilt, wie viel du im Monat zu viel zahlst und bis wann du es zurückholen kannst, und auf Wunsch liegt der Brief an den Vermieter bereit.
+- [Zuschüsse finden](https://die-ki-macherei.de/ideen/zuschuesse-finden): Du planst etwas, etwa ein barrierearmes Bad, eine neue Heizung oder ein E-Auto, und ahnst, dass es Zuschüsse gibt. Am Ende weißt du, wie viel davon heute zusammenkommt und was du vor dem ersten Auftrag in welcher Reihenfolge tust, und hast auf Wunsch das erste Schreiben fertig.
+- [Nach dem Abschluss deinen Weg finden](https://die-ki-macherei.de/ideen/berufs-coach): Master oder gleich einsteigen, angestellt oder selbstständig, oder ist noch gar nicht klar, welcher Job es wird? Ein Coach, der die richtigen Fragen stellt und dir zwei, drei Wege zeigt, die zu dir passen. Und der bleibt, als Projekt in deiner KI, für jeden neuen Gedanken.
+- [Stellensuche automatisieren](https://die-ki-macherei.de/ideen/stellen-recherche): Du suchst deinen ersten richtigen Job und willst nicht jeden Tag selbst alle Portale durchklicken? Nach einem kurzen Gespräch sucht die KI jeden Morgen, auch direkt auf den Seiten der Firmen, und trägt nur neue passende Stellen in deine Liste ein.
+- [Welches Einstiegsgehalt ist angemessen?](https://die-ki-macherei.de/ideen/einstiegsgehalt): Die Zahl für die Bewerbung, ein Angebot oder dein Gehalt: Die KI zeigt dir, was üblich ist und wo du stehst.
+- [Bewerbungen im Blick behalten und nachhaken](https://die-ki-macherei.de/ideen/bewerbungen-nachhaken): Wo hast du dich beworben, was ist der Stand, wie lange ist das her? Die KI baut dir die Übersicht aus deinen Mails, ohne dass du Zeilen eintippst, und legt dir die Nachricht zum Nachhaken hin, wo sich lange niemand gemeldet hat.
+- [Bewerbung auf Knopfdruck](https://die-ki-macherei.de/ideen/bewerbung-auf-knopfdruck): Link zur Stelle und Lebenslauf rein, ein paar Antworten antippen, und du hast ein Anschreiben, das genau zu dieser Stelle passt. Auf Wunsch wird daraus ein Skill, dann reicht beim nächsten Mal der Link.
+
+## Berufseinstieg
+
+- [KI-Prompts für den Berufseinstieg](https://die-ki-macherei.de/berufseinstieg): Zwischen Abschluss und erstem Job: Ideen, mit denen deine KI dir bei Richtung, Suche und Bewerbung Arbeit abnehmen kann.
+- [Anschreiben mit ChatGPT: Prompt für Berufseinsteiger](https://die-ki-macherei.de/berufseinstieg/anschreiben-chatgpt-prompt): Wenig Erfahrung, trotzdem ein Anschreiben, das zur Stelle passt: ein Absatz vorher und nachher und ein Prompt, der Erlebnisse statt Floskeln einbaut.
+- [Arbeitszeugnis-Formulierungen und ihre Bedeutung](https://die-ki-macherei.de/berufseinstieg/arbeitszeugnis-formulierungen): Welche Note hinter „zur vollen Zufriedenheit“ steckt, was fehlende Sätze bedeuten und was du ändern lassen kannst. Mit Prompt für dein eigenes Zeugnis.
+- [Bewerbung nachhaken per Mail: Vorlage und Prompt](https://die-ki-macherei.de/berufseinstieg/bewerbung-nachhaken): Keine Antwort auf deine Bewerbung? Wann Nachhaken passt, eine Mail zum Anpassen und ein Prompt, der den Stand all deiner Bewerbungen im Blick behält.
+- [Einstiegsgehalt zu niedrig? So prüfst du dein Angebot](https://die-ki-macherei.de/berufseinstieg/einstiegsgehalt-pruefen): Nach Ausbildung oder Bachelor: So prüfst du ein Gehaltsangebot mit seriösen Quellen, und ein Prompt gibt dir eine realistische und eine mutige Zahl.
+- [Stellen finden, die nicht auf Jobportalen stehen](https://die-ki-macherei.de/berufseinstieg/stellen-ohne-jobportal): Manche Stellen stehen nur auf der Karriereseite der Firma. So findest du sie nach Ausbildung oder Studium, und die KI kann regelmäßig für dich nachsehen.
+
+## Grundwissen zu KI
+
+- [Wie nutze ich eine Idee von der KI-Macherei?](https://die-ki-macherei.de/idee-nutzen): Du wählst eine Idee und tippst auf den KI-Button. Deine KI öffnet sich mit einer fertigen Anleitung, fragt nach deiner Lage und führt dich zum Ergebnis.
+- [Warum nicht einfach selbst die KI fragen?](https://die-ki-macherei.de/warum-nicht-selbst-fragen): Es spricht nichts dagegen, im Gegenteil. Selbst mit der KI ins Gespräch zu kommen ist der beste Weg herauszufinden, wie sie dir bei etwas helfen kann.
+- [Wie benutze ich einen KI-Chat?](https://die-ki-macherei.de/ki-chat-benutzen): Du öffnest die Website eines KI-Chat-Anbieters, schreibst eine Nachricht und bekommst eine Antwort.
+- [Wie lege ich ein ChatGPT-Konto an?](https://die-ki-macherei.de/chatgpt-konto-anlegen): Das dauert etwa zwei Minuten und kostet nichts. Du brauchst nur eine E-Mail-Adresse oder dein Google-Konto.
+- [Welche KI soll ich nehmen?](https://die-ki-macherei.de/welche-ki): Wir empfehlen ChatGPT oder Claude. In unseren Tests schneiden beide am besten ab – auch kostenlos. Mit einem Abo geht bei beiden noch deutlich mehr.
+- [Kostenlos oder Abo: Was geht bei ChatGPT und Claude?](https://die-ki-macherei.de/kostenlos-oder-abo): Für den Anfang brauchst du kein Abo, kostenlos kommst du schon weit.
+- [Wie rede ich mit einer KI?](https://die-ki-macherei.de/mit-ki-reden): Du musst keine Befehle lernen. Schreib oder sprich mit der KI wie mit einem Menschen, und frag nach, wenn dir etwas unklar ist.
+- [Kann ich mit der KI sprechen?](https://die-ki-macherei.de/mit-ki-sprechen): Es gibt zwei Wege: Das Mikrofon schreibt mit, was du sagst. Im Sprachmodus unterhältst du dich wie am Telefon.
+- [Was passiert mit all meinen Daten?](https://die-ki-macherei.de/was-passiert-mit-meinen-daten): Deine Chatnachrichten liegen beim Anbieter, damit du sie wiederfindest.
+- [Was darf ich der KI erzählen?](https://die-ki-macherei.de/was-darf-ich-der-ki-erzaehlen): Nicht alles, was privat ist, ist heikel. Und manches Private braucht die KI, damit sie dir helfen kann.
+- [Wie sehr kann ich den Antworten trauen?](https://die-ki-macherei.de/ki-antworten-trauen): Meistens gut, aber nicht blind. Manchmal erfindet KI etwas und klingt dabei genauso sicher wie sonst. Bei Wichtigem prüfst du nach.
+- [Kann ich etwas falsch machen?](https://die-ki-macherei.de/kann-ich-etwas-falsch-machen): Kaputt machen kannst du nichts. Im Chat verschickt die KI nichts und ändert nichts an deinem Gerät.
+- [Was kann KI?](https://die-ki-macherei.de/was-kann-ki): KI erklärt, schreibt, sortiert und übersetzt für dich, je nachdem, was du ihr zeigst oder erzählst.
+- [Was kann KI nicht?](https://die-ki-macherei.de/was-kann-ki-nicht): Sie kann sich irren, ohne es zu merken, kennt die Welt nur aus Texten und Bildern und trägt keine Verantwortung. Und manches wollen wir gar nicht abgeben.
+- [Warum stellt mir die KI so viele Fragen?](https://die-ki-macherei.de/warum-fragt-die-ki-so-viel): Allgemeine Fragen bringen allgemeine Antworten. Unsere Anleitungen drehen es um: Die KI fragt erst nach deiner Lage.
+- [Was geht außer Chatten noch?](https://die-ki-macherei.de/mehr-als-chatten): Außer Chatten kann KI recherchieren, Aufgaben erledigen, Bilder erstellen und mit dir sprechen. Manches davon läuft, während du etwas anderes machst.
+- [KI als Lösung für alles?](https://die-ki-macherei.de/ki-loesung-fuer-alles): KI kann heute vieles und in Zukunft noch viel mehr. Aber was sollte oder kann KI nicht übernehmen?
+- [Wer steckt hinter der Seite?](https://die-ki-macherei.de/wer-steckt-dahinter): Wir sind kein KI-Unternehmen und machen keine Werbung für eins.
+- [Häufige Fragen zu KI](https://die-ki-macherei.de/haeufige-fragen): Kurze Antworten auf das, was andere oft über KI fragen: Kosten, Daten, Sicherheit und erste Schritte.
+
+## Optional
+
+- [Datenschutz](https://die-ki-macherei.de/datenschutz)
+- [Impressum](https://die-ki-macherei.de/impressum)
