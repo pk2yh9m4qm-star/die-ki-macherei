@@ -1840,7 +1840,30 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function lesen() {
     var id = konto(), p = roh(id);
     if (!p) { p = { tier: Math.floor(Math.random() * TIERE.length), foto: "" }; setzen(p); }
+    if (id) abgleichen(id);
     return { tier: +p.tier || 0, foto: bildOk(p.foto, id) ? p.foto : "" };
+  }
+  /* Abgleich mit dem Konto (16.12.2026): Andere sehen nur, was im Konto steht (kommentare_seite, rezept_profil; ohne Angabe Tier 0).
+     Das zufällige Standardtier stand bisher nur in diesem Browser, darum sahen andere ein anderes Tier als der Besitzer.
+     Einmal je Konto und Browser-Sitzung: Steht im Konto schon ein Profil, gilt es hier. Sonst kommt das hiesige ins Konto. */
+  var abgleichLaeuft = {};
+  function abgleichen(id) {
+    var merk = "ki-profil-abgleich:" + id;
+    try { if (sessionStorage.getItem(merk)) return; } catch (e) { /* ohne Merker: weiter */ }
+    if (abgleichLaeuft[id]) return;
+    abgleichLaeuft[id] = true;
+    setTimeout(function () {
+      var a = dienst();
+      if (!a || !a.eingeloggt() || konto() !== id) { abgleichLaeuft[id] = false; return; }
+      a.einreichen.user().then(function (u) {
+        if (!u || konto() !== id) return null;
+        var m = u.user_metadata && u.user_metadata.profil;
+        if (m && typeof m === "object") { setzen({ tier: m.tier, foto: bildOk(m.bild, id) ? m.bild : "" }); return { ok: true }; }
+        return insKonto(roh(id) ? { tier: +roh(id).tier || 0, foto: bildOk(roh(id).foto, id) ? roh(id).foto : "" } : undefined);
+      }).then(function (r) {
+        if (r && r.ok) { try { sessionStorage.setItem(merk, "1"); } catch (e) { /* bleibt */ } }
+      }, function () { /* nächster Seitenaufruf versucht es wieder */ }).then(function () { abgleichLaeuft[id] = false; });
+    }, 0);
   }
   function setzen(p) { var id = konto(); try { localStorage.setItem(schluessel(id), JSON.stringify({ tier: +p.tier || 0, foto: bildOk(p.foto, id) ? p.foto : "" })); } catch (e) { /* bleibt ohne */ } }
   /* Nach „Konto anlegen und einreichen“: was der Gast gewählt hat, gehört dem neuen Konto. Danach ist der Gast-Platz leer. */
