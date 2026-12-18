@@ -2044,7 +2044,143 @@ html.eg-offen { overflow: hidden; }
 .egross .eg-zu:hover, .egross .eg-p:hover { background: #fff; }
 .egross .eg-zu:focus-visible, .egross .eg-p:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (min-width: 900px) { .egross .eg-p { display: grid; } .egross .eg-bild { padding: 72px 96px 32px; } }
-</style> <div class="ea" id="regal"> <div data-platz="auftakt"><h1 class="auftakt"><b>Mein Bereich.</b> Deine Ideen an einem Ort.<small>&nbsp;</small></h1></div> <div class="ea-buehne" data-platz="inhalt"></div> <div data-platz="ende"></div> </div> <div id="mb-ablage" hidden> <div class="ea-konto ea-breit" id="r186-konto" data-bereich="konto"> <div data-r186-aus hidden></div> <div class="ea-konto" data-r186-an> <p class="ea-wer">Angemeldet mit <span data-mail></span><span data-name hidden></span></p> <ul class="ea-liste"> <li><button class="ea-zeile" type="button" data-r186-abmelden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"></path></svg><span>Abmelden</span></button></li> <li><button class="ea-zeile ea-schloss" type="button" data-konto-passwort>Passwort ändern</button></li> <li><button class="ea-zeile" type="button" data-r186-daten><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"></path></svg><span>Meine Daten herunterladen<small>Deine gemerkten Ideen als Datei.</small></span></button></li> </ul> <p class="ea-wer" data-konto-passwort-meldung hidden></p> <p class="ea-wer" data-r186-status role="status"></p> <button class="g-link ea-weg" type="button" data-r186-loeschen aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg>Konto löschen</button> </div> </div> </div> <dialog class="g-dialog" id="r186-loeschen" aria-labelledby="mb-loeschen-t"> <div class="g-dialog-in"> <h2 id="mb-loeschen-t" tabindex="-1">Konto löschen?</h2> <p data-loeschen-folgen>Damit werden dein Konto und deine E-Mail-Adresse gelöscht. Das lässt sich nicht rückgängig machen.</p> <div class="g-vorher"> <p>Vorher sichern? Deine Ideen gibt es als Datei.</p> <button class="knopf hell g-klein" type="button" data-mb-laden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"></path></svg>Meine Daten herunterladen</button> <p class="g-hilfe" data-mb-laden-status role="status"></p> </div> <ul class="g-wahl"><li><label for="mb-loeschen-ja"><input type="checkbox" id="mb-loeschen-ja"><span>Ich möchte mein Konto endgültig löschen</span></label></li></ul> <div class="g-tun g-paar"> <button class="g-link" type="button" data-abbrechen>Abbrechen</button> <button class="knopf hell g-warn" type="button" data-ja aria-disabled="true" aria-describedby="mb-loeschen-hinweis">Konto löschen</button> </div> <p class="g-hilfe" id="mb-loeschen-hinweis">Mit dem Häkchen kannst du dein Konto löschen.</p> <p class="g-fehler" data-meldung role="alert" hidden></p> </div> <button class="g-icon g-flach g-zu" type="button" data-abbrechen aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button> </dialog> <div class="ein eingebettet" id="ein-wurzel" hidden> <div class="hinweis" id="hinweis" role="status" hidden></div> <div id="teilen" class="gespr">  <section class="dein" id="los" aria-label="Deine Idee"> <div id="schritt1"> <div class="pfeld zu" id="pfeld"> <div class="pkopf"><p class="k1">Erzähl es deiner KI.</p><p class="k2">Sie öffnet sich mit dem fertigen Prompt, fragt dich kurz aus und schreibt daraus deine Idee.</p></div> <div class="pfu start"> <a class="btn haupt" id="sGpt" target="_blank" rel="noopener" aria-label="Prompt an ChatGPT senden">ChatGPT</a> <a class="btn" id="sClaude" target="_blank" rel="noopener" aria-label="Prompt an Claude senden">Claude</a> </div> <p class="danach">Danach fügst du den Entwurf hier ein.</p> <div class="pzeile"> <button class="pmehr" type="button" id="pmehr" aria-controls="ptxt" aria-expanded="false"><span>Prompt ansehen</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button> <div class="kopz"><button class="kop" type="button" id="pkop"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></span><span>Kopieren</span></button></div> </div> <div class="ptxt" id="ptxt"></div> </div> <button class="link lk44 schonda" type="button" id="schonda">Idee-Entwurf schon fertig?</button> </div> <div id="schritt2" hidden> <div class="karte2"> <div class="k2oben"><button class="zurueck" type="button" id="nochmal2"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span>Zurück</span></button></div> <div class="pkopf"><p class="k1">Fertig erzählt?</p><p class="k2">Dann füg hier ein, was deine KI geschrieben hat.</p></div> <div class="einbox" id="einbox"> <label class="sr" for="ein">Idee-Entwurf einfügen</label> <textarea id="ein" spellcheck="false" placeholder="Idee-Entwurf hier einfügen" aria-describedby="meld"></textarea> <p class="meld" id="meld" role="alert" hidden></p> </div> <p class="klein">Erst mal siehst nur du ihn.</p> </div> <button class="link lk44" type="button" id="zumprompt" hidden>Zum Prompt</button> <button class="link lk44" type="button" id="bsp" hidden>Beispiel einfügen</button> <button class="link lk44" type="button" id="zurueckE" hidden>Zurück zu meinem Entwurf</button> </div> </section> </div> <div class="wegklein" id="wegklein" hidden> <button class="link lk44" type="button" id="nochmal">Anderen Idee-Entwurf einfügen</button> </div> <section id="seite" aria-labelledby="ueber" hidden> <div class="kopfz"><h2 id="ueber">Dein Entwurf</h2><span id="status"></span></div> <p class="unter" id="unter">Den siehst erst mal nur du. Hier kannst du noch alles anpassen.</p> <div class="fehlt" id="fehlt" hidden></div> <p class="aehnlich" id="aehnlich" hidden></p> <div class="leiste"> <div class="seg" role="group" aria-label="Ansicht"><button type="button" id="mEdit" aria-pressed="true">Bearbeiten</button><button type="button" id="mView" aria-pressed="false">Ansehen</button></div> <span class="werk"><button class="rund" type="button" id="undo" aria-label="Rückgängig" title="Rückgängig" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="btn haupt" type="button" id="haupt">Einreichen</button></span> </div> <div class="stand"><span id="stand" role="status" aria-live="polite"></span></div> <span class="sr" id="tzahl-ansage" aria-live="polite"></span> <div class="aktzeile" id="aktz" hidden> <span id="aktt"></span> <div class="katv" id="katv" hidden></div> <label id="adresse-feld" hidden>Adresse der Seite<input id="adresse" autocomplete="off" spellcheck="false" inputmode="url" aria-describedby="adresse-hilfe"><small id="adresse-hilfe">Steht nach /idee/ und lässt sich später nicht ändern.</small></label> </div> <div class="vorschau"><div id="vor"></div></div> <div class="ende" id="ende" hidden><button class="btn haupt" type="button" id="haupt2">Einreichen</button></div> <div class="neu" id="neubox" hidden><p>Geht der Entwurf in die falsche Richtung?</p><button class="btn" type="button" id="neustart">Neu starten</button></div> <div class="pruef" id="pruef" hidden></div> </section> <textarea id="feld" hidden aria-hidden="true" tabindex="-1"></textarea> </div> <dialog class="ein-fenster" id="fenster" aria-labelledby="ft"> <div class="in" id="fin"></div> </dialog> <div class="ein-toast" id="ein-toast" role="status" aria-live="polite"><span></span></div> <script type="module">const a=`Ich habe auf der KI-Macherei eine Idee gefunden und möchte sie jetzt selbst ausprobieren. Begleite mich dabei, ehrlich und auf Augenhöhe, wie jemand, der das schon oft gemacht hat.
+
+/* ---------- Das Blatt (Yannis 18.12.2026) ----------
+   /einreichen ist ein festes Blatt mit drei Reitern: Erzählen, Einfügen, Prüfen. Jeder Schritt hat eine eigene Farbe aus dem
+   Designsystem (Kraft der Teilen-Karte, Koralle hell, Grün hell), die schon am Reiter zu sehen ist, und ein eigenes Bild im Kopf.
+   Der Rahmen bleibt stehen, nur Kopf und Inhalt wechseln. Fertige Schritte tragen einen Haken. Gilt nur mit .bl, also nicht
+   eingebettet in „Mein Bereich“. */
+.ein.bl { --f0: #dbac7e; --f1: #f2ad8e; --f2: #b0c8a8; --k: var(--f0); max-width: 1080px; padding: 12px 12px 56px; }
+.ein.bl[data-stufe="1"] { --k: var(--f1); }
+.ein.bl[data-stufe="2"] { --k: var(--f2); }
+.ein.bl:has(#teilen:not([hidden])) { max-width: 1080px; }
+.ein.bl > .hinweis { margin-bottom: 12px; }
+.ein.bl .reiter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-items: end; margin: 0; padding: 0; list-style: none; }
+.ein.bl .reiter li { display: flex; align-items: flex-end; }
+.ein.bl .reiter li:nth-child(1) { --c: var(--f0); } .ein.bl .reiter li:nth-child(2) { --c: var(--f1); } .ein.bl .reiter li:nth-child(3) { --c: var(--f2); }
+.ein.bl .reiter button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 6px; border: 0; border-radius: 12px 12px 0 0;
+  background: color-mix(in srgb, var(--c) 38%, var(--board)); color: var(--soft); font: 600 14px/20px var(--f); white-space: nowrap; cursor: pointer; position: relative; }
+.ein.bl .reiter button::after { content: ""; position: absolute; inset: -6px 0 0; }   /* Tippfläche 44 px */
+.ein.bl .reiter button i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 600 12px/1 var(--f); font-style: normal; background: rgb(35 32 28 / .12); }
+.ein.bl .reiter button.fertig { background: color-mix(in srgb, var(--c) 75%, var(--board)); color: var(--ink); }
+.ein.bl .reiter button.fertig i, .ein.bl .reiter button[aria-current] i { background: var(--ink); color: var(--ondark); }
+.ein.bl .reiter button[aria-current] { height: 46px; background: var(--c); color: var(--ink); font-weight: 700; cursor: default; }
+.ein.bl .reiter button:disabled { cursor: default; color: var(--muted); }
+.ein.bl .reiter button:not([aria-current]):not(:disabled):hover { background: color-mix(in srgb, var(--c) 88%, var(--board)); color: var(--ink); }
+.ein.bl .reiter button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.ein.bl.fest .reiter-nav { display: none; }
+
+.ein.bl .blatt { background: var(--card); border-radius: 0 0 24px 24px; box-shadow: 0 1px 1px rgb(60 40 20 / .08), 0 18px 40px -24px rgb(60 40 20 / .4); }
+.ein.bl.fest .blatt, .ein.bl.fest .oben { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+.ein.bl .oben { position: relative; background: var(--k); overflow: hidden; transition: background-color .25s; }
+.ein.bl .oben .tx { position: relative; z-index: 1; padding: 22px 20px 0; min-height: 142px; }
+.ein.bl .oben h1 { margin: 0; font: 600 28px/32px var(--f); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+.ein.bl .oben p { margin: 8px 0 0; max-width: 34ch; font: 400 16px/24px var(--f); color: var(--ink); text-wrap: pretty; }
+/* Bild im Kopf: am Handy unter dem Text. Es reicht ein Stück hinter den Text hinauf und läuft dort weich in die Farbe aus;
+   der Verlauf liegt nur auf leerem Papier, nie auf Kasten, Karte oder Stift. */
+.ein.bl .oben .bild { height: 258px; margin-top: -64px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--weich, 70px)); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--weich, 70px)); }
+.ein.bl .oben .bild img { display: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.ein.bl[data-stufe="0"] .oben .bild { --weich: 22px; height: 240px; margin-top: -18px; }
+.ein.bl[data-stufe="1"] .oben .bild, .ein.bl[data-stufe="2"] .oben .bild { --weich: 60px; height: 240px; }
+.ein.bl[data-stufe="0"] .oben .bild .h.b0, .ein.bl[data-stufe="1"] .oben .bild .h.b1, .ein.bl[data-stufe="2"] .oben .bild .h.b2 { display: block; }
+.ein.bl.fest .oben .bild { display: none; }
+.ein.bl.fest .oben .tx { min-height: 0; padding-bottom: 22px; }
+.ein.bl .inhalt { display: flex; flex-direction: column; padding: 22px 20px 26px; }
+.ein.bl .inhalt > [hidden] { display: none; }
+.ein.bl #teilen:not([hidden]) { display: block; max-width: none; margin: 0; }
+
+/* Schritt 1: Buttons, Zeit, die drei Wege zum Prompt, darunter die Anfänge als Karten. */
+.ein.bl #schritt1 .pfeld.pfeld { display: block; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; overflow: visible; }
+.ein.bl #schritt1 .pkopf, .ein.bl #schritt1 .danach, .ein.bl #schritt2 .pkopf { display: none; }
+.ein.bl #schritt1 .pfu.pfu { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; }
+.ein.bl #schritt1 .pfu .btn { flex: none; width: 100%; height: 56px; font-size: 17px; }
+.ein.bl .zeit { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0; font: 400 14px/20px var(--f); color: var(--soft); }
+.ein.bl .zeit span { display: contents; }
+.ein.bl .zeit svg, .ein.bl .klein svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ein.bl #schritt1 .pzeile.pzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0 20px; margin-top: 14px; padding: 6px 0 0; min-height: 0; border-top: 1px solid var(--line); }
+.ein.bl #schritt1 .pmehr, .ein.bl #schritt1 .kopz .kop, .ein.bl #schritt1 .schonda { min-height: 44px; margin: 0; padding: 0; font: 600 15px/20px var(--f); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; align-self: center; }
+.ein.bl #schritt1 .pmehr svg.i, .ein.bl #schritt1 .kopz .kop svg.i { display: none; }
+.ein.bl #schritt1 .pfeld.ganz .ptxt { padding: 8px 0 4px; }
+.ein.bl .anf { margin-top: 22px; max-width: none; }
+.ein.bl[data-stufe="1"] .anf { display: none; }
+.ein.bl .anf h2 { margin: 0 0 4px; font: 600 18px/24px var(--f); letter-spacing: -.01em; }
+.ein.bl .anf-l { display: flex; gap: 14px; margin: 0 -20px; padding: 18px 20px 8px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ein.bl .anf-l::-webkit-scrollbar { display: none; }
+.ein.bl .anf-l li { flex: 0 0 78%; scroll-snap-align: center; position: relative; background: color-mix(in srgb, #e8cba3 38%, var(--card)); border: 1px solid var(--line); border-radius: 0 12px 12px 12px; padding: 16px 18px; font: 400 16px/24px var(--f); color: var(--ink); text-wrap: pretty; }
+.ein.bl .anf-l li::before { content: ""; position: absolute; top: -11px; left: -1px; width: 56px; height: 10px; border-radius: 7px 7px 0 0; background: var(--c); }
+.ein.bl .anf-l li:nth-child(n+5) { display: none; }
+
+/* Schritt 2: ein offenes Eingabefeld, am Handy wie am Computer (Yannis 18.12.2026). Das Kürzel in der Ecke nur mit Maus und Tastatur. */
+.ein.bl #schritt2 { gap: 4px; }
+.ein.bl .karte2.karte2 { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.ein.bl .karte2 .k2oben { display: block; order: 9; margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
+.ein.bl .karte2 .zurueck { margin: 0; padding: 0; font: 600 15px/20px var(--f); text-decoration: underline; text-underline-offset: 3px; }
+.ein.bl .karte2 .zurueck:hover { background: none; }
+.ein.bl .karte2 .zurueck svg.i { display: none; }
+.ein.bl .karte2 .einbox.einbox { position: relative; display: block; min-height: 200px; margin-top: 4px; padding: 12px 16px 8px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 14px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--f1) 45%, transparent); }
+.ein.bl .einbox #ein { min-height: 170px; padding: 0; font: 400 17px/26px var(--f); }
+.ein.bl .einbox #ein::placeholder { color: var(--muted); }
+.ein.bl .einbox kbd { display: none; }
+/* Kein blauer Rahmen im Feld (Yannis 18.12.2026): Im Fokus wird der Ring in der Farbe des Schritts kräftiger, dazu blinkt der Cursor. */
+.ein.bl .karte2 .einbox.einbox:focus-within { box-shadow: 0 0 0 5px color-mix(in srgb, var(--f1) 80%, transparent); }
+.ein.bl .karte2 .klein { display: flex; align-items: center; gap: 6px; margin-top: 12px; font: 400 14px/20px var(--f); color: var(--soft); }
+.ein.bl .klein span { display: contents; }
+.ein.bl.maus .karte2 .einbox.einbox { min-height: 250px; padding: 14px 20px 8px; }
+.ein.bl.maus .einbox #ein { min-height: 220px; }
+.ein.bl.maus .einbox kbd { display: block; position: absolute; right: 16px; bottom: 14px; padding: 6px 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--board); font: 600 14px/16px var(--f); color: var(--soft); pointer-events: none; }
+
+/* Schritt 3: Überschrift und Satz stehen im Kopf. Rückgängig und „Einreichen“ bleiben unten am Bildschirmrand stehen. */
+.ein.bl #seite:not([hidden]) { display: flex; flex-direction: column; }
+.ein.bl #seite > [hidden] { display: none; }
+.ein.bl #seite h2#ueber, .ein.bl #seite .unter { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.ein.bl #seite .kopfz { margin: 0 0 8px; }
+.ein.bl #seite .kopfz:has(#status:empty) { margin: 0; }
+.ein.bl #seite .vorschau { margin-top: 4px; }
+.ein.bl #seite .stand { order: 97; justify-content: center; margin: 14px 0 0; padding: 0; font-size: 13px; }
+.ein.bl #seite .leiste { order: 98; top: auto; bottom: 0; margin: 0 -20px; padding: 8px 20px calc(10px + env(safe-area-inset-bottom, 0px)); align-items: center; background: color-mix(in srgb, var(--card) 94%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 var(--line); border-radius: 0 0 24px 24px; }
+.ein.bl #seite .leiste .werk { flex: 1; gap: 10px; padding: 0; }
+.ein.bl #seite .leiste .werk .btn { flex: 1; height: 52px; font-size: 17px; }
+.ein.bl #seite .leiste .werk .btn.leise { flex: none; }
+.ein.bl #seite .leiste .rund { flex: none; width: 52px; height: 52px; }
+.ein.bl #seite .ende { display: none; }
+.ein.bl #seite .neu { order: 96; }
+.ein.bl #seite .pruef { order: 95; }
+.ein.bl .wegklein { order: 9; margin-top: 8px; }
+
+@media (min-width: 900px) {
+  .ein.bl { padding: 20px 20px 80px; }
+  .ein.bl .reiter { grid-template-columns: repeat(3, 190px); gap: 6px; }
+  .ein.bl .reiter button { height: 40px; font-size: 15px; }
+  .ein.bl .reiter button[aria-current] { height: 50px; }
+  .ein.bl .blatt { border-radius: 0 28px 28px 28px; min-height: 720px; }
+  .ein.bl .oben { height: 300px; border-top-right-radius: 28px; }
+  .ein.bl.fest .blatt, .ein.bl.fest .oben { border-top-left-radius: 28px; }
+  .ein.bl.fest .oben { height: auto; }
+  .ein.bl .oben .tx { padding: 64px 0 0 56px; max-width: 56%; min-height: 0; }
+  .ein.bl.fest .oben .tx { padding: 44px 56px; max-width: none; }
+  .ein.bl .oben h1 { font: 600 44px/48px var(--f); }
+  .ein.bl .oben p { margin-top: 14px; font: 400 19px/28px var(--f); }
+  .ein.bl .oben .bild.bild.bild { position: absolute; inset: 0 0 0 auto; width: 56%; height: auto; margin: 0; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%); mask-image: linear-gradient(to right, transparent 0, #000 22%); }
+  .ein.bl .oben .bild img.h.h.h { display: none; }
+  .ein.bl .oben .bild img.q { width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; }
+  .ein.bl .oben .bild img.q.b1 { object-position: 60% 50%; }
+  .ein.bl[data-stufe="0"] .oben .bild .q.b0, .ein.bl[data-stufe="1"] .oben .bild .q.b1, .ein.bl[data-stufe="2"] .oben .bild .q.b2 { display: block; }
+  .ein.bl .inhalt { padding: 36px 56px 44px; }
+  .ein.bl #schritt1 .pfu.pfu { flex-direction: row; align-items: center; justify-content: flex-start; }
+  .ein.bl #schritt1 .pfu .btn { width: 230px; }
+  .ein.bl #schritt1 .pfeld.pfeld { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "wahl zeit" "zeile zeile" "txt txt"; column-gap: 16px; align-items: center; }
+  .ein.bl #schritt1 .pfu { grid-area: wahl; } .ein.bl .zeit { grid-area: zeit; justify-content: flex-start; margin: 0; }
+  .ein.bl #schritt1 .pzeile.pzeile { grid-area: zeile; margin-top: 26px; }
+  .ein.bl #schritt1 .schonda { margin-left: auto; }
+  .ein.bl #schritt1 .ptxt { grid-area: txt; max-width: 72ch; }
+  .ein.bl .anf-l { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 0; padding: 18px 0 0; overflow: visible; }
+  .ein.bl #schritt2 { max-width: 720px; }
+  .ein.bl #seite .leiste { margin: 0 -56px; padding: 10px 56px 14px; border-radius: 0 0 28px 28px; }
+  .ein.bl #seite .leiste .werk { flex: none; margin-left: auto; }
+  .ein.bl #seite .leiste .werk .btn { flex: none; min-width: 220px; }
+}
+@media (prefers-reduced-motion: reduce) { .ein.bl .oben { transition: none; } }
+</style> <div class="ea" id="regal"> <div data-platz="auftakt"><h1 class="auftakt"><b>Mein Bereich.</b> Deine Ideen an einem Ort.<small>&nbsp;</small></h1></div> <div class="ea-buehne" data-platz="inhalt"></div> <div data-platz="ende"></div> </div> <div id="mb-ablage" hidden> <div class="ea-konto ea-breit" id="r186-konto" data-bereich="konto"> <div data-r186-aus hidden></div> <div class="ea-konto" data-r186-an> <p class="ea-wer">Angemeldet mit <span data-mail></span><span data-name hidden></span></p> <ul class="ea-liste"> <li><button class="ea-zeile" type="button" data-r186-abmelden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"></path></svg><span>Abmelden</span></button></li> <li><button class="ea-zeile ea-schloss" type="button" data-konto-passwort>Passwort ändern</button></li> <li><button class="ea-zeile" type="button" data-r186-daten><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"></path></svg><span>Meine Daten herunterladen<small>Deine gemerkten Ideen als Datei.</small></span></button></li> </ul> <p class="ea-wer" data-konto-passwort-meldung hidden></p> <p class="ea-wer" data-r186-status role="status"></p> <button class="g-link ea-weg" type="button" data-r186-loeschen aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg>Konto löschen</button> </div> </div> </div> <dialog class="g-dialog" id="r186-loeschen" aria-labelledby="mb-loeschen-t"> <div class="g-dialog-in"> <h2 id="mb-loeschen-t" tabindex="-1">Konto löschen?</h2> <p data-loeschen-folgen>Damit werden dein Konto und deine E-Mail-Adresse gelöscht. Das lässt sich nicht rückgängig machen.</p> <div class="g-vorher"> <p>Vorher sichern? Deine Ideen gibt es als Datei.</p> <button class="knopf hell g-klein" type="button" data-mb-laden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"></path></svg>Meine Daten herunterladen</button> <p class="g-hilfe" data-mb-laden-status role="status"></p> </div> <ul class="g-wahl"><li><label for="mb-loeschen-ja"><input type="checkbox" id="mb-loeschen-ja"><span>Ich möchte mein Konto endgültig löschen</span></label></li></ul> <div class="g-tun g-paar"> <button class="g-link" type="button" data-abbrechen>Abbrechen</button> <button class="knopf hell g-warn" type="button" data-ja aria-disabled="true" aria-describedby="mb-loeschen-hinweis">Konto löschen</button> </div> <p class="g-hilfe" id="mb-loeschen-hinweis">Mit dem Häkchen kannst du dein Konto löschen.</p> <p class="g-fehler" data-meldung role="alert" hidden></p> </div> <button class="g-icon g-flach g-zu" type="button" data-abbrechen aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button> </dialog> <div class="ein eingebettet" id="ein-wurzel" hidden> <div class="hinweis" id="hinweis" role="status" hidden></div>  <div class="blatt">  <div class="inhalt"> <div id="teilen" class="gespr">  <section class="dein" id="los" aria-label="Deine Idee"> <div id="schritt1"> <div class="pfeld zu" id="pfeld"> <div class="pkopf"><p class="k1">Erzähl es deiner KI.</p><p class="k2">Sie öffnet sich mit dem fertigen Prompt, fragt dich kurz aus und schreibt daraus deine Idee.</p></div> <div class="pfu start"> <a class="btn haupt" id="sGpt" target="_blank" rel="noopener" aria-label="Prompt an ChatGPT senden">ChatGPT</a> <a class="btn" id="sClaude" target="_blank" rel="noopener" aria-label="Prompt an Claude senden">Claude</a> </div>  <p class="danach">Danach fügst du den Entwurf hier ein.</p> <div class="pzeile"> <button class="pmehr" type="button" id="pmehr" aria-controls="ptxt" aria-expanded="false"><span>Prompt ansehen</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button> <div class="kopz"><button class="kop" type="button" id="pkop"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></span><span>Kopieren</span></button></div>  </div> <div class="ptxt" id="ptxt"></div> </div> <button class="link lk44 schonda" type="button" id="schonda">Idee-Entwurf schon fertig?</button> </div> <div id="schritt2" hidden> <div class="karte2"> <div class="k2oben"><button class="zurueck" type="button" id="nochmal2"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span>Zurück</span></button></div> <div class="pkopf"><p class="k1">Fertig erzählt?</p><p class="k2">Dann füg hier ein, was deine KI geschrieben hat.</p></div> <div class="einbox" id="einbox"> <label class="sr" for="ein">Idee-Entwurf einfügen</label> <textarea id="ein" spellcheck="false" placeholder="Idee-Entwurf hier einfügen" aria-describedby="meld"></textarea> <p class="meld" id="meld" role="alert" hidden></p>  </div> <p class="klein">Erst mal siehst nur du ihn.</p> </div> <button class="link lk44" type="button" id="zumprompt" hidden>Zum Prompt</button> <button class="link lk44" type="button" id="bsp" hidden>Beispiel einfügen</button> <button class="link lk44" type="button" id="zurueckE" hidden>Zurück zu meinem Entwurf</button> </div> </section>  </div> <div class="wegklein" id="wegklein" hidden> <button class="link lk44" type="button" id="nochmal">Anderen Idee-Entwurf einfügen</button> </div> <section id="seite" aria-labelledby="ueber" hidden> <div class="kopfz"><h2 id="ueber">Dein Entwurf</h2><span id="status"></span></div> <p class="unter" id="unter">Den siehst erst mal nur du. Hier kannst du noch alles anpassen.</p> <div class="fehlt" id="fehlt" hidden></div> <p class="aehnlich" id="aehnlich" hidden></p> <div class="leiste"> <div class="seg" role="group" aria-label="Ansicht"><button type="button" id="mEdit" aria-pressed="true">Bearbeiten</button><button type="button" id="mView" aria-pressed="false">Ansehen</button></div> <span class="werk"><button class="rund" type="button" id="undo" aria-label="Rückgängig" title="Rückgängig" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="btn haupt" type="button" id="haupt">Einreichen</button></span> </div> <div class="stand"><span id="stand" role="status" aria-live="polite"></span></div> <span class="sr" id="tzahl-ansage" aria-live="polite"></span> <div class="aktzeile" id="aktz" hidden> <span id="aktt"></span> <div class="katv" id="katv" hidden></div> <label id="adresse-feld" hidden>Adresse der Seite<input id="adresse" autocomplete="off" spellcheck="false" inputmode="url" aria-describedby="adresse-hilfe"><small id="adresse-hilfe">Steht nach /idee/ und lässt sich später nicht ändern.</small></label> </div> <div class="vorschau"><div id="vor"></div></div> <div class="ende" id="ende" hidden><button class="btn haupt" type="button" id="haupt2">Einreichen</button></div> <div class="neu" id="neubox" hidden><p>Geht der Entwurf in die falsche Richtung?</p><button class="btn" type="button" id="neustart">Neu starten</button></div> <div class="pruef" id="pruef" hidden></div> </section> </div> </div> <textarea id="feld" hidden aria-hidden="true" tabindex="-1"></textarea> </div> <dialog class="ein-fenster" id="fenster" aria-labelledby="ft"> <div class="in" id="fin"></div> </dialog> <div class="ein-toast" id="ein-toast" role="status" aria-live="polite"><span></span></div> <script type="module">const a=`Ich habe auf der KI-Macherei eine Idee gefunden und möchte sie jetzt selbst ausprobieren. Begleite mich dabei, ehrlich und auf Augenhöhe, wie jemand, der das schon oft gemacht hat.
 
 So gehst du vor:
 - Sag in einem Satz, was wir gleich zusammen machen. Stell mir dann höchstens drei kurze Fragen zu meiner Lage, eine nach der anderen, mit Antworten zum Antippen, wo es geht. Frag nur, was du für diese Idee wirklich brauchst, zum Beispiel welches Gerät ich nutze oder welche Zutat mir noch fehlt.
@@ -4383,6 +4519,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       : st === "online" ? "Deine Änderung geht wieder zur Freigabe. Bis dahin bleibt die Fassung online, wie sie ist."
       : "Den siehst erst mal nur du. Hier kannst du noch alles anpassen.";
     $("#status").innerHTML = st && st !== "entwurf" ? '<span class="tag ' + (st === "online" ? "online" : "wartet") + '">' + STAT[st] + "</span>" : "";
+    blatt();
     $("#neubox").hidden = freigabeModus() || nurLesen() || gesperrt() || !!(zeile && zeile.status !== "entwurf");
     h.hidden = false; h.disabled = false; h.classList.toggle("haupt", !gesperrt() || freigabeModus());
     h.classList.toggle("leise", gesperrt() && !freigabeModus());
@@ -4748,6 +4885,30 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var da = stufe === 2 && hatD;
     $("#teilen").hidden = da; $("#seite").hidden = !da;
     $("#wegklein").hidden = !da || gesperrt() || freigabeModus() || nurLesen();
+    blatt();
+  }
+  /* Das Blatt (Yannis 18.12.2026): drei Reiter, Kopf mit Farbe und Bild je Schritt. Der Rahmen bleibt, nur der Inhalt wechselt.
+     Fertige Schritte tragen einen Haken und führen zurück. Beim Prüfen einer Einreichung oder einer Idee, die schon online ist,
+     gibt es keine Schritte: Die Reiter fallen weg, der Kopf sagt, was gerade ansteht. */
+  function blatt() {
+    var w = $("#ein-wurzel"); if (!w || !w.classList.contains("bl") || typeof stufe !== "number") return;
+    var BLATT = [["Erzähl einfach.<br>Deine KI schreibt mit.", "Sie fragt dich kurz aus, am besten sprichst du. Daraus wird deine Idee."],
+      ["Fertig erzählt?", "Dann füg hier ein, was deine KI geschrieben hat."],
+      ["Deine Seite steht.", "Tippe in einen Text, um ihn zu ändern. Noch ist die Seite nur für dich sichtbar."]];
+    var s = !$("#seite").hidden ? 2 : stufe === 0 ? 0 : 1, hatD = !!(d && !leerD(d)) || !!zeile;
+    var ue = $("#ueber").textContent, fest = s === 2 && ue !== "Dein Entwurf";
+    w.dataset.stufe = s; w.classList.toggle("fest", fest);
+    $("#bl-t").innerHTML = fest ? esc(ue) : BLATT[s][0];
+    $("#bl-s").textContent = fest ? $("#unter").textContent : BLATT[s][1];
+    [].forEach.call(document.querySelectorAll("#reiter button"), function (b, i) {
+      var fertig = i < s;
+      b.classList.toggle("fertig", fertig); b.firstElementChild.textContent = fertig ? "✓" : i + 1;
+      if (i === s) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      b.disabled = i === 2 && !hatD;
+      b.setAttribute("aria-label", b.lastElementChild.textContent + (fertig ? ", erledigt" : ""));
+    });
+    if (blatt.vor != null && blatt.vor !== s && w.getBoundingClientRect().top < 0) w.scrollIntoView({ block: "start" });
+    blatt.vor = s;
   }
   function stufeLaden() {
     /* Beim Aufruf: Steht schon ein eingefügter Entwurf im Browser, kommt der Entwurf, sonst die Karte. */
@@ -5236,7 +5397,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   function ladeFehler(text) {
     V.className = "";
     V.innerHTML = '<div class="innen"><p class="leer">' + esc(text) + '</p><p class="reihe2" style="padding-bottom:16px"><button class="btn" type="button" data-neu-laden>Noch einmal</button><a class="link" href="' + ZUR_LISTE + '">Zu „Meine Ideen“</a></p></div>';
-    $("#haupt").hidden = true; stufe = 2; $("#teilen").hidden = true; $("#seite").hidden = false;
+    $("#haupt").hidden = true; stufe = 2; $("#teilen").hidden = true; $("#seite").hidden = false; blatt();
   }
   function start() {
     fertig = true;
@@ -5248,7 +5409,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         d = null;   /* die Idee gehört einem Konto: nichts davon im Browser behalten (sonst wurde sie beim nächsten Anmelden zum zweiten Entwurf, Fehler 09.12.) */
         hinweis("<p><b>Melde dich an, um deine Idee zu öffnen.</b></p><button class=\"btn\" type=\"button\" data-anmelden>Anmelden</button>");
         V.innerHTML = '<p class="leer innen">Deine Idee erscheint hier nach dem Anmelden.</p>'; $("#haupt").hidden = true;
-        stufe = 2; $("#teilen").hidden = true; $("#seite").hidden = false; $("#wegklein").hidden = true; return;
+        stufe = 2; $("#teilen").hidden = true; $("#seite").hidden = false; $("#wegklein").hidden = true; blatt(); return;
       }
       var lokal = null; try { lokal = JSON.parse(localStorage.getItem(LOKAL) || "null"); } catch (e) { lokal = null; }
       d = lokal ? ausFassung(lokal) : null;
@@ -5365,7 +5526,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     });
   });
   $("#schonda").addEventListener("click", function () { LS.del(APP); stufe = 1; weg(); feldBereit(); });
-  var zumPrompt = function () { stufe = 0; weg(); pstufe("zu"); pf.scrollIntoView({ block: "center" }); };
+  var zumPrompt = function () { stufe = 0; weg(); pstufe("zu"); if (!$("#ein-wurzel").classList.contains("bl")) pf.scrollIntoView({ block: "center" }); };
   $("#nochmal2").addEventListener("click", function () { if (history.state && history.state.kiSchritt) history.back(); else zumPrompt(); });
   $("#zumprompt").addEventListener("click", zumPrompt);
   window.addEventListener("popstate", function () { if (stufe === 1 && !$("#teilen").hidden) zumPrompt(); });
@@ -5404,8 +5565,26 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   feldEin.addEventListener("change", function () { nimm(feldEin.value); });
   /* Kein Einfügen-Button mehr (Yannis 10.12.2026): Safari fragt beim Lesen der Zwischenablage immer mit „Einsetzen“ nach.
      Stattdessen sagt das Feld, wie es geht: am Computer mit der Tastenkombination, am Handy mit langem Tippen. */
-  feldEin.placeholder = MAUS ? "Idee-Entwurf hier einfügen (" + (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘V" : "Strg+V") + ")"
-    : "Hier lang tippen und einfügen";
+  var KUERZEL = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘V" : "Strg+V", BL = $("#ein-wurzel").classList.contains("bl");
+  feldEin.placeholder = BL ? (MAUS ? "Idee-Entwurf hier einfügen" : "Hier lang tippen und einfügen")
+    : MAUS ? "Idee-Entwurf hier einfügen (" + KUERZEL + ")" : "Hier lang tippen und einfügen";
+  if (BL) {
+    /* Blatt (Yannis 18.12.2026): überall ein offenes Eingabefeld. Am Computer mit Cursor und dem Kürzel in der Ecke,
+       am Handy ohne Kürzel und ohne Button, das Feld sagt „Hier lang tippen und einfügen“. */
+    $("#ein-wurzel").classList.toggle("maus", MAUS);
+    $("#einkbd").textContent = KUERZEL;
+    [].forEach.call(document.querySelectorAll("#reiter button"), function (b, i) {
+      b.addEventListener("click", function () {
+        var jetzt = +$("#ein-wurzel").dataset.stufe; if (i === jetzt) return;
+        if (i === 0) { if (jetzt === 1 && history.state && history.state.kiSchritt) history.back(); else zumPrompt(); }
+        else if (i === 1) { LS.del(APP); stufe = 1; weg(); feldBereit(); }
+        else if (d || zeile) { stufe = 2; weg(); }
+      });
+    });
+    /* Anfänge: bei jedem Aufruf neu gemischt, vier davon. */
+    var al = $("#anf-l");
+    if (al) { for (var ai = al.children.length; ai > 0; ai--) al.appendChild(al.children[Math.floor(Math.random() * ai)]); }
+  }
   $("#nochmal").addEventListener("click", function () { LS.del(APP); stufe = 1; weg(); feldBereit(); });
   $("#zurueckE").addEventListener("click", function () { if (d || zeile) { stufe = 2; weg(); $("#seite").scrollIntoView({ block: "start" }); } });
   $("#neustart").addEventListener("click", neustart);
