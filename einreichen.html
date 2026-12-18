@@ -3500,17 +3500,31 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (blatt.vor != null && blatt.vor !== s && w.getBoundingClientRect().top < 0) w.scrollIntoView({ block: "start" });
     blatt.vor = s;
   }
+  /* Zurück aus der KI (Yannis 18.12.2026): Nach ChatGPT, Claude oder Kopieren merkt sich dieser Tab (sessionStorage) zwei Stunden lang,
+     dass gerade erzählt wird. Kommt man zurück, auch wenn der Browser die Seite inzwischen neu geladen hat (iPhone, Speicher sparen),
+     steht man im Schritt Einfügen. Ein neuer Tab oder späteres Wiederkommen beginnt weiter bei der Karte. */
+  var UNTERWEGS = "ki-einreichen-unterwegs";
+  function unterwegs(an) { try { if (an) sessionStorage.setItem(UNTERWEGS, String(Date.now())); else sessionStorage.removeItem(UNTERWEGS); } catch (e) { /* egal */ } }
+  function istUnterwegs() { var z = 0; try { z = +sessionStorage.getItem(UNTERWEGS) || 0; } catch (e) { z = 0; } return z > 0 && Date.now() - z < 2 * 36e5; }
   function stufeLaden() {
-    /* Beim Aufruf: Steht schon ein eingefügter Entwurf im Browser, kommt der Entwurf, sonst die Karte. */
+    /* Beim Aufruf: Steht schon ein eingefügter Entwurf im Browser, kommt der Entwurf; kommt man aus der KI zurück, das Einfügen; sonst die Karte. */
     var hatD = !!(d && !leerD(d));
-    stufe = hatD || (EIN && zeile) ? 2 : 0;
+    stufe = hatD || (EIN && zeile) ? 2 : !EIN && istUnterwegs() ? 1 : 0;
+    if (stufe === 1) setTimeout(imFeld, 0);
+  }
+  /* Wieder da (Laden, Zurückblättern, Tab- oder App-Wechsel): Im Schritt Einfügen steht der Cursor im Feld, auch am Handy.
+     iPhone und iPad setzen den Cursor ohne Antippen nicht: Dort steht das Feld bereit in der Mitte, ein Tippen reicht. */
+  function imFeld() {
+    if (!aktiv || stufe !== 1 || $("#teilen").hidden || document.visibilityState === "hidden") return;
+    var f = $("#ein"); $("#einbox").scrollIntoView({ block: "center" });
+    if (document.activeElement !== f) try { f.focus({ preventScroll: true }); } catch (e) { /* bleibt */ }
   }
   /* Nach ChatGPT, Claude oder Kopieren: die gesendete Nachricht und darunter das Feld zum Einfügen. */
   /* Am Computer ist das Feld gleich bereit für ⌘V; am Handy nicht, sonst springt die Tastatur auf. */
   var MAUS = matchMedia("(hover: hover) and (pointer: fine)").matches;
   function feldBereit() { if (MAUS) try { $("#ein").focus({ preventScroll: true }); } catch (e) {} }
   function gestartet() {
-    var neu = stufe < 1; stufe = 1; weg(); feldBereit();
+    var neu = stufe < 1; stufe = 1; unterwegs(true); weg(); feldBereit();
     /* Zurück wie im Browser (Yannis 10.12.2026): Der Schritt bekommt einen eigenen Eintrag im Verlauf, die Zurück-Taste des Browsers führt zur Karte. */
     if (neu && !(history.state && history.state.kiSchritt)) try { history.pushState({ kiSchritt: 1 }, ""); } catch (e) {}
     if (neu && !matchMedia("(prefers-reduced-motion: reduce)").matches) { var s2 = $("#schritt2"); s2.classList.remove("rein"); void s2.offsetWidth; s2.classList.add("rein"); }
@@ -3538,7 +3552,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var f = FELDER.filter(function (z) { return !z[1](d); }).map(function (z) { return z[0]; }), b = $("#fehlt");
     b.hidden = !f.length; if (f.length) b.textContent = "Im Idee-Entwurf fehlt noch: " + f.join(", ") + ". Du kannst es direkt in der Seite ergänzen.";
     aehnlichZeigen();
-    stufe = 2; modus = "edit"; $("#mEdit").setAttribute("aria-pressed", "true"); $("#mView").setAttribute("aria-pressed", "false");
+    stufe = 2; unterwegs(false); modus = "edit"; $("#mEdit").setAttribute("aria-pressed", "true"); $("#mView").setAttribute("aria-pressed", "false");
     zeigen(); weg(); geaendertJetzt(); $("#ein").value = "";
     if (!still) { $("#seite").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) V.classList.add("auf-vor"); setTimeout(aufbau, 260); setTimeout(function () { V.classList.remove("auf-vor"); }, 1500); }   /* auf-vor: Die Seite bleibt leer, bis der Aufbau beginnt (vorher blitzte sie kurz fertig auf, Yannis 09.12.) */
     return true;
@@ -4116,7 +4130,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     });
   });
   $("#schonda").addEventListener("click", function () { LS.del(APP); stufe = 1; weg(); feldBereit(); });
-  var zumPrompt = function () { stufe = 0; weg(); pstufe("zu"); if (!$("#ein-wurzel").classList.contains("bl")) pf.scrollIntoView({ block: "center" }); };
+  var zumPrompt = function () { stufe = 0; unterwegs(false); weg(); pstufe("zu"); if (!$("#ein-wurzel").classList.contains("bl")) pf.scrollIntoView({ block: "center" }); };
   $("#nochmal2").addEventListener("click", function () { if (history.state && history.state.kiSchritt) history.back(); else zumPrompt(); });
   $("#zumprompt").addEventListener("click", zumPrompt);
   window.addEventListener("popstate", function () { if (stufe === 1 && !$("#teilen").hidden) zumPrompt(); });
@@ -4204,9 +4218,12 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   /* Nicht gespeicherte Änderung beim Verlassen: sofort sichern, sonst nachfragen. */
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden" && schmutzig) sichern();
-    /* Zurück aus der KI-App: gleich beim Feld zum Einfügen sein. */
-    if (document.visibilityState === "visible" && aktiv && stufe === 1 && !$("#teilen").hidden) $("#einbox").scrollIntoView({ block: "center" });
+    /* Zurück aus der KI-App: gleich im Feld zum Einfügen sein. */
+    if (document.visibilityState === "visible") imFeld();
   });
+  /* Zurückblättern aus dem Speicher des Browsers (bfcache) und Rückkehr ins Fenster. */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) imFeld(); });
+  window.addEventListener("focus", function () { if (document.activeElement === document.body || !document.activeElement) imFeld(); });
   window.addEventListener("beforeunload", function (e) { if (schmutzig || laeuft) { sichern(); e.preventDefault(); e.returnValue = ""; } });
   /* Nach dem Anmelden in diesem Tab oder einem anderen: neu starten. Der Text im Browser wird dann zum Entwurf im Konto,
      und was vor der Anmeldung gewünscht war (Name, Bild, Einreichen), passiert jetzt (nachherWeiter). Keine Umleitung. */
