@@ -415,7 +415,7 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
     (function () {
       var q = new URLSearchParams(location.search), u = q.get("u") || "", a = q.get("a") || "", t = q.get("t") || "";
       var titel = document.querySelector("[data-titel]"), satz = document.querySelector("[data-satz]"), wieder = document.querySelector("[data-wieder]");
-      var was = a === "kommentare" ? "bei Kommentaren zu deinen Ideen" : "bei Antworten auf deine Kommentare";
+      var was = a === "kommentare" ? "bei Kommentaren zu deinen Ideen" : a === "bewertungen" ? "bei Bewertungen deiner Ideen" : "bei Antworten auf deine Kommentare";
       function fehler() {
         titel.textContent = "Das hat nicht geklappt.";
         satz.textContent = "Der Link ist vielleicht unvollständig. In deinem Konto kannst du die Mails auch selbst ausschalten.";
