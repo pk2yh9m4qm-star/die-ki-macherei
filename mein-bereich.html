@@ -4869,7 +4869,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     inp.focus();
   }
   function neustart() {
-    var zu = function () { F.close(); stufe = 1; weg(); $("#los").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    var zu = function () { F.close(); stufe = 1; unterwegs(true); weg(); $("#los").scrollIntoView({ behavior: "smooth", block: "center" }); };
     var ok = false;
     (navigator.clipboard ? navigator.clipboard.writeText(PROMPT) : Promise.reject()).then(function () { return true; }, function () { return false; }).then(function (k) {
       ok = k;
@@ -4877,7 +4877,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         " Ist der alte Chat noch offen, reicht es, dort zu sagen, was anders werden soll. Den neuen Idee-Entwurf fügst du danach hier ein. Dein jetziger Entwurf bleibt bis dahin erhalten.</p>" +
         (ok ? "" : '<button class="btn gross" type="button" data-kop>Prompt kopieren</button>') + '<button class="btn gross haupt" type="button" data-weiter>Weiter</button>');
       FIN.querySelector("[data-weiter]").addEventListener("click", zu);
-      var k = FIN.querySelector("[data-kop]"); if (k) k.addEventListener("click", function () { stufe = 1; weg(); promptzeigen(); });
+      var k = FIN.querySelector("[data-kop]"); if (k) k.addEventListener("click", function () { stufe = 1; unterwegs(true); weg(); promptzeigen(); });
     });
   }
 
@@ -4920,12 +4920,13 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (blatt.vor != null && blatt.vor !== s && w.getBoundingClientRect().top < 0) w.scrollIntoView({ block: "start" });
     blatt.vor = s;
   }
-  /* Zurück aus der KI (Yannis 18.12.2026): Nach ChatGPT, Claude oder Kopieren merkt sich dieser Tab (sessionStorage) zwei Stunden lang,
+  /* Zurück aus der KI (Yannis 18.12.2026): Nach ChatGPT, Claude oder Kopieren merkt sich dieser Tab (sessionStorage) eine Stunde lang,
      dass gerade erzählt wird. Kommt man zurück, auch wenn der Browser die Seite inzwischen neu geladen hat (iPhone, Speicher sparen),
-     steht man im Schritt Einfügen. Ein neuer Tab oder späteres Wiederkommen beginnt weiter bei der Karte. */
+     steht man im Schritt Einfügen. Ein neuer Tab oder späteres Wiederkommen beginnt weiter bei der Karte (Yannis 20.12.2026):
+     auch wenn der Tab die ganze Zeit offen war und nicht neu lädt, geht es nach Ablauf der Stunde zurück zur Karte. */
   var UNTERWEGS = "ki-einreichen-unterwegs";
   function unterwegs(an) { try { if (an) sessionStorage.setItem(UNTERWEGS, String(Date.now())); else sessionStorage.removeItem(UNTERWEGS); } catch (e) { /* egal */ } }
-  function istUnterwegs() { var z = 0; try { z = +sessionStorage.getItem(UNTERWEGS) || 0; } catch (e) { z = 0; } return z > 0 && Date.now() - z < 2 * 36e5; }
+  function istUnterwegs() { var z = 0; try { z = +sessionStorage.getItem(UNTERWEGS) || 0; } catch (e) { z = 0; } return z > 0 && Date.now() - z < 60 * 60e3; }
   function stufeLaden() {
     /* Beim Aufruf: Steht schon ein eingefügter Entwurf im Browser, kommt der Entwurf; kommt man aus der KI zurück, das Einfügen; sonst die Karte. */
     var hatD = !!(d && !leerD(d));
@@ -4936,8 +4937,14 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
      iPhone und iPad setzen den Cursor ohne Antippen nicht: Dort steht das Feld bereit in der Mitte, ein Tippen reicht. */
   function imFeld() {
     if (!aktiv || stufe !== 1 || $("#teilen").hidden || document.visibilityState === "hidden") return;
-    var f = $("#ein"); $("#einbox").scrollIntoView({ block: "center" });
+    var f = $("#ein");
+    if (!istUnterwegs() && !f.value.trim()) { zurKarte(); return; } $("#einbox").scrollIntoView({ block: "center" });
     if (document.activeElement !== f) try { f.focus({ preventScroll: true }); } catch (e) { /* bleibt */ }
+  }
+  /* Merker abgelaufen: still zurück zur Karte, ohne Sprung. Der Verlaufseintrag des Schritts wird zum normalen Eintrag. */
+  function zurKarte() {
+    stufe = 0; unterwegs(false); weg(); pstufe("zu");
+    try { if (history.state && history.state.kiSchritt) history.replaceState(null, ""); } catch (e) { /* bleibt */ }
   }
   /* Nach ChatGPT, Claude oder Kopieren: die gesendete Nachricht und darunter das Feld zum Einfügen. */
   /* Am Computer ist das Feld gleich bereit für ⌘V; am Handy nicht, sonst springt die Tastatur auf. */
@@ -5549,7 +5556,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       pstufe("ganz"); var r = document.createRange(); r.selectNodeContents(pt); var g = getSelection(); g.removeAllRanges(); g.addRange(r); toast("Markiert. Jetzt kopieren.");
     });
   });
-  $("#schonda").addEventListener("click", function () { LS.del(APP); stufe = 1; weg(); feldBereit(); });
+  $("#schonda").addEventListener("click", function () { LS.del(APP); stufe = 1; unterwegs(true); weg(); feldBereit(); });
   var zumPrompt = function () { stufe = 0; unterwegs(false); weg(); pstufe("zu"); if (!$("#ein-wurzel").classList.contains("bl")) pf.scrollIntoView({ block: "center" }); };
   $("#nochmal2").addEventListener("click", function () { if (history.state && history.state.kiSchritt) history.back(); else zumPrompt(); });
   $("#zumprompt").addEventListener("click", zumPrompt);
@@ -5601,7 +5608,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       b.addEventListener("click", function () {
         var jetzt = +$("#ein-wurzel").dataset.stufe; if (i === jetzt) return;
         if (i === 0) { if (jetzt === 1 && history.state && history.state.kiSchritt) history.back(); else zumPrompt(); }
-        else if (i === 1) { LS.del(APP); stufe = 1; weg(); feldBereit(); }
+        else if (i === 1) { LS.del(APP); stufe = 1; unterwegs(true); weg(); feldBereit(); }
         else if (d || zeile) { stufe = 2; weg(); }
       });
     });
@@ -5609,7 +5616,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var al = $("#anf-l");
     if (al) { for (var ai = al.children.length; ai > 0; ai--) al.appendChild(al.children[Math.floor(Math.random() * ai)]); }
   }
-  $("#nochmal").addEventListener("click", function () { LS.del(APP); stufe = 1; weg(); feldBereit(); });
+  $("#nochmal").addEventListener("click", function () { LS.del(APP); stufe = 1; unterwegs(true); weg(); feldBereit(); });
   $("#zurueckE").addEventListener("click", function () { if (d || zeile) { stufe = 2; weg(); $("#seite").scrollIntoView({ block: "start" }); } });
   $("#neustart").addEventListener("click", neustart);
   var bsp = $("#bsp");
