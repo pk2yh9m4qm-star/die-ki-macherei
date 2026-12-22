@@ -415,7 +415,125 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
   }
   zahl();
   G.laden();
-})(k,"https://fcjadwdzcuqgzddwrrzl.supabase.co","sb_publishable_CLIEw8HDRbsdMfMLOPCSvw_64EmxycT","")}catch(e){}})();</script> <main>  <a class="zurueck" href="/" data-zurueck> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Zurück
+})(k,"https://fcjadwdzcuqgzddwrrzl.supabase.co","sb_publishable_CLIEw8HDRbsdMfMLOPCSvw_64EmxycT","")}catch(e){}})();</script> <main>  <script>window.KI_ANGESEHEN={"url":"https://fcjadwdzcuqgzddwrrzl.supabase.co","key":"sb_publishable_CLIEw8HDRbsdMfMLOPCSvw_64EmxycT","pfad":"/ideen/betrug-oder-echt"};/* „Zuletzt angesehen“, eingebunden über src/components/Angesehen.astro (Ideenseiten und Mein Bereich).
+   Im Browser:
+     angesehen        Liste der Adressen, neueste zuletzt (liest auch der Feed unter /ideen)
+     angesehen-stand  { konto, am: { adresse: ms }, oben: { adresse: 1 }, weg: { adresse: 1 } }
+                      konto = wem die Liste gehört, oben = steht im Konto, weg = hier entfernt, im Konto noch nicht
+   Im Konto: Tabelle public.angesehen, je Idee eine Zeile mit Zeitpunkt.
+   Abgleich: Es gilt der neuere Zeitpunkt. Was nur hier steht, ist entweder noch nicht angekommen (geht ins Konto)
+   oder war schon oben und wurde auf einem anderen Gerät entfernt (fällt hier weg). Was ohne Konto angesehen wurde, kommt beim Anmelden dazu.
+   Gehört die Liste einem anderen Konto, wird sie ersetzt, nie vermischt. Ohne Konto bleibt alles nur im Browser. */
+(function () {
+  var C = window.KI_ANGESEHEN || {}, L = "angesehen", S = "angesehen-stand", MAX = 60;
+  var OK = /^\/ideen?\/[a-z0-9][a-z0-9-]{0,99}$/;
+  function lies(k, sonst) { try { return JSON.parse(localStorage.getItem(k)) || sonst; } catch (e) { return sonst; } }
+  function schreib(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ohne Speicher */ } }
+  function liste() { var l = lies(L, []); return Array.isArray(l) ? l.filter(function (a) { return typeof a === "string"; }) : []; }
+  function stand() {
+    var s = lies(S, {});
+    return { konto: s.konto || "", am: s.am || {}, oben: s.oben || {}, weg: s.weg || {} };
+  }
+  /* Angemeldet: { id, token }. token fehlt, solange auth.js eine abgelaufene Anmeldung noch erneuert. */
+  function wer() {
+    try {
+      var s = JSON.parse(localStorage.getItem("ki-sitzung")), t = s.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      var id = JSON.parse(atob(t)).sub;
+      return id ? { id: id, token: !s.expires_at || s.expires_at * 1000 > Date.now() + 5000 ? s.access_token : "" } : null;
+    } catch (e) { return null; }
+  }
+  function frage(w, art, pfad, body) {
+    return fetch(C.url + "/rest/v1/angesehen" + pfad, {
+      method: art, credentials: "omit", referrerPolicy: "no-referrer", keepalive: art !== "GET", cache: "no-store",
+      headers: { apikey: C.key, Authorization: "Bearer " + w.token, "Content-Type": "application/json", Accept: "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return art === "GET" ? r.json() : null; });
+  }
+  function hoch(w, zeilen) { return zeilen.length ? frage(w, "POST", "?on_conflict=user_id,idee", zeilen) : Promise.resolve(); }
+  function runter(w, pfade) { return pfade.length ? frage(w, "DELETE", "?idee=in.(" + pfade.map(function (p) { return '"' + p + '"'; }).join(",") + ")") : Promise.resolve(); }
+  function iso(ms) { return new Date(ms).toISOString(); }
+  /* Mit gültiger Anmeldung ausführen; eine abgelaufene erneuert auth.js beim Laden, darum bis dahin noch zweimal nachsehen. */
+  function mitKonto(fn, versuch) {
+    var w = wer();
+    if (!w || !C.url || !C.key || !window.fetch) return;
+    if (w.token) { fn(w).catch(function () { /* beim nächsten Abgleich */ }); return; }
+    if ((versuch || 0) < 2) setTimeout(function () { mitKonto(fn, (versuch || 0) + 1); }, 1500 * ((versuch || 0) + 1));
+  }
+
+  /* Angemeldet, aber die Liste hier stammt noch von einem anderen Konto. */
+  function fremd() { var w = wer(), k = stand().konto; return !!(w && k && k !== w.id); }
+
+  function merke(pfad) {
+    if (!OK.test(pfad)) return;
+    var jetzt = Date.now();
+    if (fremd()) { schreib(L, []); schreib(S, {}); }
+    var s = stand(), l = liste().filter(function (a) { return a !== pfad; });
+    l.push(pfad); l = l.slice(-MAX);
+    s.am[pfad] = jetzt; delete s.weg[pfad];
+    Object.keys(s.am).forEach(function (a) { if (l.indexOf(a) < 0) delete s.am[a]; });
+    Object.keys(s.oben).forEach(function (a) { if (l.indexOf(a) < 0) delete s.oben[a]; });
+    schreib(L, l); schreib(S, s);
+    mitKonto(function (w) {
+      return hoch(w, [{ idee: pfad, am: iso(jetzt) }]).then(function () { var s2 = stand(); if (s2.am[pfad]) { s2.oben[pfad] = 1; schreib(S, s2); } });
+    });
+  }
+
+  function abgleich() {
+    mitKonto(function (w) {
+      var s0 = stand(), eigen = s0.konto === w.id;
+      return (eigen ? runter(w, Object.keys(s0.weg).filter(function (a) { return OK.test(a); })) : Promise.resolve())
+        .then(function () { return frage(w, "GET", "?select=idee,am&order=am.desc&limit=" + MAX); })
+        .then(function (zeilen) {
+          var w2 = wer();
+          if (!w2 || w2.id !== w.id) return;
+          /* Der Stand jetzt, nicht der vor der Anfrage: Inzwischen kann hier etwas dazugekommen oder entfernt worden sein. */
+          var s = stand(), alle = {}, neu = [], jetzt = Date.now(), hier = !s.konto || s.konto === w.id;
+          zeilen.forEach(function (z) { if (OK.test(z.idee) && !(eigen && s.weg[z.idee] && !s0.weg[z.idee])) alle[z.idee] = Date.parse(z.am) || 0; });
+          if (hier) liste().forEach(function (a, i, l) {
+            if (!OK.test(a)) return;
+            /* Alte Einträge ohne Zeitpunkt: vor allem anderen, in ihrer Reihenfolge. */
+            var am = s.am[a] || Date.UTC(2026, 0, 1) + i * 1000;
+            if (a in alle ? am > alle[a] : !s.oben[a]) { alle[a] = am; neu.push({ idee: a, am: iso(am) }); }
+          });
+          var l2 = Object.keys(alle).sort(function (a, b) { return alle[a] - alle[b]; }).slice(-MAX), am2 = {}, oben = {}, weg = {};
+          l2.forEach(function (a) { am2[a] = alle[a]; oben[a] = 1; });
+          if (hier) Object.keys(s.weg).forEach(function (a) { if (!s0.weg[a]) weg[a] = 1; });
+          /* Erst ins Konto, dann als abgeglichen merken: Scheitert das Senden, bleibt der alte Stand und der nächste Abgleich holt es nach. */
+          return hoch(w, neu.filter(function (z) { return l2.indexOf(z.idee) > -1; })).then(function () {
+            var s3 = stand();
+            liste().forEach(function (a) { if (s3.am[a] > jetzt && l2.indexOf(a) < 0) l2.push(a); });
+            Object.keys(s3.am).forEach(function (a) { if (s3.am[a] > jetzt) am2[a] = s3.am[a]; });
+            schreib(L, l2); schreib(S, { konto: w.id, am: am2, oben: oben, weg: weg });
+            window.dispatchEvent(new CustomEvent("ki-angesehen"));
+          });
+        });
+    });
+  }
+
+  /* Entfernen in Mein Bereich. Liefert eine Funktion für „Rückgängig“. */
+  function weg(passt) {
+    var l = liste(), s = stand(), raus = l.filter(passt), am = {};
+    raus.forEach(function (a) { am[a] = s.am[a] || 1; delete s.am[a]; delete s.oben[a]; s.weg[a] = 1; });
+    schreib(L, l.filter(function (a) { return !passt(a); })); schreib(S, s);
+    mitKonto(function (w) {
+      return runter(w, raus.filter(function (a) { return OK.test(a) && stand().weg[a]; })).then(function () {
+        var s2 = stand(); raus.forEach(function (a) { delete s2.weg[a]; }); schreib(S, s2);
+      });
+    });
+    return function () {
+      var s2 = stand(), jetzt = liste();
+      raus.forEach(function (a) { delete s2.weg[a]; s2.am[a] = am[a]; if (jetzt.indexOf(a) < 0) jetzt.push(a); });
+      jetzt.sort(function (a, b) { return (s2.am[a] || 0) - (s2.am[b] || 0); });
+      schreib(L, jetzt); schreib(S, s2);
+      mitKonto(function (w) { return hoch(w, raus.filter(function (a) { return OK.test(a); }).map(function (a) { return { idee: a, am: iso(am[a]) }; }))
+        .then(function () { var s3 = stand(); raus.forEach(function (a) { if (s3.am[a]) s3.oben[a] = 1; }); schreib(S, s3); }); });
+    };
+  }
+
+  window.KIAngesehen = { liste: function () { return fremd() ? [] : liste(); }, abgleich: abgleich, weg: weg };
+  if (C.pfad) merke(C.pfad);
+})();
+</script> <a class="zurueck" href="/" data-zurueck> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Zurück
 </a> <article style="--hell:#d6aab6;--tief:#47304d"> <div class="ideenkopf" style="--format:1.3333;--lage:60.7%"><img src="/_astro/betrug.cMiunAcL_Z1P7aCj.webp" srcset="/_astro/betrug.cMiunAcL_Zxqdr1.webp 480w, /_astro/betrug.cMiunAcL_Z1Pp0zn.webp 960w, /_astro/betrug.cMiunAcL_Z22AlkE.webp 1200w" alt sizes="(min-width: 960px) 700px, 100vw" loading="eager" fetchpriority="high" decoding="async" width="1201" height="1790"><button class="herz" type="button" data-herz="n01" data-titel="Betrug oder echt?" aria-pressed="false" aria-label="Merken: Betrug oder echt?" title="Merken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"></path></svg></button></div> <div class="ideentext muster"> <span class="etikett">Daten schützen</span> <h1>Betrug oder echt?</h1>  <p>Eine SMS von „der Bank“, eine Mail mit Frist, ein Anruf angeblich von der Polizei. Die KI zeigt dir die Warnzeichen und einen sicheren Weg, es selbst nachzuprüfen.</p> <section class="ergebnis korn" aria-label="Beispiel für das Ergebnis"> <span class="marke">Beispiel</span> <h2>Das kommt heraus</h2> <p class="antwort"><b>Die KI schätzt</b>Betrugs-Risiko: 85 von 100. Die Nachricht drängt zur Eile und führt auf eine fremde Adresse.</p> <div class="zettel"><b>Die Warnzeichen</b><ul><li>Der Link führt nicht zur Seite deiner Bank.</li><li>Du sollst innerhalb von 24 Stunden handeln.</li><li>Die Anrede nennt deinen Namen nicht.</li></ul></div> </section> <section class="kniff"> <h2>Eine Nummer im Display beweist nichts.</h2> <p>Nummern lassen sich fälschen, auch die von Dienststellen. Du bekommst deshalb einen sicheren Weg, es selbst nachzuprüfen: über deine eigene App oder eine Nummer, die du kennst.</p> </section>  <details class="auftrag"> <summary>Den Prompt ansehen</summary> <p class="klein">Das bekommt die KI von dir, wenn du auf den Start-Button tippst. Es sind keine Daten von dir enthalten.</p> <div class="prompt-feld"> <button type="button" data-kopieren aria-label="Prompt kopieren" title="Prompt kopieren"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span data-kopiert hidden>Kopiert</span></button> <pre data-prompt>Eine Nachricht oder ein Anruf stresst mich: Es fühlt sich falsch an, aber was, wenn es doch echt ist? Ich will raus aus dem Stress und gleich Klarheit. Ich will nur zeigen, was ich bekommen habe, du prüfst. Am Ende will ich wissen, wie wahrscheinlich es Betrug ist und was ich jetzt tun kann.
 
 So redest du mit mir: einfach, ruhig, immer mit Du. Kurze Absätze mit höchstens zwei Sätzen. Keine Fachwörter; ist eins unvermeidbar, erklär es gleich in Alltagsworten, etwa Phishing. Zahlen und Daten nur, wenn sie zählen.
@@ -1783,4 +1901,4 @@ html .herz-toast,html .ra-weitere .herz-toast{transition: opacity .25s ease, tra
       else e.target.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }, true);
   })();
-</script> <script type="module">try{const e=location.pathname.replace(/\.html$/,""),t=JSON.parse(localStorage.getItem("angesehen")??"[]"),r=(Array.isArray(t)?t:[]).filter(a=>a!==e);r.push(e),localStorage.setItem("angesehen",JSON.stringify(r.slice(-60)))}catch{}document.querySelector("[data-zurueck]")?.addEventListener("click",e=>{document.referrer&&["/ideen","/berufseinstieg"].includes(new URL(document.referrer).pathname.replace(/\.html$/,""))&&(e.preventDefault(),history.back())});</script>
+</script> <script type="module">document.querySelector("[data-zurueck]")?.addEventListener("click",e=>{document.referrer&&["/ideen","/berufseinstieg"].includes(new URL(document.referrer).pathname.replace(/\.html$/,""))&&(e.preventDefault(),history.back())});</script>

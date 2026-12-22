@@ -651,6 +651,124 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
   }
   window.KIProfil = { lesen: lesen, setzen: setzen, mitnehmen: mitnehmen, nachAnmeldung: nachAnmeldung, konto: konto, avatar: avatar, tier: tier, anzahl: TIERE.length, ausKonto: ausKonto, insKonto: insKonto, waehler: waehler, zuschneiden: zuschneiden, bildOk: bildOk };
 })();
+</script><script>window.KI_ANGESEHEN={"url":"https://fcjadwdzcuqgzddwrrzl.supabase.co","key":"sb_publishable_CLIEw8HDRbsdMfMLOPCSvw_64EmxycT","pfad":"/idee/jobsuche-und-bewerbungen-automatisieren"};/* „Zuletzt angesehen“, eingebunden über src/components/Angesehen.astro (Ideenseiten und Mein Bereich).
+   Im Browser:
+     angesehen        Liste der Adressen, neueste zuletzt (liest auch der Feed unter /ideen)
+     angesehen-stand  { konto, am: { adresse: ms }, oben: { adresse: 1 }, weg: { adresse: 1 } }
+                      konto = wem die Liste gehört, oben = steht im Konto, weg = hier entfernt, im Konto noch nicht
+   Im Konto: Tabelle public.angesehen, je Idee eine Zeile mit Zeitpunkt.
+   Abgleich: Es gilt der neuere Zeitpunkt. Was nur hier steht, ist entweder noch nicht angekommen (geht ins Konto)
+   oder war schon oben und wurde auf einem anderen Gerät entfernt (fällt hier weg). Was ohne Konto angesehen wurde, kommt beim Anmelden dazu.
+   Gehört die Liste einem anderen Konto, wird sie ersetzt, nie vermischt. Ohne Konto bleibt alles nur im Browser. */
+(function () {
+  var C = window.KI_ANGESEHEN || {}, L = "angesehen", S = "angesehen-stand", MAX = 60;
+  var OK = /^\/ideen?\/[a-z0-9][a-z0-9-]{0,99}$/;
+  function lies(k, sonst) { try { return JSON.parse(localStorage.getItem(k)) || sonst; } catch (e) { return sonst; } }
+  function schreib(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ohne Speicher */ } }
+  function liste() { var l = lies(L, []); return Array.isArray(l) ? l.filter(function (a) { return typeof a === "string"; }) : []; }
+  function stand() {
+    var s = lies(S, {});
+    return { konto: s.konto || "", am: s.am || {}, oben: s.oben || {}, weg: s.weg || {} };
+  }
+  /* Angemeldet: { id, token }. token fehlt, solange auth.js eine abgelaufene Anmeldung noch erneuert. */
+  function wer() {
+    try {
+      var s = JSON.parse(localStorage.getItem("ki-sitzung")), t = s.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      var id = JSON.parse(atob(t)).sub;
+      return id ? { id: id, token: !s.expires_at || s.expires_at * 1000 > Date.now() + 5000 ? s.access_token : "" } : null;
+    } catch (e) { return null; }
+  }
+  function frage(w, art, pfad, body) {
+    return fetch(C.url + "/rest/v1/angesehen" + pfad, {
+      method: art, credentials: "omit", referrerPolicy: "no-referrer", keepalive: art !== "GET", cache: "no-store",
+      headers: { apikey: C.key, Authorization: "Bearer " + w.token, "Content-Type": "application/json", Accept: "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return art === "GET" ? r.json() : null; });
+  }
+  function hoch(w, zeilen) { return zeilen.length ? frage(w, "POST", "?on_conflict=user_id,idee", zeilen) : Promise.resolve(); }
+  function runter(w, pfade) { return pfade.length ? frage(w, "DELETE", "?idee=in.(" + pfade.map(function (p) { return '"' + p + '"'; }).join(",") + ")") : Promise.resolve(); }
+  function iso(ms) { return new Date(ms).toISOString(); }
+  /* Mit gültiger Anmeldung ausführen; eine abgelaufene erneuert auth.js beim Laden, darum bis dahin noch zweimal nachsehen. */
+  function mitKonto(fn, versuch) {
+    var w = wer();
+    if (!w || !C.url || !C.key || !window.fetch) return;
+    if (w.token) { fn(w).catch(function () { /* beim nächsten Abgleich */ }); return; }
+    if ((versuch || 0) < 2) setTimeout(function () { mitKonto(fn, (versuch || 0) + 1); }, 1500 * ((versuch || 0) + 1));
+  }
+
+  /* Angemeldet, aber die Liste hier stammt noch von einem anderen Konto. */
+  function fremd() { var w = wer(), k = stand().konto; return !!(w && k && k !== w.id); }
+
+  function merke(pfad) {
+    if (!OK.test(pfad)) return;
+    var jetzt = Date.now();
+    if (fremd()) { schreib(L, []); schreib(S, {}); }
+    var s = stand(), l = liste().filter(function (a) { return a !== pfad; });
+    l.push(pfad); l = l.slice(-MAX);
+    s.am[pfad] = jetzt; delete s.weg[pfad];
+    Object.keys(s.am).forEach(function (a) { if (l.indexOf(a) < 0) delete s.am[a]; });
+    Object.keys(s.oben).forEach(function (a) { if (l.indexOf(a) < 0) delete s.oben[a]; });
+    schreib(L, l); schreib(S, s);
+    mitKonto(function (w) {
+      return hoch(w, [{ idee: pfad, am: iso(jetzt) }]).then(function () { var s2 = stand(); if (s2.am[pfad]) { s2.oben[pfad] = 1; schreib(S, s2); } });
+    });
+  }
+
+  function abgleich() {
+    mitKonto(function (w) {
+      var s0 = stand(), eigen = s0.konto === w.id;
+      return (eigen ? runter(w, Object.keys(s0.weg).filter(function (a) { return OK.test(a); })) : Promise.resolve())
+        .then(function () { return frage(w, "GET", "?select=idee,am&order=am.desc&limit=" + MAX); })
+        .then(function (zeilen) {
+          var w2 = wer();
+          if (!w2 || w2.id !== w.id) return;
+          /* Der Stand jetzt, nicht der vor der Anfrage: Inzwischen kann hier etwas dazugekommen oder entfernt worden sein. */
+          var s = stand(), alle = {}, neu = [], jetzt = Date.now(), hier = !s.konto || s.konto === w.id;
+          zeilen.forEach(function (z) { if (OK.test(z.idee) && !(eigen && s.weg[z.idee] && !s0.weg[z.idee])) alle[z.idee] = Date.parse(z.am) || 0; });
+          if (hier) liste().forEach(function (a, i, l) {
+            if (!OK.test(a)) return;
+            /* Alte Einträge ohne Zeitpunkt: vor allem anderen, in ihrer Reihenfolge. */
+            var am = s.am[a] || Date.UTC(2026, 0, 1) + i * 1000;
+            if (a in alle ? am > alle[a] : !s.oben[a]) { alle[a] = am; neu.push({ idee: a, am: iso(am) }); }
+          });
+          var l2 = Object.keys(alle).sort(function (a, b) { return alle[a] - alle[b]; }).slice(-MAX), am2 = {}, oben = {}, weg = {};
+          l2.forEach(function (a) { am2[a] = alle[a]; oben[a] = 1; });
+          if (hier) Object.keys(s.weg).forEach(function (a) { if (!s0.weg[a]) weg[a] = 1; });
+          /* Erst ins Konto, dann als abgeglichen merken: Scheitert das Senden, bleibt der alte Stand und der nächste Abgleich holt es nach. */
+          return hoch(w, neu.filter(function (z) { return l2.indexOf(z.idee) > -1; })).then(function () {
+            var s3 = stand();
+            liste().forEach(function (a) { if (s3.am[a] > jetzt && l2.indexOf(a) < 0) l2.push(a); });
+            Object.keys(s3.am).forEach(function (a) { if (s3.am[a] > jetzt) am2[a] = s3.am[a]; });
+            schreib(L, l2); schreib(S, { konto: w.id, am: am2, oben: oben, weg: weg });
+            window.dispatchEvent(new CustomEvent("ki-angesehen"));
+          });
+        });
+    });
+  }
+
+  /* Entfernen in Mein Bereich. Liefert eine Funktion für „Rückgängig“. */
+  function weg(passt) {
+    var l = liste(), s = stand(), raus = l.filter(passt), am = {};
+    raus.forEach(function (a) { am[a] = s.am[a] || 1; delete s.am[a]; delete s.oben[a]; s.weg[a] = 1; });
+    schreib(L, l.filter(function (a) { return !passt(a); })); schreib(S, s);
+    mitKonto(function (w) {
+      return runter(w, raus.filter(function (a) { return OK.test(a) && stand().weg[a]; })).then(function () {
+        var s2 = stand(); raus.forEach(function (a) { delete s2.weg[a]; }); schreib(S, s2);
+      });
+    });
+    return function () {
+      var s2 = stand(), jetzt = liste();
+      raus.forEach(function (a) { delete s2.weg[a]; s2.am[a] = am[a]; if (jetzt.indexOf(a) < 0) jetzt.push(a); });
+      jetzt.sort(function (a, b) { return (s2.am[a] || 0) - (s2.am[b] || 0); });
+      schreib(L, jetzt); schreib(S, s2);
+      mitKonto(function (w) { return hoch(w, raus.filter(function (a) { return OK.test(a); }).map(function (a) { return { idee: a, am: iso(am[a]) }; }))
+        .then(function () { var s3 = stand(); raus.forEach(function (a) { if (s3.am[a]) s3.oben[a] = 1; }); schreib(S, s3); }); });
+    };
+  }
+
+  window.KIAngesehen = { liste: function () { return fremd() ? [] : liste(); }, abgleich: abgleich, weg: weg };
+  if (C.pfad) merke(C.pfad);
+})();
 </script><article class="rz" style="--k1:#a8c2d1;--k2:#5f8398;--k3:#274357" data-titel="Jobsuche und Bewerbungen automatisieren" data-adresse="https://die-ki-macherei.de/idee/jobsuche-und-bewerbungen-automatisieren" data-kennung="jobsuche-und-bewerbungen-automatisieren" data-name="Yannis K." data-db="https://fcjadwdzcuqgzddwrrzl.supabase.co|sb_publishable_CLIEw8HDRbsdMfMLOPCSvw_64EmxycT" data-astro-cid-xxsw3bbs><div class="oben" data-astro-cid-xxsw3bbs><section class="titel" data-astro-cid-xxsw3bbs><span class="tag kat" data-astro-cid-xxsw3bbs>Jobsuche</span><a class="btn bearb" href="/mein-bereich#eigene-ideen" data-bearbeiten hidden data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-xxsw3bbs><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" data-astro-cid-xxsw3bbs></path><path d="M13.5 6.5l4 4" data-astro-cid-xxsw3bbs></path></svg>Idee bearbeiten</a><h1 data-astro-cid-xxsw3bbs>Jobsuche und Bewerbungen automatisieren</h1><p class="unterzeile" data-astro-cid-xxsw3bbs>Passende Jobs finden lassen und Bewerbungen fast fertig auf dem Tisch haben.</p><div class="zeile" data-astro-cid-xxsw3bbs><button class="bewbtn" type="button" data-auf="bewerten" aria-haspopup="dialog" data-astro-cid-xxsw3bbs><span class="neu" aria-hidden="true" data-astro-cid-xxsw3bbs>Neu</span><span class="bw-kurz" aria-hidden="true" data-astro-cid-xxsw3bbs></span><span class="standtext" data-astro-cid-xxsw3bbs>Noch keine Bewertung</span></button><span class="trenn" aria-hidden="true" data-astro-cid-xxsw3bbs>·</span><button class="link" type="button" data-auf="kommentare" data-kommlink data-astro-cid-xxsw3bbs>Kommentare</button></div></section><section class="blatt" aria-label="Die Geschichte" data-astro-cid-xxsw3bbs><div class="per" data-astro-cid-xxsw3bbs><i aria-hidden="true" data-ersteller-initiale data-astro-cid-xxsw3bbs>Y</i><span data-astro-cid-xxsw3bbs>von <b data-ersteller data-astro-cid-xxsw3bbs>Yannis K.</b></span></div><p class="anf" data-astro-cid-xxsw3bbs>„Ich muss mir nur noch die besten Optionen anschauen, bewerten und freigeben.“</p><div class="gtext" id="gtext" data-astro-cid-xxsw3bbs><p data-astro-cid-xxsw3bbs>Ich habe meine Jobsuche automatisiert. Einmal pro Woche sucht die KI passende Stellen – nicht nur auf Jobportalen, sondern auch direkt auf den Karriereseiten der Unternehmen. Dabei kennt sie meinen Lebenslauf und weiß, welche Fähigkeiten und Interessen ich mitbringe.</p><p data-astro-cid-xxsw3bbs>Zu jeder interessanten Stelle bekomme ich ein Briefing mit Unternehmensinfos, Gehaltseinschätzung und einer Einschätzung, warum ich passe und wo vielleicht noch Lücken sind. Das Anschreiben wird gleich mit vorbereitet.</p><p data-astro-cid-xxsw3bbs>Wenn ich mich bewerben möchte, bereitet die KI auch die Mail, Anhänge oder Online-Formulare vor. Ich muss nur noch prüfen, gegebenenfalls anpassen und selbst auf Absenden klicken. Das spart mir extrem viel Zeit.</p></div><button class="link gmehr" type="button" id="gmehr" aria-expanded="false" aria-controls="gtext" hidden data-astro-cid-xxsw3bbs>Ganze Geschichte lesen<svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-xxsw3bbs><path d="M6 9l6 6 6-6" data-astro-cid-xxsw3bbs></path></svg></button><p class="allg2" data-astro-cid-xxsw3bbs>Gib der KI einmal deine persönlichen Voraussetzungen, Ziele und Unterlagen und lass sie regelmäßig passende Möglichkeiten recherchieren, vorbewerten und konkrete nächste Schritte vorbereiten. Das funktioniert nicht nur bei der Jobsuche, sondern überall dort, wo du regelmäßig Angebote oder Möglichkeiten vergleichen und Entscheidungen treffen musst.</p></section><div class="buehne" data-astro-cid-xxsw3bbs><div class="bflaeche" data-astro-cid-xxsw3bbs><div class="reihe" tabindex="0" aria-label="Bild zur Idee" data-astro-cid-xxsw3bbs><div class="bild" data-astro-cid-xxsw3bbs><img src="/_astro/jobsuche-und-bewerbungen-automatisieren-blau2.CLWv761Z_1G1giX.webp" srcset="/_astro/jobsuche-und-bewerbungen-automatisieren-blau2.CLWv761Z_Zo5Kzu.webp 480w, /_astro/jobsuche-und-bewerbungen-automatisieren-blau2.CLWv761Z_1gDPOd.webp 800w, /_astro/jobsuche-und-bewerbungen-automatisieren-blau2.CLWv761Z_1AyUhp.webp 1200w, /_astro/jobsuche-und-bewerbungen-automatisieren-blau2.CLWv761Z_2ohUgY.webp 1600w" alt sizes="(min-width: 900px) 760px, 100vw" loading="eager" fetchpriority="high" data-astro-cid-xxsw3bbs="true" decoding="async" width="2400" height="1610"></div></div></div></div><div class="aktion" data-astro-cid-xxsw3bbs><button class="btn" type="button" data-merk data-herz="i-jobsuche-und-bewerbu-rkryd0" data-titel="Jobsuche und Bewerbungen automatisieren" aria-pressed="false" data-astro-cid-xxsw3bbs><svg class="i hz" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-xxsw3bbs><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-astro-cid-xxsw3bbs>Idee speichern</span></button><button class="btn" type="button" data-teil data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-xxsw3bbs><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Teilen</button></div><div class="eck" data-astro-cid-xxsw3bbs><div data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-xxsw3bbs><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b data-astro-cid-xxsw3bbs>ca. 30 Min</b><span data-astro-cid-xxsw3bbs>Dauer</span></div><div data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-xxsw3bbs><path d="M5 19v-4M12 19V9M19 19V5"/></svg><b data-astro-cid-xxsw3bbs>Normal</b><span data-astro-cid-xxsw3bbs>Schwierigkeit</span></div><div data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-xxsw3bbs><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg><b data-astro-cid-xxsw3bbs>08.12.2026</b><span data-astro-cid-xxsw3bbs>Erstellt am</span></div><div class="erst" data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-xxsw3bbs><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></svg><b data-ersteller data-astro-cid-xxsw3bbs>Yannis K.</b><span data-astro-cid-xxsw3bbs>Erstellt von</span></div></div></div><div class="unten" data-astro-cid-xxsw3bbs><section data-astro-cid-xxsw3bbs><h2 data-astro-cid-xxsw3bbs>Zutaten</h2><ul class="zut" data-astro-cid-xxsw3bbs><li data-grund="geraet" data-astro-cid-xxsw3bbs><span class="praeg" aria-hidden="true" data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" data-astro-cid-xxsw3bbs><rect x="5.500" y="6" width="13" height="9" rx="1.500"/><path d="M3.500 18.500h17"/></svg></span><span data-astro-cid-xxsw3bbs><b data-astro-cid-xxsw3bbs>Computer</b><small data-astro-cid-xxsw3bbs>Gerät</small></span><span data-astro-cid-xxsw3bbs></span></li><li data-grund="app" data-astro-cid-xxsw3bbs><span class="praeg" aria-hidden="true" data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" data-astro-cid-xxsw3bbs><path fill="currentColor" stroke="none" transform="translate(2 2) scale(.8333)" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><span data-astro-cid-xxsw3bbs><b data-astro-cid-xxsw3bbs>ChatGPT</b><small data-astro-cid-xxsw3bbs>KI-Anbieter</small></span><span data-astro-cid-xxsw3bbs></span></li><li data-grund="bereich" data-astro-cid-xxsw3bbs><span class="praeg" aria-hidden="true" data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" data-astro-cid-xxsw3bbs><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><svg class="i" viewBox="0 0 24 24" data-astro-cid-xxsw3bbs><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.500 6l1.500 1.500 2.500-2.500M3.500 12l1.500 1.500 2.500-2.500M3.500 18l1.500 1.500 2.500-2.500"/></svg></span><span data-astro-cid-xxsw3bbs><b data-astro-cid-xxsw3bbs><span class="gm gm-agent" data-astro-cid-xxsw3bbs>Codex</span> / Work</b><small data-astro-cid-xxsw3bbs>Bereich</small></span><span data-astro-cid-xxsw3bbs></span></li><li data-grund="abo" data-astro-cid-xxsw3bbs><span class="praeg" aria-hidden="true" data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" data-astro-cid-xxsw3bbs><rect x="3.500" y="6" width="17" height="12" rx="2"/><path d="M3.500 10h17M7 14.500h4"/></svg></span><span data-astro-cid-xxsw3bbs><b data-astro-cid-xxsw3bbs>ChatGPT Plus</b><small data-astro-cid-xxsw3bbs>Abo-Modell</small></span><span class="tag abo" data-astro-cid-xxsw3bbs>Abo</span></li><li data-astro-cid-xxsw3bbs><span class="praeg" aria-hidden="true" data-astro-cid-xxsw3bbs><svg class="i" viewBox="0 0 24 24" data-astro-cid-xxsw3bbs><circle cx="12" cy="12" r="7.500"/><path d="M9 12.300l2 2 4-4.300"/></svg></span><span data-astro-cid-xxsw3bbs><b data-astro-cid-xxsw3bbs>Bewerbungsunterlagen</b><small data-astro-cid-xxsw3bbs>Sonstiges</small></span><span data-astro-cid-xxsw3bbs></span></li></ul></section><section data-astro-cid-xxsw3bbs><h2 data-astro-cid-xxsw3bbs>Anleitung</h2><ol class="schritte" data-astro-cid-xxsw3bbs><li data-astro-cid-xxsw3bbs><span class="nr" aria-hidden="true" data-astro-cid-xxsw3bbs>1</span><div data-astro-cid-xxsw3bbs><b class="kt" data-astro-cid-xxsw3bbs>Codex öffnen</b><p class="mitkt" data-astro-cid-xxsw3bbs>Starte die ChatGPT-Desktop-App auf deinem Mac und öffne ein neues Gespräch in <span class="ki ki-agent" title="KI arbeitet selbst" data-astro-cid-3whiefak><span data-astro-cid-3whiefak>Codex</span><span class="nurleser" data-astro-cid-3whiefak> (KI arbeitet selbst)</span></span>.</p></div></li><script type="module">matchMedia("(pointer: coarse)").matches&&document.documentElement.classList.add("touch");document.querySelectorAll(".start").forEach(a=>{const i=a.querySelector("pre"),s='<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>',n=a.querySelector(".live");a.querySelectorAll(".kopie").forEach(e=>e.addEventListener("click",async()=>{if(e.classList.contains("fertig"))return;const o=e.innerHTML,c=(t,r)=>{e.classList.add("fertig"),r&&e.classList.add("geklappt"),e.innerHTML=(r?s:"")+(e.classList.contains("ikop")?"":`<span>${t}</span>`),e.setAttribute("aria-disabled","true"),n.textContent=t,setTimeout(()=>{e.classList.remove("fertig","geklappt"),e.innerHTML=o,e.removeAttribute("aria-disabled"),n.textContent=""},3e3)};try{await navigator.clipboard.writeText(i.textContent??""),c("Prompt kopiert",!0)}catch{a.querySelector("details.pa").open=!0;const t=document.createRange();t.selectNodeContents(i);const r=getSelection();r.removeAllRanges(),r.addRange(t),c("Markiert, jetzt kopieren",!1)}}))});</script><li class="startli" data-astro-cid-xxsw3bbs><details class="start" data-start="schritt" data-astro-cid-6jmfuzxr> <summary data-astro-cid-6jmfuzxr> <span class="stern" aria-hidden="true" data-astro-cid-6jmfuzxr><svg viewBox="0 0 24 24" data-astro-cid-6jmfuzxr><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" data-astro-cid-6jmfuzxr></path><path d="M19 3v3M17.5 4.5h3" data-astro-cid-6jmfuzxr></path></svg></span> <span class="ti" data-astro-cid-6jmfuzxr>Fertigen Prompt nutzen</span> <svg class="pf" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-6jmfuzxr><path d="M6 9l6 6 6-6" data-astro-cid-6jmfuzxr></path></svg> </summary> <div class="in" data-astro-cid-6jmfuzxr>   <div class="k nurpc" data-astro-cid-6jmfuzxr> <a class="b dunkel" href="codex://new?prompt=Ich%20m%C3%B6chte%20eine%20Idee%20von%20der%20KI-Macherei%20bei%20mir%20umsetzen.%20Setz%20sie%20mit%20mir%20um%2C%20direkt%20hier.%0A%0ADie%20Grundidee%3A%0APassende%20Jobs%20finden%20lassen%20und%20Bewerbungen%20fast%20fertig%20auf%20dem%20Tisch%20haben.%0AGib%20der%20KI%20einmal%20deine%20pers%C3%B6nlichen%20Voraussetzungen%2C%20Ziele%20und%20Unterlagen%20und%20lass%20sie%20regelm%C3%A4%C3%9Fig%20passende%20M%C3%B6glichkeiten%20recherchieren%2C%20vorbewerten%20und%20konkrete%20n%C3%A4chste%20Schritte%20vorbereiten.%20Das%20funktioniert%20nicht%20nur%20bei%20der%20Jobsuche%2C%20sondern%20%C3%BCberall%20dort%2C%20wo%20du%20regelm%C3%A4%C3%9Fig%20Angebote%20oder%20M%C3%B6glichkeiten%20vergleichen%20und%20Entscheidungen%20treffen%20musst.%0A%0ASo%20gehst%20du%20vor%3A%0A-%20Frag%20mich%20zuerst%20kurz%2C%20wie%20es%20bei%20mir%20aussehen%20soll%3A%20worum%20es%20bei%20mir%20geht%20und%20was%20mir%20wichtig%20ist.%20H%C3%B6chstens%20drei%20Fragen.%0A-%20Sag%20mir%20dann%20in%20zwei%2C%20drei%20S%C3%A4tzen%2C%20was%20du%20vorhast%2C%20und%20leg%20los%2C%20sobald%20ich%20Ja%20sage.%0A-%20L%C3%B6sch%20oder%20%C3%BCberschreib%20nichts%20ohne%20meine%20Zustimmung%2C%20und%20frag%20nach%2C%20wenn%20etwas%20unklar%20ist.%0A-%20Antworte%20kurz%20und%20per%20du." data-astro-cid-6jmfuzxr>In Codex öffnen</a> <button class="tk kopie" type="button" data-astro-cid-6jmfuzxr><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-6jmfuzxr><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-astro-cid-6jmfuzxr>Prompt kopieren</span></button> </div> <div class="k nurhandy" data-astro-cid-6jmfuzxr><button class="b dunkel kopie" type="button" data-astro-cid-6jmfuzxr><span data-astro-cid-6jmfuzxr>Prompt kopieren</span></button></div> <p class="h" data-astro-cid-6jmfuzxr><span class="nurpc" data-astro-cid-6jmfuzxr>Öffnet die App mit dem Prompt, abschicken musst du selbst.</span><span class="nurhandy" data-astro-cid-6jmfuzxr>Läuft nur am Computer.</span></p>    <span class="live" aria-live="polite" data-astro-cid-6jmfuzxr></span> <details class="pa" data-astro-cid-6jmfuzxr><summary data-astro-cid-6jmfuzxr>Prompt ansehen</summary><div class="pk" data-astro-cid-6jmfuzxr><pre data-astro-cid-6jmfuzxr>Ich möchte eine Idee von der KI-Macherei bei mir umsetzen. Setz sie mit mir um, direkt hier.
 
 Die Grundidee:

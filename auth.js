@@ -1192,7 +1192,8 @@
     });
   }
   function herunterladen() {
-    Promise.all([userHolen(), sHolen()]).then(function (ab) {
+    var angesehen = mitSitzung('GET', '/rest/v1/angesehen?select=idee,am&order=am.desc').then(function (r) { return r.ok && Array.isArray(r.json) ? r.json : []; });
+    Promise.all([userHolen(), sHolen(), angesehen]).then(function (ab) {
       var u = ab[0], sl = ab[1], s = sitzung();
       if (!u || !sl) { status(satz(letzteOhneNetz ? 'meldungen.netz' : 'meldungen.stoerung', null, '')); return; }
       var h = alsKarte((u.user_metadata || {}).herzen);
@@ -1201,6 +1202,7 @@
         vorname: vornameVon(u),
         gemerkte_ideen: Object.keys(h).map(function (id) { return { id: id, titel: TITEL[id] || h[id].titel || id, gemerkt_am: h[id].am ? new Date(h[id].am).toISOString() : null }; }),
         sammlungen: sl.map(function (x) { return { name: x.name, emoji: x.emoji, ideen: x.items, angelegt_am: x.am ? new Date(x.am).toISOString() : null }; }),
+        zuletzt_angesehen: ab[2].map(function (x) { return { idee: x.idee, angesehen_am: x.am }; }),
         angemeldet_seit: u.created_at || null,
         erstellt_am: new Date().toISOString()
       };
