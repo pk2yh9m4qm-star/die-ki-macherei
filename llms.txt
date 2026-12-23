@@ -20,6 +20,7 @@ So ist eine Idee aufgebaut:
 - [Jobsuche und Bewerbungen automatisieren](https://die-ki-macherei.de/idee/jobsuche-und-bewerbungen-automatisieren): Passende Jobs finden lassen und Bewerbungen fast fertig auf dem Tisch haben. (von Yannis K.)
 - [Kellerchaos mit KI loswerden](https://die-ki-macherei.de/idee/keller-entrumpeln-mit-ki): Aus einem jahrelangen Aufgabenberg wird ein konkreter Plan zum Verkaufen, Spenden und Entsorgen. (von T_Claudii)
 - [Eigene Lernposter mit KI gestalten](https://die-ki-macherei.de/idee/lernposter-mit-ki-erstellen): Verwandle neues Wissen in schöne Lernposter, die dich im Alltag immer wieder ans Gelernte erinnern. (von Malin)
+- [Smart Home wie bei Sims steuern](https://die-ki-macherei.de/idee/smart-home-3d-app): Bau dir eine eigene 3D-App, mit der alle im Haushalt sämtliche Smart-Home-Geräte an einem Ort steuern können. (von Yannis K.)
 - [Ein offizielles Schreiben verstehen](https://die-ki-macherei.de/idee/unverstaendliche-schreiben-verstehen): Verstehe, was ein offizielles Schreiben für dich bedeutet und was du als Nächstes tun musst. (von Yannis K.)
 - [Verträge mit KI durchleuchten](https://die-ki-macherei.de/idee/vertraege-mit-ki-pruefen): Verträge besser verstehen, Nachteile erkennen und bei Verhandlungen auf Augenhöhe sein. (von Patrick)
 
