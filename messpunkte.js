@@ -6,6 +6,7 @@
  * speichert nichts im Browser und schickt selbst nichts: Ohne messung.js passiert gar nichts.
  *
  *   start_klick        Link zu ChatGPT, Claude oder Gemini (Start-Knopf), Anbieter aus der Linkadresse
+ *   idee_ausprobiert   Start-Bereich der neuen Ideenseiten (/idee/…): KI oder App geöffnet, Prompt kopiert
  *   prompt_kopiert     „Auftrag als Text kopieren“ ([data-kopieren])
  *   gemerkt            Herz, nur beim Merken (aria-pressed vorher nicht „true“), nicht beim Entfernen
  *   anmeldung_begonnen Anmelde-Formular abgeschickt (einstieg mail) oder „Weiter mit Google“ (einstieg google)
@@ -55,10 +56,21 @@
     return '';
   }
 
+  /** Neue Ideenseiten: Adresse der Idee aus /idee/<adresse>. */
+  function ideeDerSeite() { var m = /^\/idee\/([^\/.]+)/.exec(location.pathname); return m ? m[1] : ''; }
+  /** Start-Bereich der Ideenseite (Start.astro). Kopieren zählt nicht noch einmal, solange „Prompt kopiert“ dasteht. */
+  function ausprobiert(el, a) {
+    var kopie = el.closest('.kopie');
+    if (kopie) { if (!kopie.classList.contains('fertig')) senden('idee_ausprobiert', { fall: ideeDerSeite(), weg: 'kopiert' }); return; }
+    if (a) senden('idee_ausprobiert', { fall: ideeDerSeite(), anbieter: /^codex:/.test(a.href) ? 'codex' : anbieter(a.href), weg: 'geoeffnet' });
+  }
+
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentElement;
     if (!el || !el.closest) return;
     var a = el.closest('a[href]');
+    if (el.closest('details.start') && ideeDerSeite()) { ausprobiert(el, a); return; }
+    if (el.closest('#ein-wurzel')) return;   // Idee teilen: meldet der Editor selbst (teilen_begonnen, entwurf_eingefuegt)
     var ki = a ? anbieter(a.href) : '';
     if (ki && a.closest('.r240-hw')) { senden('start_anmelden', { fall: fallVon(a), anbieter: ki }); return; }
     if (ki && e.defaultPrevented) { var wahl = ''; try { wahl = localStorage.getItem('ki-wahl') || ''; } catch (f) {} senden('start_kopiert', { fall: fallVon(a), anbieter: wahl || ki }); return; }

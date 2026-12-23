@@ -24,7 +24,7 @@
  * 4. Keller-Film: film_start bzw. film_nochmal, film_sekunde {sekunde: 3, 6 … 30} nach tatsächlich abgespielter Zeit,
  *    film_ende; je {fassung: computer|handy-hoch|handy-quer|ruhig}.
  * 5. Use Cases: start_knopf {anbieter, weg} beim Tippen auf einen Start-Knopf, start_hilfe wenn danach das Hilfefenster
- *    kommt, start_klick (messpunkte.js) wenn die KI wirklich aufgeht, weiterer_fall {anzahl} ab dem zweiten Fall.
+ *    kommt, start_klick (messpunkte.js) wenn die KI wirklich aufgeht.
  * 6. Rückmeldung: rueckmeldung_geoeffnet und rueckmeldung_abgeschickt {abfrage, antwort: klappt-nicht|wunsch|idee} am
  *    Rückmeldefenster (R187). Rückkehrkarte nach dem Chat (R64): umfrage_antwort {abfrage: rm-entwuerfe|rm-leicht|rm-empfehlen,
  *    antwort} je angetippter Antwort, umfrage_text {abfrage: rm-text}, wenn ein Freitext abgeschickt wird. Freitexte selbst
@@ -51,6 +51,10 @@
  * 12. Bot-Filter nachgeschärft (18.11.2026), eingebaut durch Designvorschauen/version25_bot_filter.py: „Mensch“ nur bei echter
  *    Eingabe (isTrusted), nicht mehr bei bloßem Scrollen, und nur mit Bezug nach Europa (Sprache Deutsch oder
  *    Zeitzone Europa). Automatische Browser an ihrer Kennung erkannt (wie webdriver: keine Zählung).
+ * 13. Neue Ideenseiten (22.12.2026, Yannis „alles so, wie du es empfiehlst“): idee_ausprobiert {fall, anbieter, weg:
+ *    geoeffnet|kopiert} im Start-Bereich von /idee/… (messpunkte.js), teilen_begonnen {weg: chatgpt|claude|kopiert} und
+ *    entwurf_eingefuegt {antwort: erkannt|nicht-erkannt} beim Teilen einer Idee (editor.js), dazu geteilt {weg: whatsapp|mail}.
+ *    Entfallen: weiterer_fall und sein Speicher „ki-gestartet“.
  */
 (function (fenster) {
   'use strict';
@@ -65,7 +69,7 @@
     .concat(ZAHLEN);
   var GEHEIM = /^(access_token|refresh_token|provider_token|provider_refresh_token|code|token|token_hash|error_description)$/i;
   var AUS = 'umami.disabled', ALT_AUS = 'kiosk-zaehlung-aus', SITZUNG = 'ki-sitzung';
-  var HERKUNFT = 'ki-herkunft', ERSTKONTAKT = 'ki-erstkontakt', GESTARTET = 'ki-gestartet';
+  var HERKUNFT = 'ki-herkunft', ERSTKONTAKT = 'ki-erstkontakt';
   var PARAM = 'von';
   var KI = [[/(^|\.)chatgpt\.com$/, 'chatgpt'], [/(^|\.)claude\.ai$/, 'claude'], [/(^|\.)gemini\.google\.com$/, 'gemini']];
   var ANMELDE_HOSTS = /(^|\.)supabase\.co$|^accounts\.google\.|^accounts\.youtube\.|(^|\.)googleusercontent\.com$/;
@@ -76,7 +80,7 @@
   // Ohne dauerhaften Speicher (privates Fenster mancher Browser) kein Weitergabe-Code und kein Erstkontakt: der Code wäre
   // auf der nächsten Seite ein anderer, der Erstkontakt käme bei jedem Aufruf neu.
   var dauerhaft = false;
-  try { speicher.setItem('ki-probe', '1'); speicher.removeItem('ki-probe'); dauerhaft = true; } catch (f) { /* bleibt false */ }
+  try { speicher.setItem('ki-probe', '1'); speicher.removeItem('ki-probe'); speicher.removeItem('ki-gestartet'); dauerhaft = true; } catch (f) { /* bleibt false */ }   // ki-gestartet: entfallen 22.12.2026
   function lies(k, s) { try { s = s || speicher; return s ? s.getItem(k) : null; } catch (f) { return null; } }
   function schreib(k, v, s) { try { s = s || speicher; if (s) s.setItem(k, v); } catch (f) { /* voll oder gesperrt */ } }
   function liesJson(k, s) { try { return JSON.parse(lies(k, s) || 'null'); } catch (f) { return null; } }
@@ -324,7 +328,9 @@
     "start_klick": "KI geöffnet (Start-Knopf oder KI-Link)",
     "start_kopiert": "Use Case: Anleitung kopiert (andere KI)",
     "prompt_kopiert": "Use Case: Anleitung als Text kopiert", "gemerkt": "Use Case: gemerkt (Herz)",
-    "weiterer_fall": "Use Case: weiteren Use Case gestartet", "frage_geschickt": "Mein Bereich: Frage geschickt",
+    "idee_ausprobiert": "Ideenseite: Idee ausprobiert",
+    "teilen_begonnen": "Idee teilen: eigene Idee angefangen", "entwurf_eingefuegt": "Idee teilen: Entwurf eingefügt",
+    "frage_geschickt": "Mein Bereich: Frage geschickt",
     "film_start": "Keller-Film: gestartet", "film_nochmal": "Keller-Film: nochmal gestartet",
     "film_sekunde": "Keller-Film: gesehen bis Sekunde", "film_ende": "Keller-Film: zu Ende gesehen",
     "anmeldung_geoeffnet": "Anmeldung: Fenster geöffnet",
@@ -343,10 +349,11 @@
   var SCHLUESSEL = {
     'film_start:start': 'Wie gestartet',
     fall: 'Use Case', anbieter: 'KI', einstieg: 'Anmeldeweg', grund: 'Grund', fassung: 'Film-Fassung', sekunde: 'Sekunde',
-    prozent: 'Prozent', anzahl: 'Anzahl Use Cases', herkunft: 'Herkunft', zweig: 'Link-Kennung', generation: 'Weitergabe-Stufe',
+    prozent: 'Prozent', herkunft: 'Herkunft', zweig: 'Link-Kennung', generation: 'Weitergabe-Stufe',
     mensch: 'Mensch', abfrage: 'Frage', antwort: 'Antwort', ort: 'Geöffnet über', weg: 'Wo getippt',
     'kurs_starten:stufe': 'Banner-Stufe', 'kurs_will_ich_haben:stufe': 'Banner-Stufe',
     'geteilt:weg': 'Wie geteilt',
+    'idee_ausprobiert:fall': 'Idee', 'idee_ausprobiert:weg': 'Wie', 'teilen_begonnen:weg': 'Wie', 'entwurf_eingefuegt:antwort': 'Entwurf erkannt',
     'abfrage_beantwortet:abfrage': 'Antwort',
     'rueckmeldung_geoeffnet:abfrage': 'Geöffnet über',
     'rueckmeldung_abgeschickt:abfrage': 'Geöffnet über',
@@ -416,7 +423,7 @@
       "k10": "Idee: Pflegebegutachtung vorbereiten", "i11": "Idee: Medikamente der Eltern ordnen"
     },
     anbieter: { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', perplexity: 'Perplexity',
-      mistral: 'Mistral Le Chat', meta: 'Meta AI', deepseek: 'DeepSeek', andere: 'andere KI' },
+      mistral: 'Mistral Le Chat', meta: 'Meta AI', deepseek: 'DeepSeek', codex: 'Codex', andere: 'andere KI' },
     einstieg: { mail: 'E-Mail (Konto anlegen oder Mail-Link)', google: 'Google', passwort: 'Einloggen mit Passwort' },
     grund: { 'schon-vorhanden': 'Konto gibt es schon', 'passwort-schwach': 'Passwort zu schwach', netz: 'keine Internetverbindung',
       'falsches-passwort': 'falsches Passwort', 'nicht-bestaetigt': 'Mail noch nicht bestätigt', 'zu-viele': 'zu viele Versuche',
@@ -428,7 +435,11 @@
     'film_start:start': { 'von-selbst': 'von selbst (Autostart)', klick: 'per Klick' },
     mensch: { ja: 'ja' },
     weg: { knopf: 'Start-Knopf auf der Seite', leiste: 'Leiste unten', rueckkehr: 'Karte nach der Rückkehr', browser: '„Im Browser öffnen“' },
-    'geteilt:weg': { menue: 'Teilen-Menü', kopiert: 'Link kopiert' },
+    'geteilt:weg': { menue: 'Teilen-Menü', kopiert: 'Link kopiert', whatsapp: 'WhatsApp', mail: 'E-Mail' },
+    'idee_ausprobiert:fall': {},   // bleibt die Adresse, darüber ordnet die Zentrale sie den Ideen zu
+    'idee_ausprobiert:weg': { geoeffnet: 'KI geöffnet', kopiert: 'Prompt kopiert' },
+    'teilen_begonnen:weg': { chatgpt: 'ChatGPT geöffnet', claude: 'Claude geöffnet', kopiert: 'Prompt kopiert' },
+    'entwurf_eingefuegt:antwort': { erkannt: 'Ja', 'nicht-erkannt': 'Nein' },
     ort: { kopf: 'Kopfzeile (Mein Bereich)', knopf: 'Menü „Anmelden“', 'mein-bereich': 'Knopf „Anmelden“ in Mein Bereich',
       seite: 'von der Seite aus (z. B. Merken)' },
     'abfrage_beantwortet:abfrage': { 'rueckkehr-laeuft': 'Ja, hat alles geklappt', 'rueckkehr-leer': 'Problem: Eingabefeld leer',
@@ -523,27 +534,8 @@
     warteschlange.push([name, daten]);
     if (warteschlange.length > 60) warteschlange.shift();
     if (name === 'konto_bestaetigt' || name === 'angemeldet') wartetAufAnmeldung = false;   // erst das Ereignis, dann die Kennung
-    if (name === 'start_klick') weitererFall(daten.fall || fallDerSeite());
     ausliefern();
     return true;
-  }
-
-  function fallDerSeite() {
-    return kennung((ort.pathname || '').replace(/^\/|\.html$|\/$/g, '')) || 'startseite';
-  }
-
-  /** weiterer_fall {anzahl}: ab dem zweiten verschiedenen gestarteten Fall in diesem Browser. */
-  function weitererFall(fall) {
-    if (!fall) return;
-    var liste = liesJson(GESTARTET);
-    if (!Array.isArray(liste)) liste = [];
-    if (liste.indexOf(fall) !== -1) return;
-    liste.push(fall);
-    schreib(GESTARTET, JSON.stringify(liste.slice(-40)));
-    if (liste.length < 2) return;
-    var daten = { fall: fall, anzahl: liste.length };
-    warteschlange.push(['weiterer_fall', daten]);
-    if (test) fenster.__messungTest.push({ art: 'ereignis', name: 'weiterer_fall', daten: daten });
   }
 
   // ---------- Mensch und Erstkontakt: bei der ersten echten Bedienung ----------
@@ -598,7 +590,7 @@
     return istEigen(hostVon(text.trim()));
   }
   function fallVonLink(text) {
-    try { return kennung(new URL(text).pathname.replace(/^\/|\.html$|\/$/g, '')) || 'startseite'; } catch (f) { return ''; }
+    try { return kennung(new URL(text).pathname.replace(/^\/(idee\/)?|\.html$|\/$/g, '')) || 'startseite'; } catch (f) { return ''; }
   }
   function teilenUmhuellen() {
     try {

@@ -3670,7 +3670,10 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
   /* Am Computer ist das Feld gleich bereit für ⌘V; am Handy nicht, sonst springt die Tastatur auf. */
   var MAUS = matchMedia("(hover: hover) and (pointer: fine)").matches;
   function feldBereit() { if (MAUS) try { $("#ein").focus({ preventScroll: true }); } catch (e) {} }
-  function gestartet() {
+  /* Messung (messung.js, Yannis 22.12.2026): nur dass und wie, nie der Inhalt. */
+  function messen(name, angaben) { try { if (window.Messung) window.Messung.senden(name, angaben); } catch (e) { /* Nebensache */ } }
+  function gestartet(weg_) {
+    messen("teilen_begonnen", { weg: weg_ });
     var neu = stufe < 1; stufe = 1; unterwegs(true); weg(); feldBereit();
     /* Zurück wie im Browser (Yannis 10.12.2026): Der Schritt bekommt einen eigenen Eintrag im Verlauf, die Zurück-Taste des Browsers führt zur Karte. */
     if (neu && !(history.state && history.state.kiSchritt)) try { history.pushState({ kiSchritt: 1 }, ""); } catch (e) {}
@@ -4316,8 +4319,15 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     }
   })();
   var feldEin = $("#ein");
-  feldEin.addEventListener("paste", function () { setTimeout(function () { nimm(feldEin.value); }, 0); });
-  feldEin.addEventListener("change", function () { nimm(feldEin.value); });
+  /* „change“ kommt nach einem misslungenen Einfügen noch einmal mit demselben Text: Gezählt wird jeder Text nur einmal. */
+  var gezaehlt = "";
+  function eingefuegt() {
+    var t = feldEin.value, ok = nimm(t);
+    if (!t.trim() || t === gezaehlt) return;
+    gezaehlt = t; messen("entwurf_eingefuegt", { antwort: ok || $("#meld").hidden ? "erkannt" : "nicht-erkannt" });
+  }
+  feldEin.addEventListener("paste", function () { setTimeout(eingefuegt, 0); });
+  feldEin.addEventListener("change", eingefuegt);
   /* Kein Einfügen-Button mehr (Yannis 10.12.2026): Safari fragt beim Lesen der Zwischenablage immer mit „Einsetzen“ nach.
      Stattdessen sagt das Feld, wie es geht: am Computer mit der Tastenkombination, am Handy mit langem Tippen. */
   var KUERZEL = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘V" : "Strg+V", BL = $("#ein-wurzel").classList.contains("bl");
