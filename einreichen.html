@@ -276,6 +276,13 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
         : (n === 1 ? wer + " hat unter " + t + " geantwortet" : n + " neue Antworten unter " + t),
       unter: e.zitat ? "„" + kurz(e.zitat, 70) + "“" : "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") + "#kommentare" };
   }
+  /* Nur Admins (Yannis 23.12.2026): alle neuen Bewertungen der Seite, je Idee ein Eintrag (statt Admin-Mails). */
+  function aktBewertung(e) {
+    var n = e.anzahl || 1, t = "„" + (e.titel || e.rezept || "eine Idee") + "“", s = e.sterne || 0;
+    return { k: "alle_bewertungen:" + e.rezept, art: "alle_bewertungen", d: e.am, n: n, zitat: "",
+      text: n === 1 ? (e.wer || "Jemand") + " hat " + t + " mit " + s + " " + (s === 1 ? "Stern" : "Sternen") + " bewertet" : n + " neue Bewertungen für " + t,
+      unter: "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") };
+  }
   /* Alle Einträge der letzten 30 Tage, ohne entfernte, neueste zuerst. */
   G.eintraege = function () {
     if (!daten) return [];
@@ -304,11 +311,12 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
       /* Antworten auf eigene Kommentare (kommentar-antworten.sql). Fehlt die Funktion noch, bleibt die Liste ohne sie. */
       anfrage(s, "POST", "/rest/v1/rpc/meine_antworten", { seit: seit }).catch(function () { return []; }),
       /* Aktivität der ganzen Seite, liefert nur Admins etwas (admin-aktivitaet.sql). */
-      anfrage(s, "POST", "/rest/v1/rpc/admin_aktivitaet", { seit: seit }).catch(function () { return []; })
+      anfrage(s, "POST", "/rest/v1/rpc/admin_aktivitaet", { seit: seit }).catch(function () { return []; }),
+      anfrage(s, "POST", "/rest/v1/rpc/admin_bewertungen", { seit: seit }).catch(function () { return []; })
     ]).then(function (r) {
       var titel = {}, meta = (r[2] && r[2].user_metadata) || {}, l = lokal(s.uid);
       (r[1] || []).forEach(function (x) { titel[x.id] = x; });
-      daten = { uid: s.uid, alle: (r[0] || []).map(function (e) { return eintrag(e, titel); }).concat((r[3] || []).map(antwort)).concat((r[4] || []).map(aktivitaet)),
+      daten = { uid: s.uid, alle: (r[0] || []).map(function (e) { return eintrag(e, titel); }).concat((r[3] || []).map(antwort)).concat((r[4] || []).map(aktivitaet)).concat((r[5] || []).map(aktBewertung)),
         gelesen: mischen(l.gelesen, meta.neuigkeiten_gelesen), weg: mischen(mischen(l.weg, meta.neuigkeiten_weg), {}) };
       laeuft = null; melden();
     }, function () { laeuft = null; });
@@ -341,7 +349,7 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
     kommentare: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/>',
     antworten: '<path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>'
   };
-  ZEICHEN.alle_kommentare = ZEICHEN.kommentare; ZEICHEN.alle_antworten = ZEICHEN.antworten;
+  ZEICHEN.alle_kommentare = ZEICHEN.kommentare; ZEICHEN.alle_antworten = ZEICHEN.antworten; ZEICHEN.alle_bewertungen = ZEICHEN.bewertungen;
   G.zeichen = function (art) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ZEICHEN[art] || ZEICHEN.online) + "</svg>"; };
   G.zeile = function (e, klasse) {
     return '<li class="' + klasse + (e.gelesen ? "" : " ist-neu") + '"><a href="' + esc(e.ziel) + '" data-glocke-lesen="' + esc(e.k) + '">' +
@@ -1726,6 +1734,19 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     if (/^https:\/\/[^\s"'<>]+$/.test(b) || /^\/[\w\/.-]+$/.test(b)) return b;
     return /^[a-z0-9][a-z0-9._-]*\.(jpe?g|png|webp)$/.test(b) ? B + "/idee-bilder/" + b.replace(/\.(jpe?g|png|webp)$/, "") + ".jpg" : "";
   };
+  /* Ersatz, solange es die Datei auf der Seite noch nicht gibt (Yannis 23.12.2026): Zwischen „Freigeben“ und dem fertigen Live-Gang
+     liegt das ausgewählte Bild nur im öffentlichen Eimer „rezeptbilder“, aus dem der Bau es holt. "" bei vollen Adressen. */
+  MBE.bildErsatz = function (b) {
+    return DIENST && DIENST.url && typeof b === "string" && /^[a-z0-9][a-z0-9._-]*\.(jpe?g|png|webp)$/.test(b) ? DIENST.url + "/storage/v1/object/public/rezeptbilder/" + b : "";
+  };
+  /* Für onerror: Lädt ein Bild nicht, kommt einmal die Adresse aus data-ersatz dran. false heißt: nichts mehr übrig, die Stelle zeigt
+     ihren Platzhalter. So steht nirgends das Browser-Zeichen für ein kaputtes Bild. */
+  MBE.bildFehlt = function (im) {
+    var e = im.getAttribute("data-ersatz");
+    if (!e) return false;
+    im.removeAttribute("data-ersatz"); im.src = e;
+    return true;
+  };
   var liste = function (l) { return "(" + l.map(function (x) { return '"' + String(x).replace(/["\\]/g, "") + '"'; }).join(",") + ")"; };
   var tagMonat = function (iso) { return iso ? new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }).replace(/\.?$/, ".") : ""; };
   var uhr = function (iso) { return iso ? new Date(iso).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
@@ -1784,7 +1805,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
         MBE.eigene = eig.map(function (x) {
           var s2 = STATUS[x.status] || "entwurf", z = zahlen[x.adresse] || {}, a = auf[x.adresse] || {}, on = s2 === "online" || s2 === "aend";
           return {
-            id: x.id, t: x.titel || "Ohne Titel", s: s2, bild: MBE.bildAdresse(x.bild), adr: on && x.adresse ? B + "/idee/" + x.adresse : "",
+            id: x.id, t: x.titel || "Ohne Titel", s: s2, bild: MBE.bildAdresse(x.bild), ersatz: on ? MBE.bildErsatz(x.bild) : "", adr: on && x.adresse ? B + "/idee/" + x.adresse : "",
             sterne: Number(z.schnitt) || 0, bew: z.anzahl || 0, kom: z.kommentare || 0, fav: merk[x.adresse] || 0, auf: a.alle || 0, a7: a.a7 || 0, a30: a.a30 || 0,
             vert: [z.s5 || 0, z.s4 || 0, z.s3 || 0, z.s2 || 0, z.s1 || 0], k: (komm[x.adresse] || []).slice(0, 2),
             info: s2 === "entwurf" ? "Zuletzt bearbeitet am " + tagMonat(x.geaendert_am) + " Noch nicht eingereicht."
@@ -1812,7 +1833,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
           });
           MBE.live = r2[6][0].map(function (x) {
             var z = lz[x.adresse] || {}, a = la[x.adresse] || {};
-            return { id: x.id, t: x.titel || "Ohne Titel", von: x.autor || "", thema: x.thema || "", adr: B + "/idee/" + x.adresse, bild: MBE.bildAdresse(x.bild),
+            return { id: x.id, t: x.titel || "Ohne Titel", von: x.autor || "", thema: x.thema || "", adr: B + "/idee/" + x.adresse, bild: MBE.bildAdresse(x.bild), ersatz: MBE.bildErsatz(x.bild),
               seit: x.online_seit || "", aend: x.status === "aenderung", frei: x.geaendert_am || "",
               erst: !!(x.online_seit && x.geaendert_am && Math.abs(new Date(x.geaendert_am) - new Date(x.online_seit)) < 5000), auf: a.alle || 0, a7: a.a7 || 0, a30: a.a30 || 0, fav: lm[x.adresse] || 0,
               sterne: Number(z.schnitt) || 0, bew: z.anzahl || 0, kom: z.kommentare || 0 };
@@ -2661,6 +2682,9 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     h = ebFlaeche(kopf) + (freigabeModus() ? unter + ebHtml() : ebHtml() + unter);   /* Freigabe: Notiz zum Motiv direkt unter der Bildauswahl */
     return bildKatFehlt() ? h + '<p class="bv-kat" id="bv-kat" role="status">Wähl zuerst eine Kategorie, dann entsteht das Bild in ihrer Farbe.</p>' : h;
   }
+  /* Liegt das Bild noch nicht auf der Seite (Live-Gang läuft), kommt es aus dem Eimer (MBE.bildErsatz, Yannis 23.12.2026). */
+  function bildErsatz() { var e = zeile && window.MBE && MBE.bildErsatz ? MBE.bildErsatz(zeile.bild) : ""; return e ? ' data-ersatz="' + esc(e) + '"' : ""; }
+  var BILD_FEHLT = "(window.MBE&&MBE.bildFehlt&&MBE.bildFehlt(this))";
   function platzInnen() {
     /* Hat die Idee ein Bild, zeigt der Editor es (Yannis 08.12.2026, 14:32), Adresse aus MBE.bildAdresse wie überall.
        Fehlt die Datei noch (Idee noch nicht gebaut), wird daraus der Platzhalter. */
@@ -2670,7 +2694,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     /* Yannis 09.12.2026: Auch eine Idee, die schon ein Bild hat, bekommt im Editor die Bildauswahl: das jetzige Bild als erster
        Vorschlag, mit Notiz und „Neue Vorschläge“ wie bei neuen Ideen. */
     if (freigabeModus() && ed() && u && bildOk(u)) { bildA = { status: "fertig", vorschlaege: [], lokal: true }; return bildPlatz(); }
-    if (u && bildOk(u)) return '<div class="platz hat"><img src="' + esc(u) + '" alt="" onerror="var p=this.parentNode;p.classList.remove(\'hat\');p.textContent=\'' + leer + '\'"></div>';
+    if (u && bildOk(u)) return '<div class="platz hat"><img src="' + esc(u) + '"' + bildErsatz() + ' alt="" onerror="if(!' + BILD_FEHLT + '){var p=this.parentNode;p.classList.remove(\'hat\');p.textContent=\'' + leer + '\'}"></div>';
     if (freigabeModus() && ed()) return '<button class="platz knopf2" type="button" data-akt="bild">Bild erstellen lassen</button>';
     return '<div class="platz">' + leer + "</div>";
   }
@@ -2684,7 +2708,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var a = bildA, v = (a.vorschlaege || []).slice();
     /* Das jetzige Bild bleibt in der Auswahl, auch wenn es aus keinem Auftrag stammt. */
     var jetzt = zeile && zeile.bild && window.MBE && MBE.bildAdresse ? MBE.bildAdresse(zeile.bild) : "";
-    if (a.status === "fertig" && jetzt && !v.some(function (y) { return y.name === zeile.bild; })) v.push({ name: zeile.bild, url: jetzt, art: "jetziges Bild" });
+    if (a.status === "fertig" && jetzt && !v.some(function (y) { return y.name === zeile.bild; })) v.push({ name: zeile.bild, url: jetzt, ersatz: bildErsatz(), art: "jetziges Bild" });
     a.liste = v;
     if (a.status === "wartet" || a.status === "laeuft")
       return '<div class="platz bv-warten" role="status"><span><span class="bv-kreis" aria-hidden="true"></span>Neue Bildvorschläge entstehen.<small>Das dauert ein paar Minuten. Du kannst so lange weiterprüfen.</small></span></div>';
@@ -2698,7 +2722,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     /* Yannis 09.12.2026: Das Motiv bleibt frei. Nehmen ist ein kleiner runder Knopf oben rechts, ein Klick aufs Bild zeigt es groß.
        Darunter eine Notiz: Mit Notiz passen die nächsten Vorschläge dieses Motiv an, ohne Notiz kommen zwei neue. Mit Notiz kommen drei Spielarten (nah, anderer Blickwinkel, neu gedacht). */
     return '<div class="platz hat bv" role="group" aria-roledescription="Bildauswahl" aria-label="Bildvorschlag ' + (bildI + 1) + " von " + v.length + '">' +
-      '<button class="bv-gross" type="button" data-akt="bildgross" aria-label="Bild groß ansehen"><img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + (x.art ? ", " + esc(x.art) : "") + '"></button>' +
+      '<button class="bv-gross" type="button" data-akt="bildgross" aria-label="Bild groß ansehen"><img src="' + esc(x.url) + '"' + (x.ersatz || "") + ' onerror="' + BILD_FEHLT + '||(this.style.visibility=\'hidden\')" alt="Bildvorschlag ' + (bildI + 1) + (x.art ? ", " + esc(x.art) : "") + '"></button>' +
       (v.length > 1 ? pf("vor", "Voriger Vorschlag") + pf("nach", "Nächster Vorschlag") : "") +
       (v.length > 1 ? '<span class="bv-zahl">' + (bildI + 1) + " von " + v.length + "</span>" : "") +
       "</div>" +
@@ -2735,7 +2759,7 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
     var x = bildA && bildA.liste && bildA.liste[bildI]; if (!x) return;
     var dl = document.createElement("dialog");
     dl.className = "bv-voll"; dl.setAttribute("aria-label", "Bildvorschlag groß");
-    dl.innerHTML = '<img src="' + esc(x.url) + '" alt="Bildvorschlag ' + (bildI + 1) + '"><button class="bv-voll-zu" type="button" aria-label="Schließen">' +
+    dl.innerHTML = '<img src="' + esc(x.url) + '"' + (x.ersatz || "") + ' onerror="' + BILD_FEHLT + '||(this.style.visibility=\'hidden\')" alt="Bildvorschlag ' + (bildI + 1) + '"><button class="bv-voll-zu" type="button" aria-label="Schließen">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     dl.addEventListener("click", function () { dl.close(); });
     dl.addEventListener("close", function () { dl.remove(); var g = V.querySelector('[data-akt="bildgross"]'); if (g) g.focus(); });

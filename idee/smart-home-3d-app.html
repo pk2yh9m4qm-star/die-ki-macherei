@@ -277,6 +277,13 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
         : (n === 1 ? wer + " hat unter " + t + " geantwortet" : n + " neue Antworten unter " + t),
       unter: e.zitat ? "„" + kurz(e.zitat, 70) + "“" : "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") + "#kommentare" };
   }
+  /* Nur Admins (Yannis 23.12.2026): alle neuen Bewertungen der Seite, je Idee ein Eintrag (statt Admin-Mails). */
+  function aktBewertung(e) {
+    var n = e.anzahl || 1, t = "„" + (e.titel || e.rezept || "eine Idee") + "“", s = e.sterne || 0;
+    return { k: "alle_bewertungen:" + e.rezept, art: "alle_bewertungen", d: e.am, n: n, zitat: "",
+      text: n === 1 ? (e.wer || "Jemand") + " hat " + t + " mit " + s + " " + (s === 1 ? "Stern" : "Sternen") + " bewertet" : n + " neue Bewertungen für " + t,
+      unter: "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") };
+  }
   /* Alle Einträge der letzten 30 Tage, ohne entfernte, neueste zuerst. */
   G.eintraege = function () {
     if (!daten) return [];
@@ -305,11 +312,12 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
       /* Antworten auf eigene Kommentare (kommentar-antworten.sql). Fehlt die Funktion noch, bleibt die Liste ohne sie. */
       anfrage(s, "POST", "/rest/v1/rpc/meine_antworten", { seit: seit }).catch(function () { return []; }),
       /* Aktivität der ganzen Seite, liefert nur Admins etwas (admin-aktivitaet.sql). */
-      anfrage(s, "POST", "/rest/v1/rpc/admin_aktivitaet", { seit: seit }).catch(function () { return []; })
+      anfrage(s, "POST", "/rest/v1/rpc/admin_aktivitaet", { seit: seit }).catch(function () { return []; }),
+      anfrage(s, "POST", "/rest/v1/rpc/admin_bewertungen", { seit: seit }).catch(function () { return []; })
     ]).then(function (r) {
       var titel = {}, meta = (r[2] && r[2].user_metadata) || {}, l = lokal(s.uid);
       (r[1] || []).forEach(function (x) { titel[x.id] = x; });
-      daten = { uid: s.uid, alle: (r[0] || []).map(function (e) { return eintrag(e, titel); }).concat((r[3] || []).map(antwort)).concat((r[4] || []).map(aktivitaet)),
+      daten = { uid: s.uid, alle: (r[0] || []).map(function (e) { return eintrag(e, titel); }).concat((r[3] || []).map(antwort)).concat((r[4] || []).map(aktivitaet)).concat((r[5] || []).map(aktBewertung)),
         gelesen: mischen(l.gelesen, meta.neuigkeiten_gelesen), weg: mischen(mischen(l.weg, meta.neuigkeiten_weg), {}) };
       laeuft = null; melden();
     }, function () { laeuft = null; });
@@ -342,7 +350,7 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
     kommentare: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/>',
     antworten: '<path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>'
   };
-  ZEICHEN.alle_kommentare = ZEICHEN.kommentare; ZEICHEN.alle_antworten = ZEICHEN.antworten;
+  ZEICHEN.alle_kommentare = ZEICHEN.kommentare; ZEICHEN.alle_antworten = ZEICHEN.antworten; ZEICHEN.alle_bewertungen = ZEICHEN.bewertungen;
   G.zeichen = function (art) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ZEICHEN[art] || ZEICHEN.online) + "</svg>"; };
   G.zeile = function (e, klasse) {
     return '<li class="' + klasse + (e.gelesen ? "" : " ist-neu") + '"><a href="' + esc(e.ziel) + '" data-glocke-lesen="' + esc(e.k) + '">' +
