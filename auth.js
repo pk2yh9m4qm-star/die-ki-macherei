@@ -633,11 +633,12 @@
 
   /* ——— Aufrufe an Supabase ——— */
   function registrieren(vorname, mail, pw) {
+    anfrageMerken(mail, 65);
     return api('POST', '/auth/v1/signup?redirect_to=' + encodeURIComponent(redirectWillkommen()), { email: mail, password: pw, data: { vorname: vorname } });
   }
   function anmeldenSenden(mail, pw) { return api('POST', '/auth/v1/token?grant_type=password', { email: mail, password: pw }); }
   function vergessenSenden(mail) { return api('POST', '/auth/v1/recover?redirect_to=' + encodeURIComponent(redirectPasswort()), { email: mail }); }
-  function nochmalSenden(mail) { return api('POST', '/auth/v1/resend', { type: 'signup', email: mail }); }
+  function nochmalSenden(mail) { anfrageMerken(mail, 65); return api('POST', '/auth/v1/resend', { type: 'signup', email: mail }); }
   function passwortSetzen(pw) {
     return api('PUT', '/auth/v1/user', { password: pw, data: { passwort: true } }, rec && rec.access_token);
   }
@@ -952,6 +953,7 @@
     });
   }
   function googleStarten() {
+    anfrageMerken('', 15);
     var a = document.createElement('a');
     a.href = URL_ + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirectZiel());
     a.referrerPolicy = 'no-referrer'; a.rel = 'noreferrer';
@@ -1294,7 +1296,47 @@
     });
     var h = hashLesen();
     // frische Anmeldung per Link oder Google: erst die alte Sitzung abwickeln, dann umschalten
-    if (h && h.tokens && neueSitz) wechselnZu(neueSitz).then(function (alt) { altSitz = alt; startRest(h); }); else startRest(h);
+    if (h && h.tokens && neueSitz) linkPruefen(h, neueSitz); else startRest(h);
+  }
+  /* ——— Anmelde-Links (Sicherheitsprüfung, Yannis 22.12.2026) ———
+     Ein fremder Link kann eine fertige Anmeldung mitbringen (#access_token=…) und jemanden unbemerkt in ein fremdes Konto setzen.
+     Deshalb merkt sich der Browser, wenn hier eine Anmeldung beginnt (Google 15 Minuten, Mail so lange, wie der Link gilt).
+     Passt die Rückkehr dazu, geht es ohne Frage weiter. Sonst, auch wenn die Mail auf einem anderen Gerät aufgeht, fragt das Fenster nach. */
+  var ANFRAGE = 'ki-anmeldung-begonnen';
+  function anfrageMerken(mail, minuten) { lsSchreiben(ANFRAGE, JSON.stringify({ mail: String(mail || '').trim().toLowerCase(), bis: jetzt() + minuten * 60 })); }
+  function ausToken(t) { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) || {}; } catch (e) { return {}; } }
+  function linkPruefen(h, neu) {
+    var alt = sitzung(), wer = ausToken(neu.access_token), selbes = !!alt && !!wer.sub && ausToken(alt.access_token).sub === wer.sub, m = null;
+    try { m = JSON.parse(lsLesen(ANFRAGE) || 'null'); } catch (e) { m = null; }
+    var begonnen = !!m && m.bis > jetzt() && (!m.mail || m.mail === String(wer.email || '').toLowerCase());
+    if (begonnen && (!alt || selbes)) { linkAnnehmen(h, neu); return; }
+    neueSitz = null;
+    startRest(null);
+    if (selbes || !dlg) return;   // schon mit diesem Konto angemeldet, oder eine Seite ohne Anmeldefenster: Es bleibt, wie es ist
+    api('GET', '/auth/v1/user', undefined, neu.access_token).then(function (r) {
+      if (r.ok && r.json && r.json.email) linkFragen(h, neu, r.json.email, alt && alt.email);
+      else if (!sitzung()) oeffnen('anmelden', satz(r.netz ? 'meldungen.netz' : 'meldungen.stoerung'));
+    });
+  }
+  function linkAnnehmen(h, neu) {
+    lsSchreiben(ANFRAGE, null);
+    wechselnZu(neu).then(function (alt) { altSitz = alt; startRest(h); });
+  }
+  function linkFragen(h, neu, mail, bisher) {
+    var v = document.createElement('div');
+    v.className = 'v25r7__innen'; v.setAttribute('data-ansicht', 'link');
+    v.innerHTML = '<button class="v25r7__zu" type="button" data-v25r7-zu aria-label="Schließen">×</button><h2>Mit diesem Konto anmelden?</h2>' +
+      '<div class="v25r7__text"><p>Der Link meldet dich als <strong class="v25r7__mail"></strong> an.</p><p hidden>Gerade bist du als <strong class="v25r7__mail"></strong> angemeldet.</p></div>' +
+      '<div class="v25r7__aktionen"><button class="v25r7__knopf v25r7__breit" type="button" data-link-ja>Anmelden</button>' +
+      '<button class="v25r7__knopf v25r7__breit v25r7__zweit" type="button" data-v25r7-zu>Abbrechen</button></div>';
+    var p = v.querySelectorAll('.v25r7__text p');
+    p[0].querySelector('strong').textContent = mail;
+    if (bisher) { p[1].querySelector('strong').textContent = bisher; p[1].hidden = false; }
+    v.querySelector('[data-link-ja]').addEventListener('click', function () { dlg.close(); linkAnnehmen(h, neu); });
+    v.querySelectorAll('[data-v25r7-zu]').forEach(function (b) { b.addEventListener('click', function () { if (dlg.open) dlg.close(); }); });
+    if (schritte.link) schritte.link.remove();
+    dlg.appendChild(v); schritte.link = v;
+    oeffnen('link');
   }
   function startRest(h) {
     var s = sitzung();

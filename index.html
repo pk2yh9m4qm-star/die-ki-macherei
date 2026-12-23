@@ -779,6 +779,7 @@ html body .r187-panel:focus,html body .r187-panel:focus-visible,html body .r187-
       clearTimeout(zeit);sendet=false;zeigeDanke();
     }).catch(function(x){
       try{console.error('Nachricht nicht gespeichert',x);}catch(y){}
+      fehler.textContent=x&&x.message==='Status 429'?'Das sind gerade zu viele Nachrichten auf einmal. Versuche es später noch einmal.':'Deine Nachricht ist nicht angekommen. Versuche es noch einmal.';
       clearTimeout(zeit);sendet=false;pruefe();fehler.hidden=false;
     });
   });
