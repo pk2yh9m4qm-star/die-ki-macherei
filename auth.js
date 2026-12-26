@@ -1294,6 +1294,7 @@
       if (!sitzung()) kontoLokalWeg();
       anzeigen();
     });
+    if (codeRueckkehr()) return;   // Mail-Link mit ?token_hash=…: Der Rest läuft nach der Antwort weiter
     var h = hashLesen();
     // frische Anmeldung per Link oder Google: erst die alte Sitzung abwickeln, dann umschalten
     if (h && h.tokens && neueSitz) linkPruefen(h, neueSitz); else startRest(h);
@@ -1337,6 +1338,37 @@
     if (schritte.link) schritte.link.remove();
     dlg.appendChild(v); schritte.link = v;
     oeffnen('link');
+  }
+  /* ——— Mail-Links auf der eigenen Adresse (Yannis 26.12.2026: Anmeldemail landet bei Outlook im Spam) ———
+     Die Mails zeigen auf /mein-bereich?willkommen&token_hash=…&type=email und ?passwort&token_hash=…&type=recovery statt auf supabase.co.
+     Das Öffnen der Seite verbraucht nichts, erst dieses Skript tauscht den Code ein. Danach geht es weiter wie bei der Hash-Rückkehr
+     (die es für alte Links und Google weiter gibt), samt der Prüfung in linkPruefen. */
+  function codeRueckkehr() {
+    var p, code, art;
+    try { p = new URLSearchParams(location.search); code = p.get('token_hash'); art = p.get('type'); } catch (e) { return false; }
+    if (!code || ['email', 'signup', 'recovery'].indexOf(art) < 0) return false;
+    var passwort = art === 'recovery';
+    // „Konto anlegen und einreichen“: In diesem Browser wartet eine Idee aufs Einreichen (editor.js, gilt 2 Tage), also dort weiter.
+    if (!passwort && !hierEinreichen()) {
+      var n = null; try { n = JSON.parse(lsLesen('ki-einreichen-nachher') || 'null'); } catch (e) { n = null; }
+      if (n && n.einreichen && n.zeit && Date.now() - n.zeit < 2 * 864e5) { location.replace('/einreichen' + location.search); return true; }
+    }
+    try { history.replaceState(null, '', ohneMarken(['token_hash', 'type', 'willkommen', 'passwort'])); } catch (e) { /* bleibt */ }
+    anzeigen();
+    api('POST', '/auth/v1/verify', { type: art, token_hash: code }).then(function (r) {
+      var j = r.json || {};
+      if (r.ok && j.access_token && j.refresh_token) {
+        var t = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (jetzt() + (j.expires_in || 3600)) };
+        if (passwort) { rec = t; startRest({ recovery: true }); return; }
+        neueSitz = Object.assign(t, { email: '', vorname: '' });
+        linkPruefen({ tokens: true }, neueSitz);
+        return;
+      }
+      // Benutzt, abgelaufen oder unvollständig kopiert: neuer Link. Netz, zu viele Anfragen, Serverfehler: Störung.
+      if (!r.netz && r.status >= 400 && r.status < 500 && r.status !== 429) startRest({ fehler: 'abgelaufen', fall: passwort ? 'passwort' : 'bestaetigen' });
+      else startRest({ fehler: 'stoerung' });
+    });
+    return true;
   }
   function startRest(h) {
     var s = sitzung();

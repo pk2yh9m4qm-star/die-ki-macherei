@@ -159,8 +159,9 @@
   function istEigen(host) { host = String(host || '').toLowerCase().replace(/^www\./, ''); return !!host && (host === eigenerHost || host === HAUPTHOST); }
   var referrerHost = hostVon(doc.referrer || '').replace(/^www\./, '');
   var intern = !!referrerHost && referrerHost === eigenerHost;
-  var hashMitAnmeldung = /(^#|&)(access_token|error)=/.test(ort.hash || '');
-  var frisch = /(^#|&)access_token=/.test(ort.hash || '') && !/type=recovery/.test(ort.hash || '');
+  var mailCode = /[?&]token_hash=/.test(ort.search || '');   // Mail-Link auf der eigenen Adresse (26.12.2026), auth.js tauscht ihn ein
+  var hashMitAnmeldung = mailCode || /(^#|&)(access_token|error)=/.test(ort.hash || '');
+  var frisch = mailCode ? !/[?&]type=recovery/.test(ort.search || '') : /(^#|&)access_token=/.test(ort.hash || '') && !/type=recovery/.test(ort.hash || '');
   var anmeldeRueckkehr = hashMitAnmeldung || ANMELDE_HOSTS.test(referrerHost);
 
   function suchParameter(name) {
