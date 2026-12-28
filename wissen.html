@@ -2754,10 +2754,21 @@ html .site-nav .nav-mein .nav-mein__ich { width: 18px; height: 18px; }
 /* Tags Free / Mit Abo: Ecken wie in Figma, sonst wie bisher (Yannis 05.11.2026) */
 .mcard .tag { border-radius: 6px !important; }
 </style>
-<style id="konto-vorteile">.v25r7 .konto-vorteile{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
-.v25r7 .konto-vorteile li{position:relative;padding-left:30px;font-size:17px;line-height:1.45;color:var(--ink)}
-.v25r7 .konto-vorteile li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#e3ecd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232f4a26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.5 3 3 6-7'/%3E%3C/svg%3E") center/20px no-repeat}
-
+<style id="konto-vorteile">/* Drei Zeichen statt Liste mit Haken (Yannis 28.12.2026): auf einen Blick, was ein Konto bringt. */
+.v25r7 .konto-vorteile{list-style:none;margin:4px 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.v25r7 .konto-vorteile li{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:500;color:var(--ink);text-align:center;text-wrap:balance}
+.v25r7 .konto-vorteile svg{box-sizing:border-box;width:54px;height:54px;padding:15px;border-radius:50%;background:#f9dcd2;color:#8a3a22;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.v25r7 .konto-vorteile li:nth-child(2) svg{background:#fbe7b3;color:#6b4a05}
+.v25r7 .konto-vorteile li:nth-child(3) svg{background:#dde6f3;color:#2b446f}
+/* Alle Konto-Fenster mit mittigem Kopf wie „Schau in dein Postfach“ */
+.v25r7 [data-ansicht="anlegen"]>h2,.v25r7 [data-ansicht="anmelden"]>h2,.v25r7 [data-ansicht="vergessen"]>h2,.v25r7 [data-ansicht="neu"]>h2,.v25r7 [data-ansicht="abgelaufen"]>h2{text-align:center;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.v25r7 [data-ansicht="anlegen"]>h2,.v25r7 [data-ansicht="abgelaufen"]>h2{margin-right:0}
+.v25r7 [data-ansicht="anmelden"]>h2,.v25r7 [data-ansicht="vergessen"]>h2,.v25r7 [data-ansicht="neu"]>h2{margin-left:44px;margin-right:44px}
+.v25r7 [data-ansicht="anlegen"]>.v25r7__etikett{display:table;margin-left:auto;margin-right:auto}
+.v25r7 [data-ansicht="anmelden"]>.v25r7__text,.v25r7 [data-ansicht="vergessen"]>.v25r7__text,.v25r7 [data-ansicht="neu"]>.v25r7__text,.v25r7 [data-ansicht="abgelaufen"]>.v25r7__text{text-align:center;text-wrap:balance}
+.v25r7__innen[data-ansicht="abgelaufen"]{padding-top:44px}
+.v25r7 [data-ansicht="vergessen"] .v25r7__aktionen:has(>.v25r7__zurueck){justify-content:center}
+@media (max-width:600px){.v25r7 [data-ansicht="vergessen"]>h2{font-size:24px;margin-left:36px;margin-right:36px}}
 .v25r7 .v25r7__namehilfe{display:block;font-size:16px;line-height:1.45;color:var(--muted);margin-top:6px}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(/schrift/source-serif-4.woff2) format("woff2")}
 .v25r7 [data-ansicht="willkommen"] .v25r7__text p.willkommen-einstieg{color:var(--ink);font:400 28px/36px "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:24px 0 18px;text-wrap:pretty}
@@ -2996,14 +3007,18 @@ html .ki-kopf.ki-kopf .ki-gl.ist-neu { background: rgb(233 226 215 / .55) !impor
 html .ki-kopf.ki-kopf .ki-gl + .ki-gl { margin-top: 2px !important; }
 html .ki-kopf.ki-kopf .ki-gl > a { flex: 1 !important; min-width: 0 !important; display: flex !important; align-items: flex-start !important; gap: 12px !important; padding: 12px 8px 12px 12px !important; border-radius: 12px !important; color: #23201c !important; text-decoration: none !important; }
 html .ki-kopf.ki-kopf .ki-gl > a:hover { background: #e9e2d7 !important; }
-html .ki-kopf.ki-kopf .ki-gl-sym { flex: none !important; display: grid !important; place-items: center !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; background: #fff !important; border: 1px solid rgb(60 45 30 / .13) !important; }
-html .ki-kopf.ki-kopf .ki-gl-sym svg { width: 18px !important; height: 18px !important; fill: none !important; stroke: #23201c !important; stroke-width: 1.8 !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
-html .ki-kopf.ki-kopf .ki-gl-text { flex: 1 !important; min-width: 0 !important; display: grid !important; gap: 2px !important; }
+html .ki-kopf.ki-kopf .ki-gl-sym { position: relative !important; flex: none !important; display: grid !important; place-items: center !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; background: #e3ecd9 !important; color: #2f4a26 !important; }
+html .ki-kopf.ki-kopf .ki-gl-sym[data-art="kommentare"] { background: #dde6f3 !important; color: #2b446f !important; }
+html .ki-kopf.ki-kopf .ki-gl-sym[data-art="bewertungen"] { background: #fbe7b3 !important; color: #6b4a05 !important; }
+html .ki-kopf.ki-kopf .ki-gl-sym[data-art="antworten"] { background: #f9dcd2 !important; color: #8a3a22 !important; }
+html .ki-kopf.ki-kopf .ki-gl-sym svg { width: 20px !important; height: 20px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+html .ki-kopf.ki-kopf .ki-gl-text { flex: 1 !important; min-width: 0 !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 1px 10px !important; }
 html .ki-kopf.ki-kopf .ki-gl-text span { font: 500 15px/20px "Figtree", system-ui, sans-serif !important; }
 html .ki-kopf.ki-kopf .ki-gl.ist-neu .ki-gl-text span { font-weight: 600 !important; }
-html .ki-kopf.ki-kopf .ki-gl-text small { font: 400 14px/19px "Figtree", system-ui, sans-serif !important; color: #4a443c !important; }
-html .ki-kopf.ki-kopf .ki-gl-text time { font: 500 13px/18px "Figtree", system-ui, sans-serif !important; color: #6b6358 !important; }
-html .ki-kopf.ki-kopf .ki-gl-punkt { flex: none !important; width: 10px !important; height: 10px !important; margin-top: 6px !important; border-radius: 50% !important; background: #23201c !important; }
+html .ki-kopf.ki-kopf .ki-gl-text small, html .ki-kopf.ki-kopf .ki-gl-text q { grid-column: 1 / -1 !important; font: 400 14px/20px "Figtree", system-ui, sans-serif !important; color: #6b6358 !important; }
+html .ki-kopf.ki-kopf .ki-gl-text q { margin-top: 3px !important; font: 400 15px/21px "Source Serif 4", Georgia, serif !important; color: #23201c !important; quotes: "„" "“" !important; }
+html .ki-kopf.ki-kopf .ki-gl-text time { font: 400 13px/20px "Figtree", system-ui, sans-serif !important; color: #6b6358 !important; }
+html .ki-kopf.ki-kopf .ki-gl-punkt { position: absolute !important; top: -1px !important; right: -1px !important; width: 12px !important; height: 12px !important; box-sizing: border-box !important; border: 2px solid #fbf8f2 !important; border-radius: 50% !important; background: #e2735a !important; }
 html .ki-kopf.ki-kopf .ki-gl-weg { flex: none !important; display: grid !important; place-items: center !important; width: 44px !important; height: 44px !important; margin: 4px 0 0 !important; padding: 0 !important; border: 0 !important; border-radius: 10px !important; background: none !important; color: #6b6358 !important; opacity: .7; cursor: pointer; }
 html .ki-kopf.ki-kopf .ki-gl-weg:hover, html .ki-kopf.ki-kopf .ki-gl-weg:focus-visible { opacity: 1; background: #e9e2d7 !important; color: #23201c !important; }
 html .ki-kopf.ki-kopf .ki-gl-weg svg { width: 16px !important; height: 16px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; stroke-linecap: round !important; }
@@ -3117,36 +3132,34 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
   }
   function stimmt(m, e) { var w = m[e.k]; return !!w && Date.parse(w) >= Date.parse(e.d); }
   function eintrag(e, titel) {
-    var t = titel[e.einreichung] || {}, name = "„" + (t.titel || "Deine Idee") + "“", adr = t.adresse && (t.status === "online" || t.status === "aenderung") ? B + "/idee/" + t.adresse : "";
+    var t = titel[e.einreichung] || {}, adr = t.adresse && (t.status === "online" || t.status === "aenderung") ? B + "/idee/" + t.adresse : "";
     var x = { k: e.art + ":" + e.einreichung, art: e.art, d: e.am, n: e.anzahl || 1, zitat: e.zitat || "" };
-    x.text = e.art === "online" ? name + " ist freigegeben und online"
-      : e.art === "bewertungen" ? anzahl(x.n, "neue Bewertung", "neue Bewertungen") + " für " + name
-      : anzahl(x.n, "neuer Kommentar", "neue Kommentare") + " zu " + name;
-    x.unter = x.zitat ? "„" + kurz(x.zitat, 70) + "“" : "";
+    /* kopf sagt, was passiert ist, wo nennt die Idee (Yannis 28.12.2026: auf einen Blick, statt alles in einem Satz). */
+    x.kopf = e.art === "online" ? "Deine Idee ist online"
+      : e.art === "bewertungen" ? anzahl(x.n, "neue Bewertung", "neue Bewertungen")
+      : anzahl(x.n, "neuer Kommentar", "neue Kommentare");
+    x.wo = t.titel || "";
     x.ziel = adr ? adr + (e.art === "kommentare" ? "#kommentare" : "") : B + "/mein-bereich#eigene-ideen";
     return x;
   }
   /* Antworten anderer auf einen eigenen Kommentar (Vorbild YouTube: „Neue Antwort auf deinen Kommentar“). */
   function antwort(e) {
-    var n = e.anzahl || 1, wo = e.titel ? " zu „" + e.titel + "“" : "";
+    var n = e.anzahl || 1;
     return { k: "antworten:" + e.kommentar, art: "antworten", d: e.am, n: n, zitat: e.zitat || "",
-      text: (n === 1 ? "Neue Antwort" : n + " neue Antworten") + " auf deinen Kommentar" + wo,
-      unter: e.zitat ? "„" + kurz(e.zitat, 70) + "“" : "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") + "#kommentare" };
+      kopf: (n === 1 ? "Antwort" : n + " Antworten") + " auf deinen Kommentar", wo: e.titel || "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") + "#kommentare" };
   }
   /* Nur Admins (Yannis 22.12.2026): alle neuen Kommentare und Antworten der Seite, je Idee ein Eintrag (statt Admin-Mails). */
   function aktivitaet(e) {
-    var n = e.anzahl || 1, t = "„" + (e.titel || e.rezept || "eine Idee") + "“", wer = e.wer || "Jemand", kom = e.art === "alle_kommentare";
+    var n = e.anzahl || 1, wer = e.wer || "Jemand", kom = e.art === "alle_kommentare";
     return { k: e.art + ":" + e.rezept, art: e.art, d: e.am, n: n, zitat: e.zitat || "",
-      text: kom ? (n === 1 ? wer + " hat " + t + " kommentiert" : n + " neue Kommentare zu " + t)
-        : (n === 1 ? wer + " hat unter " + t + " geantwortet" : n + " neue Antworten unter " + t),
-      unter: e.zitat ? "„" + kurz(e.zitat, 70) + "“" : "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") + "#kommentare" };
+      kopf: kom ? (n === 1 ? wer + " hat kommentiert" : n + " neue Kommentare")
+        : (n === 1 ? wer + " hat geantwortet" : n + " neue Antworten"), wo: e.titel || e.rezept || "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") + "#kommentare" };
   }
   /* Nur Admins (Yannis 23.12.2026): alle neuen Bewertungen der Seite, je Idee ein Eintrag (statt Admin-Mails). */
   function aktBewertung(e) {
-    var n = e.anzahl || 1, t = "„" + (e.titel || e.rezept || "eine Idee") + "“", s = e.sterne || 0;
+    var n = e.anzahl || 1, s = e.sterne || 0;
     return { k: "alle_bewertungen:" + e.rezept, art: "alle_bewertungen", d: e.am, n: n, zitat: "",
-      text: n === 1 ? (e.wer || "Jemand") + " hat " + t + " mit " + s + " " + (s === 1 ? "Stern" : "Sternen") + " bewertet" : n + " neue Bewertungen für " + t,
-      unter: "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") };
+      kopf: n === 1 ? (e.wer || "Jemand") + " gibt " + s + " " + (s === 1 ? "Stern" : "Sterne") : n + " neue Bewertungen", wo: e.titel || e.rezept || "", ziel: B + "/idee/" + encodeURIComponent(e.rezept || "") };
   }
   /* Alle Einträge der letzten 30 Tage, ohne entfernte, neueste zuerst. */
   G.eintraege = function () {
@@ -3218,10 +3231,10 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
   G.zeichen = function (art) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ZEICHEN[art] || ZEICHEN.online) + "</svg>"; };
   G.zeile = function (e, klasse) {
     return '<li class="' + klasse + (e.gelesen ? "" : " ist-neu") + '"><a href="' + esc(e.ziel) + '" data-glocke-lesen="' + esc(e.k) + '">' +
-      '<span class="' + klasse + '-sym">' + G.zeichen(e.art) + "</span>" +
-      '<span class="' + klasse + '-text"><span>' + esc(e.text) + "</span>" + (e.unter ? "<small>" + esc(e.unter) + "</small>" : "") +
-      '<time datetime="' + esc(e.d) + '">' + G.wann(e.d) + "</time></span>" +
-      (e.gelesen ? "" : '<span class="' + klasse + '-punkt" aria-hidden="true"></span><span class="nur-vorleser">, ungelesen</span>') + "</a>" +
+      '<span class="' + klasse + '-sym" data-art="' + esc(String(e.art).replace("alle_", "")) + '">' + G.zeichen(e.art) + (e.gelesen ? "" : '<i class="' + klasse + '-punkt"></i>') + "</span>" +
+      '<span class="' + klasse + '-text"><span>' + esc(e.kopf) + "</span>" + '<time datetime="' + esc(e.d) + '">' + G.wann(e.d) + "</time>" +
+      (e.wo ? "<small>" + esc(e.wo) + "</small>" : "") + (e.zitat ? "<q>" + esc(kurz(e.zitat, 70)) + "</q>" : "") + "</span>" +
+      (e.gelesen ? "" : '<span class="nur-vorleser">, ungelesen</span>') + "</a>" +
       '<button type="button" class="' + klasse + '-weg" data-glocke-weg="' + esc(e.k) + '" aria-label="Benachrichtigung entfernen" title="Entfernen">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M7 7l10 10"/></svg></button></li>';
   };
@@ -3762,9 +3775,9 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
     <span class="v25r7__etikett">Kostenlos</span>
     <h2 id="v25r7-t1">Das bringt dir ein Konto</h2>
     <div class="v25r7__text"><ul class="konto-vorteile">
-<li>Ideen speichern</li>
-<li>Eigene Ideen teilen und verfolgen, wie sie ankommen</li>
-<li>Kommentieren und dich mit anderen austauschen</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/></svg>Ideen speichern</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Eigene Ideen teilen</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.8 8.8 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Mitreden</li>
 </ul></div>
     <button class="v25r7__google" type="button" data-google data-v25r7-google><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>Weiter mit Google</button>
     <div class="v25r7__oder">oder mit deiner E-Mail-Adresse</div>
@@ -3783,7 +3796,7 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
   <div class="v25r7__innen" data-ansicht="anmelden" hidden>
     <button class="v25r7__zu" type="button" data-v25r7-zu aria-label="Schließen">×</button>
     <h2 id="v25r7-t-anmelden">Einloggen</h2>
-    <div class="v25r7__text"><p>Mach weiter, wo du aufgehört hast. Hast du noch kein Konto, lege ein neues an unter „Konto anlegen“.</p></div>
+    <div class="v25r7__text"><p>Mach weiter, wo du aufgehört hast.</p></div>
     <button class="v25r7__google" type="button" data-google data-v25r7-google><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>Weiter mit Google</button>
     <p class="v25r7__fehler v25r7__meldung" role="alert" data-meldung data-google-meldung hidden></p>
     <div class="v25r7__oder">oder mit E-Mail und Passwort</div>
@@ -3817,7 +3830,7 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
   <div class="v25r7__innen" data-ansicht="vergessen" hidden>
     <button class="v25r7__zu" type="button" data-v25r7-zu aria-label="Schließen">×</button>
     <h2 id="v25r7-t-vergessen">Passwort vergessen?</h2>
-    <div class="v25r7__text v25r7__einl"><p>Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link, mit dem du dir ein neues Passwort ausdenkst.</p></div>
+    <div class="v25r7__text v25r7__einl"><p>Wir schicken dir einen Link für ein neues Passwort.</p></div>
     <form novalidate>
       <label class="v25r7__feld"><span>E-Mail-Adresse</span><input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@beispiel.de"></label>
       <p class="v25r7__fehler v25r7__meldung" role="alert" data-meldung hidden></p>
@@ -3854,8 +3867,9 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
 
   <div class="v25r7__innen" data-ansicht="abgelaufen" hidden>
     <button class="v25r7__zu" type="button" data-v25r7-zu aria-label="Schließen">×</button>
+    <svg class="postfach-bild" viewBox="0 0 132 108" aria-hidden="true" focusable="false"><path d="M14 46 60.5 13.200a10 10 0 0 1 11 0L118 46v6H14z" fill="#c9674f"/><g class="postfach-brief"><rect x="27" y="4" width="78" height="76" rx="6" fill="#fffdf8"/><rect x="39" y="18" width="34" height="8" rx="2" fill="#f3cf5b"/><rect x="39" y="33" width="54" height="5" rx="2.5" fill="#ddd4c4"/></g><path d="M14 46v48a8 8 0 0 0 8 8h88a8 8 0 0 0 8-8V46L71 75.5a9 9 0 0 1-10 0z" fill="#e2735a"/><path d="m16.5 99.800 40-28.300 4.5 4a9 9 0 0 0 10 0l4.5-4 40 28.300A8 8 0 0 1 110 102H22a8 8 0 0 1-5.5-2.200z" fill="#ee8d73"/><circle cx="104" cy="82" r="20" fill="#fffdf8"/><circle cx="104" cy="82" r="16" fill="#274357"/><path d="M104 73v9.500l6 4" fill="none" stroke="#fffdf8" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 id="v25r7-t-abgelaufen">Dieser Link gilt nicht mehr</h2>
-    <div class="v25r7__text"><p data-abgelaufen-text>Links aus unseren Mails gelten eine Stunde und nur einmal. Wir schicken dir gern einen neuen.</p><p data-abgelaufen-zusatz hidden>Hast du dein Konto schon bestätigt? Dann melde dich einfach an.</p></div>
+    <div class="v25r7__text"><p data-abgelaufen-text>Wir schicken dir gern einen neuen. Er gilt eine Stunde.</p><p data-abgelaufen-zusatz hidden>Hast du dein Konto schon bestätigt? Dann melde dich einfach an.</p></div>
     <label class="v25r7__feld"><span>E-Mail-Adresse</span><input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@beispiel.de"></label>
     <p class="v25r7__fehler v25r7__meldung" role="alert" data-meldung hidden></p>
     <div class="v25r7__aktionen">
@@ -3886,7 +3900,7 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
     </div>
   </div>
 </dialog>
-<script>window.R193_SAETZE={"anlegen":{"titel":"Das bringt dir ein Konto","einleitung":"Melde dich an, um deine Ideen zu speichern, Listen zu erstellen, deine Kurse fortzusetzen und zu sehen, welche Ideen neu dazugekommen sind.","google":"Weiter mit Google","trenner":"oder mit deiner E-Mail-Adresse","felder":["Dein Vorname","Deine E-Mail-Adresse","Denk dir ein Passwort aus"],"hinweisFeld":"Mindestens 8 Zeichen.","knopf":"Konto anlegen","hinweisUnten":"Wir schicken dir einmal eine Mail, damit wir wissen, dass die Adresse dir gehört.","wechselFrage":"Schon ein Konto?","wechselKnopf":"Anmelden","spaeter":"Später","fehlerPwLeer":"Denk dir ein Passwort aus.","fehlerVorname":"Wie dürfen wir dich nennen?","fehlerMailLeer":"Gib deine E-Mail-Adresse ein.","fehlerKurz":"Dein Passwort braucht mindestens 8 Zeichen. Bisher sind es {n}.","fehlerHaeufig":"Dieses Passwort ist leicht zu erraten. Nimm lieber drei oder vier Wörter, die nur du so zusammenstellst.","fehlerLang":"Dein Passwort ist zu lang. Lass ein Wort weg, drei oder vier Wörter reichen."},"postfach":{"titel":"Schau in dein Postfach","text":"Wir haben dir einen Link an {mail} geschickt. Öffne ihn, dann ist dein Konto angelegt. Der Link gilt eine Stunde.","spam":"Keine Mail da? Schau im Spam-Ordner nach.","neutral":"Hast du mit dieser Adresse schon ein Konto? Dann schicken wir keine neue Mail. Melde dich einfach an.","anderesGeraet":"Mail auf einem anderen Gerät geöffnet? Dann melde dich hier danach mit E-Mail und Passwort an.","nochmal":"Noch einmal schicken","andereMail":"Andere E-Mail-Adresse","zurAnmeldung":"Zur Anmeldung"},"willkommen":{"titel":"Dein Konto ist fertig","knopf":"Zu meinem Bereich"},"anmelden":{"titel":"Einloggen","einleitung":"Mach weiter, wo du aufgehört hast. Hast du noch kein Konto, lege ein neues an unter „Konto anlegen“.","trenner":"oder mit E-Mail und Passwort","felder":["Deine E-Mail-Adresse","Dein Passwort"],"vergessen":"Passwort vergessen?","knopf":"Anmelden","wechselFrage":"Neu hier?","wechselKnopf":"Konto anlegen","fehlerFalsch":"E-Mail-Adresse oder Passwort stimmt nicht. Prüf beides und versuch es noch einmal. Du hast dich bisher mit Google angemeldet? Dann wähl oben „Weiter mit Google“.","fehlerMailLeer":"Gib deine E-Mail-Adresse ein.","fehlerPwLeer":"Gib dein Passwort ein.","fehlerNichtBestaetigt":"Du hast deine E-Mail-Adresse noch nicht bestätigt. In deinem Postfach liegt unser Link.","knopfNochmal":"Link noch einmal schicken","fehlerViele":"Das waren viele Versuche hintereinander. Warte ein paar Minuten und versuch es dann noch einmal. Oder wähl „Passwort vergessen?“."},"vergessen":{"titel":"Passwort vergessen?","einleitung":"Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link, mit dem du dir ein neues Passwort ausdenkst.","knopf":"Link schicken","zurueck":"Zurück zur Anmeldung","erfolgTitel":"Schau in dein Postfach","erfolg":"Wenn es zu {mail} ein Konto gibt, haben wir dir einen Link geschickt. Der Link gilt eine Stunde.","erfolgSpam":"Keine Mail da? Schau im Spam-Ordner nach und prüf, ob die Adresse richtig geschrieben ist."},"neu":{"titel":"Denk dir ein neues Passwort aus","fuer":"Für {mail}","feld":"Neues Passwort","hinweisFeld":"Mindestens 8 Zeichen.","knopf":"Passwort speichern","fehlerLang":"Dein Passwort ist zu lang. Lass ein Wort weg, drei oder vier Wörter reichen.","erfolg":"Dein neues Passwort ist gespeichert. Du bist angemeldet.","erfolgKnopf":"Zu meinen Ideen"},"abgelaufen":{"titel":"Dieser Link gilt nicht mehr","zurAnmeldung":"Zur Anmeldung","bestaetigen":{"text":"Der Link zum Bestätigen gilt eine Stunde und nur einmal. Wir schicken dir gern einen neuen.","zusatz":"Hast du dein Konto schon bestätigt? Dann melde dich einfach an.","knopf":"Link zum Bestätigen schicken"},"passwort":{"text":"Der Link für ein neues Passwort gilt eine Stunde und nur einmal. Wir schicken dir gern einen neuen.","knopf":"Link fürs Passwort schicken"},"text":"Links aus unseren Mails gelten eine Stunde und nur einmal. Wir schicken dir gern einen neuen.","knopf":"Neuen Link schicken","meldung":"Dieser Link gilt nicht mehr. Links aus unseren Mails gelten eine Stunde und nur einmal. Wir schicken dir gern einen neuen."},"meldungen":{"netz":"Das hat nicht geklappt. Prüf deine Internetverbindung und versuch es noch einmal.","stoerung":"Das hat nicht geklappt, weil es bei uns gerade eine Störung gibt. Versuch es später noch einmal.","mailGrenze":"Gerade können wir dir keine Mail schicken. Warte ein paar Minuten und versuch es dann noch einmal.","mailGrenzeHinweis":"Liegt schon eine Mail von uns in deinem Postfach oder im Spam-Ordner? Dann tipp auf den Link darin.","google":"Die Anmeldung mit Google wurde abgebrochen. Du kannst es noch einmal versuchen oder E-Mail und Passwort nehmen."},"konto":{"aendern":"Passwort ändern","festlegen":"Passwort festlegen","gesendet":"Wir haben dir einen Link an {mail} geschickt. Damit denkst du dir ein neues Passwort aus.","abgemeldet":"Du bist abgemeldet.","geloescht":"Dein Konto ist gelöscht. Deine gemerkten Ideen und Sammlungen bleiben in diesem Browser."}};window.R193_MIN=8;</script>
+<script>window.R193_SAETZE={"anlegen":{"titel":"Das bringt dir ein Konto","einleitung":"Melde dich an, um deine Ideen zu speichern, Listen zu erstellen, deine Kurse fortzusetzen und zu sehen, welche Ideen neu dazugekommen sind.","google":"Weiter mit Google","trenner":"oder mit deiner E-Mail-Adresse","felder":["Dein Vorname","Deine E-Mail-Adresse","Denk dir ein Passwort aus"],"hinweisFeld":"Mindestens 8 Zeichen.","knopf":"Konto anlegen","hinweisUnten":"Wir schicken dir einmal eine Mail, damit wir wissen, dass die Adresse dir gehört.","wechselFrage":"Schon ein Konto?","wechselKnopf":"Anmelden","spaeter":"Später","fehlerPwLeer":"Denk dir ein Passwort aus.","fehlerVorname":"Wie dürfen wir dich nennen?","fehlerMailLeer":"Gib deine E-Mail-Adresse ein.","fehlerKurz":"Dein Passwort braucht mindestens 8 Zeichen. Bisher sind es {n}.","fehlerHaeufig":"Dieses Passwort ist leicht zu erraten. Nimm lieber drei oder vier Wörter, die nur du so zusammenstellst.","fehlerLang":"Dein Passwort ist zu lang. Lass ein Wort weg, drei oder vier Wörter reichen."},"postfach":{"titel":"Schau in dein Postfach","text":"Wir haben dir einen Link an {mail} geschickt. Öffne ihn, dann ist dein Konto angelegt. Der Link gilt eine Stunde.","spam":"Keine Mail da? Schau im Spam-Ordner nach.","neutral":"Hast du mit dieser Adresse schon ein Konto? Dann schicken wir keine neue Mail. Melde dich einfach an.","anderesGeraet":"Mail auf einem anderen Gerät geöffnet? Dann melde dich hier danach mit E-Mail und Passwort an.","nochmal":"Noch einmal schicken","andereMail":"Andere E-Mail-Adresse","zurAnmeldung":"Zur Anmeldung"},"willkommen":{"titel":"Dein Konto ist fertig","knopf":"Zu meinem Bereich"},"anmelden":{"titel":"Einloggen","einleitung":"Mach weiter, wo du aufgehört hast.","trenner":"oder mit E-Mail und Passwort","felder":["Deine E-Mail-Adresse","Dein Passwort"],"vergessen":"Passwort vergessen?","knopf":"Anmelden","wechselFrage":"Neu hier?","wechselKnopf":"Konto anlegen","fehlerFalsch":"E-Mail-Adresse oder Passwort stimmt nicht. Prüf beides und versuch es noch einmal. Du hast dich bisher mit Google angemeldet? Dann wähl oben „Weiter mit Google“.","fehlerMailLeer":"Gib deine E-Mail-Adresse ein.","fehlerPwLeer":"Gib dein Passwort ein.","fehlerNichtBestaetigt":"Du hast deine E-Mail-Adresse noch nicht bestätigt. In deinem Postfach liegt unser Link.","knopfNochmal":"Link noch einmal schicken","fehlerViele":"Das waren viele Versuche hintereinander. Warte ein paar Minuten und versuch es dann noch einmal. Oder wähl „Passwort vergessen?“."},"vergessen":{"titel":"Passwort vergessen?","einleitung":"Wir schicken dir einen Link für ein neues Passwort.","knopf":"Link schicken","zurueck":"Zurück zur Anmeldung","erfolgTitel":"Schau in dein Postfach","erfolg":"Wenn es zu {mail} ein Konto gibt, haben wir dir einen Link geschickt. Der Link gilt eine Stunde.","erfolgSpam":"Keine Mail da? Schau im Spam-Ordner nach und prüf, ob die Adresse richtig geschrieben ist."},"neu":{"titel":"Denk dir ein neues Passwort aus","fuer":"Für {mail}","feld":"Neues Passwort","hinweisFeld":"Mindestens 8 Zeichen.","knopf":"Passwort speichern","fehlerLang":"Dein Passwort ist zu lang. Lass ein Wort weg, drei oder vier Wörter reichen.","erfolg":"Dein neues Passwort ist gespeichert. Du bist angemeldet.","erfolgKnopf":"Zu meinen Ideen"},"abgelaufen":{"titel":"Dieser Link gilt nicht mehr","zurAnmeldung":"Zur Anmeldung","bestaetigen":{"text":"Wir schicken dir gern einen neuen. Er gilt eine Stunde.","zusatz":"Hast du dein Konto schon bestätigt? Dann melde dich einfach an.","knopf":"Link zum Bestätigen schicken"},"passwort":{"text":"Wir schicken dir gern einen neuen. Er gilt eine Stunde.","knopf":"Link fürs Passwort schicken"},"text":"Wir schicken dir gern einen neuen. Er gilt eine Stunde.","knopf":"Neuen Link schicken","meldung":"Dieser Link gilt nicht mehr. Links aus unseren Mails gelten eine Stunde und nur einmal. Wir schicken dir gern einen neuen."},"meldungen":{"netz":"Das hat nicht geklappt. Prüf deine Internetverbindung und versuch es noch einmal.","stoerung":"Das hat nicht geklappt, weil es bei uns gerade eine Störung gibt. Versuch es später noch einmal.","mailGrenze":"Gerade können wir dir keine Mail schicken. Warte ein paar Minuten und versuch es dann noch einmal.","mailGrenzeHinweis":"Liegt schon eine Mail von uns in deinem Postfach oder im Spam-Ordner? Dann tipp auf den Link darin.","google":"Die Anmeldung mit Google wurde abgebrochen. Du kannst es noch einmal versuchen oder E-Mail und Passwort nehmen."},"konto":{"aendern":"Passwort ändern","festlegen":"Passwort festlegen","gesendet":"Wir haben dir einen Link an {mail} geschickt. Damit denkst du dir ein neues Passwort aus.","abgemeldet":"Du bist abgemeldet.","geloescht":"Dein Konto ist gelöscht. Deine gemerkten Ideen und Sammlungen bleiben in diesem Browser."}};window.R193_MIN=8;</script>
 <script data-r193-ui>
 (function () {
   var d = document.getElementById('v25r7');
