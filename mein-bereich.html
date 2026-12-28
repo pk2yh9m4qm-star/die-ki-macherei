@@ -1111,7 +1111,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
 .ea .ea-karte .ea-st { height: 28px; padding: 0 10px; border-radius: 8px; }
 .ea .ea-karte:not(.ohne-bild) .ea-st { position: absolute; top: 12px; left: 12px; box-shadow: 0 1px 3px rgb(60 40 20 / .2); }
 .ea .ea-ka-info { margin: 4px 0 0; font: 400 15px/20px var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
-.ea .ea-karte .ea-kz { flex-wrap: nowrap; gap: 18px; margin: 10px 0 0; font-size: 16px; line-height: 22px; }
+.ea .ea-karte .ea-kz { gap: 4px 18px; margin: 10px 0 0; padding: 0 16px; font-size: 16px; line-height: 22px; }
 .ea .ea-karte .ea-kz > span { gap: 6px; }
 .ea .ea-karte .ea-kz svg { width: 18px; height: 18px; }
 .ea .ea-karte .ea-kz b { font-weight: 600; }
@@ -1127,17 +1127,19 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
   .ea .ea-karte.ohne-bild .ea-ka-text { padding: 14px 14px 0 28px; }
   .ea .ea-karte.ohne-bild .ea-st { height: 24px; padding: 0 8px; border-radius: 7px; margin-bottom: 6px; }
   .ea .ea-karte.ohne-bild h3 { font-size: 17px; line-height: 22px; }
-  .ea .ea-karte.ohne-bild .ea-kz { gap: 12px; }
-  .ea .ea-karte.ohne-bild .ea-kz > span { gap: 4px; }
+  .ea .ea-karte.ohne-bild .ea-kz { margin-top: 12px; }
   .ea .ea-karte.ohne-bild .ea-ei-tun { padding: 14px; }
-  .ea .ea-karte.ohne-bild > .ea-ei-tun, .ea .ea-karte.ohne-bild > .ea-mehr { grid-column: 1 / -1; }
+  .ea .ea-karte.ohne-bild > .ea-kz, .ea .ea-karte.ohne-bild > .ea-ei-tun, .ea .ea-karte.ohne-bild > .ea-mehr { grid-column: 1 / -1; }
 }
 @media (min-width: 600px) {
   .ea .ea-karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .ea .ea-karten:has(.ea-mehr) { align-items: start; }
   .ea .ea-karte .ea-ka-text { flex: 1; }
+  .ea .ea-karte .ea-kz { column-gap: 14px; }
   .ea .ea-karte.ohne-bild .ea-st { position: absolute; top: 12px; left: 12px; box-shadow: 0 1px 3px rgb(60 40 20 / .2); }
 }
+/* Schmale Karten mit zwei Buttons: „Statistiken“ passt sonst nicht hinein. */
+@media (min-width: 600px) and (max-width: 679px), (min-width: 960px) and (max-width: 1039px) { .ea .ea-tu { gap: 6px; padding: 0 4px; font-size: 15px; } }
 .ea .ea-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; font: 500 14px/20px var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
 .ea .ea-meta b { color: var(--ink); font-weight: 700; }
 .ea .ea-kz { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font: 500 14px/20px var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -1157,9 +1159,7 @@ html { scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0
   .ea .ea-karte.ohne-bild .ea-ka-bild { width: 68px; height: 68px; }
   .ea .ea-karte.ohne-bild .ea-ka-text { padding-left: 26px; }
   .ea .ea-karte.ohne-bild .ea-st { padding: 0 7px; font-size: 12px; }
-  .ea .ea-karte.ohne-bild .ea-kz { gap: 9px; font-size: 15px; }
-  .ea .ea-karte.ohne-bild .ea-kz > span { gap: 3px; }
-  .ea .ea-karte.ohne-bild .ea-kz svg { width: 16px; height: 16px; }
+  .ea .ea-karte .ea-kz { column-gap: 14px; }
   .ea .ea-tu { gap: 6px; padding: 0 4px; font-size: 15px; }
   /* Zu schmal für Überschrift und Button nebeneinander: der Button bekommt eine eigene Zeile. */
   .ea .ea-ein-kopf:has(> .ea-filter) { flex-wrap: wrap; }
@@ -6402,8 +6402,9 @@ window.MB_KARTE_LEER = '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid
   /* Karte einer eigenen Idee (Yannis 28.12.2026, Konzept wie „Schau in dein Postfach“): Bild mit Status, Titel, eine Zeile Zahlen, höchstens
      zwei Buttons. „Ansehen“ steht nicht extra da, die ganze Karte öffnet die Idee. Ohne Bild: eine Karteikarte auf Farbe. */
   var KARTENFARBE = ["#a8c2d1", "#b0c8a8", "#eda9ae", "#a3cbca", "#e3bd92"];
-  /* Der Reihe nach, damit nie zwei Karten nebeneinander oder untereinander dieselbe Farbe haben. */
-  function farbeVon(x) { return KARTENFARBE[Math.max(0, E().eigene.indexOf(x)) % KARTENFARBE.length]; }
+  /* Der Reihe nach, damit zwei Karten nebeneinander nicht dieselbe Farbe haben. Gemerkt, damit beim Löschen keine Karte die Farbe wechselt. */
+  var kartenFarben = {};
+  function farbeVon(x) { return kartenFarben[x.id] || (kartenFarben[x.id] = KARTENFARBE[Object.keys(kartenFarben).length % KARTENFARBE.length]); }
   function kartenBild(x) {
     var erst = x.bild || x.ersatz, dann = x.bild ? x.ersatz : "";
     return '<div class="ea-ka-bild">' + (erst ? '<img src="' + esc(erst) + '"' + (dann ? ' data-ersatz="' + esc(dann) + '"' : "") +
@@ -6428,7 +6429,7 @@ window.MB_KARTE_LEER = '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid
       /* Ganze Kachel klickbar (Yannis 09.12.2026): Der Titel ist der Link, seine Fläche reicht über die Kachel (CSS .ea-ganz). */
       "<h3>" + (on && x.adr ? '<a class="ea-ganz" href="' + esc(x.adr) + '">' + titel + "</a>"
         : '<button class="ea-ganz" type="button" data-ein="' + (x.s === "entwurf" ? "bearbeiten" : "ansehen") + '" data-eid="' + x.id + '">' + titel + "</button>") + "</h3>" +
-      (x.info ? '<p class="ea-ka-info">' + esc(x.info) + "</p>" : "") + (x.s !== "entwurf" ? kennzahlen(x) : "") + "</div>" +
+      (x.info ? '<p class="ea-ka-info">' + esc(x.info) + "</p>" : "") + "</div>" + (x.s !== "entwurf" ? kennzahlen(x) : "") +
       '<div class="ea-ei-tun">' + tun + "</div>" + mehr + "</li>";
   }
   /* Aufrufe, Bewertungen, Kommentare der Online-Ideen: Zeichen, Zahl, Wort. */
