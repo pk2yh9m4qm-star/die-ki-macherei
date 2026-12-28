@@ -2785,7 +2785,33 @@ html .site-nav .nav-mein .nav-mein__ich { width: 18px; height: 18px; }
 .v25r7 [data-ansicht="willkommen"] .v25r7__unterschrift{margin-top:14px;max-height:94px;width:auto}
 .v25r7 [data-ansicht="willkommen"] .v25r7__rolle{margin-top:0}
 .v25r7 [data-ansicht="willkommen"] .v25r7__aktionen{margin-top:40px}
-@media (max-width:600px){.v25r7__innen[data-ansicht="willkommen"]{padding:32px 24px 32px!important}.v25r7 [data-ansicht="willkommen"] h2{font-size:28px!important;line-height:34px!important}.v25r7 [data-ansicht="willkommen"] .v25r7__bild{width:170px;margin-top:56px!important;margin-bottom:16px!important}.v25r7 [data-ansicht="willkommen"] .v25r7__text p{margin-bottom:20px}.v25r7 [data-ansicht="willkommen"] .v25r7__text p.willkommen-einstieg{font-size:22px;line-height:30px;margin:40px 0 32px!important}.v25r7 [data-ansicht="willkommen"] .v25r7__unterschrift{margin-top:8px;max-height:82px}.v25r7 [data-ansicht="willkommen"] .v25r7__aktionen{margin-top:32px}}</style><style id="ki-kopf-stil">/* Die eine Kopfzeile für alle Seiten (Yannis, 23.11.2026). Sie steht in src/components/Kopf.astro
+@media (max-width:600px){.v25r7__innen[data-ansicht="willkommen"]{padding:32px 24px 32px!important}.v25r7 [data-ansicht="willkommen"] h2{font-size:28px!important;line-height:34px!important}.v25r7 [data-ansicht="willkommen"] .v25r7__bild{width:170px;margin-top:56px!important;margin-bottom:16px!important}.v25r7 [data-ansicht="willkommen"] .v25r7__text p{margin-bottom:20px}.v25r7 [data-ansicht="willkommen"] .v25r7__text p.willkommen-einstieg{font-size:22px;line-height:30px;margin:40px 0 32px!important}.v25r7 [data-ansicht="willkommen"] .v25r7__unterschrift{margin-top:8px;max-height:82px}.v25r7 [data-ansicht="willkommen"] .v25r7__aktionen{margin-top:32px}}
+/* „Schau in dein Postfach“ (Yannis 28.12.2026): auf einen Blick. Bild, Titel, Adresse; Hilfe leise darunter. */
+.v25r7__innen[data-ansicht="postfach"],.v25r7 [data-ansicht="vergessen"] [data-erfolg]{text-align:center}
+.v25r7__innen[data-ansicht="postfach"]{padding-top:44px}
+.v25r7 .postfach-bild{display:block;width:132px;height:108px;margin:0 auto 20px;filter:drop-shadow(0 8px 14px rgba(96,72,46,.2))}
+.v25r7 [data-ansicht="postfach"]>h2,.v25r7 [data-ansicht="vergessen"] .v25r7__h3{font-size:clamp(28px,5vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
+.v25r7 .postfach-satz{font-size:17px;line-height:1.5;margin:0 auto;max-width:22em;color:var(--ink-soft);text-wrap:balance}
+.v25r7 .postfach-adresse{display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1.35;min-height:44px}
+.v25r7 .postfach-adresse:has(button){padding-left:44px}
+.v25r7 .postfach-adresse strong{min-width:0;font-weight:600}
+.v25r7 .postfach-adresse button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+.v25r7 .postfach-adresse button svg{width:18px;height:18px}
+.v25r7 .postfach-adresse button:hover{color:var(--ink);background:rgb(96 72 46/.08)}
+.v25r7 .postfach-adresse button:focus-visible{outline:3px solid var(--s-focus,#3b5a9a);outline-offset:-3px}
+.v25r7 .postfach-hilfe{margin-top:28px;padding:20px 16px;border-radius:20px;background:#f3ecdf}
+.v25r7 .postfach-hilfe h3{font-size:17px;line-height:1.4;font-weight:600;margin:0;color:var(--ink)}
+.v25r7 .postfach-hilfe p{font-size:16px;line-height:1.5;margin:0;color:var(--ink-soft)}
+.v25r7 .postfach-hilfe .v25r7__knopf{min-height:44px;margin-top:10px;padding:8px 22px;font-size:16px}
+.v25r7 .postfach-hilfe .v25r7__knopf:disabled{padding:8px 0;background:none!important;border-color:transparent!important;color:var(--muted)!important;font-weight:400}
+.v25r7 .postfach-konto{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;font-size:16px;line-height:1.4;margin:16px 0 -8px;color:var(--ink-soft)}
+.v25r7__innen[data-ansicht="vergessen"]:has([data-erfolg]:not([hidden])){padding-top:44px}
+.v25r7__innen[data-ansicht="vergessen"]:has([data-erfolg]:not([hidden]))>h2{display:none}
+.v25r7__innen[data-ansicht="vergessen"]:has([data-erfolg]:not([hidden])) .v25r7__aktionen{justify-content:center;margin-top:16px}
+@media (max-width:480px){.v25r7 .postfach-adresse:has(button){padding-left:36px;margin-right:-8px}}
+@media (prefers-reduced-motion:no-preference){.v25r7 .postfach-brief{animation:postfach-brief .7s .1s cubic-bezier(.2,.9,.3,1.2) backwards}}
+@keyframes postfach-brief{from{transform:translateY(20px)}}
+</style><style id="ki-kopf-stil">/* Die eine Kopfzeile für alle Seiten (Yannis, 23.11.2026). Sie steht in src/components/Kopf.astro
    und wird beim Bauen auch in die übernommenen Seiten gesetzt (werkzeug/bestand.py).
    Alle Werte stehen hier fest drin, damit sie auf jeder Seite gleich aussieht, egal welche Gestaltung die Seite sonst hat. */
 html .ki-kopf.ki-kopf {
@@ -3786,17 +3812,18 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
 
   <div class="v25r7__innen" data-ansicht="postfach" hidden>
     <button class="v25r7__zu" type="button" data-v25r7-zu aria-label="Schließen">×</button>
+    <svg class="postfach-bild" viewBox="0 0 132 108" aria-hidden="true" focusable="false"><path d="M14 46 60.5 13.200a10 10 0 0 1 11 0L118 46v6H14z" fill="#c9674f"/><g class="postfach-brief"><rect x="27" y="4" width="78" height="76" rx="6" fill="#fffdf8"/><rect x="39" y="18" width="34" height="8" rx="2" fill="#f3cf5b"/><rect x="39" y="33" width="54" height="5" rx="2.5" fill="#ddd4c4"/></g><path d="M14 46v48a8 8 0 0 0 8 8h88a8 8 0 0 0 8-8V46L71 75.5a9 9 0 0 1-10 0z" fill="#e2735a"/><path d="m16.5 99.800 40-28.300 4.5 4a9 9 0 0 0 10 0l4.5-4 40 28.300A8 8 0 0 1 110 102H22a8 8 0 0 1-5.5-2.200z" fill="#ee8d73"/></svg>
     <h2 id="v25r7-t4">Schau in dein Postfach</h2>
-    <div class="v25r7__text"><p>Wir haben dir einen Link an <strong class="v25r7__mail" data-mail></strong> geschickt. Öffne ihn, dann ist dein Konto angelegt. Der Link gilt eine Stunde.</p></div>
-    <p class="v25r7__klein">Keine Mail da? Schau im Spam-Ordner nach.</p>
-    <p class="v25r7__klein">Hast du mit dieser Adresse schon ein Konto? Dann schicken wir keine neue Mail. Melde dich einfach an.</p>
-    <p class="v25r7__klein">Mail auf einem anderen Gerät geöffnet? Dann melde dich hier danach mit E-Mail und Passwort an.</p>
-    <p class="v25r7__fehler v25r7__meldung" role="alert" data-meldung hidden></p>
-    <div class="v25r7__aktionen">
-      <button class="v25r7__knopf v25r7__breit" type="button" data-umschalten="anmelden">Zur Anmeldung</button>
-      <button class="v25r7__knopf v25r7__breit v25r7__zweit" type="button" data-nochmal disabled aria-disabled="true">Noch einmal schicken<span class="v25r7__frist"> (in <span data-zaehler>59</span> s)</span></button>
-      <button class="v25r7__leise" type="button" data-andere>Andere E-Mail-Adresse</button>
+    <p class="postfach-satz">Öffne den Link in unserer Mail an</p>
+    <div class="postfach-adresse"><strong class="v25r7__mail" data-mail></strong><button type="button" data-andere aria-label="Adresse ändern" title="Adresse ändern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></div>
+    <div class="postfach-hilfe">
+      <h3>Keine Mail da?</h3>
+      <p data-outlook="nein">Schau auch im Spam-Ordner.</p>
+      <p data-outlook="ja" hidden>Schau auch im Ordner „Junk-E-Mail“.</p>
+      <p class="v25r7__fehler v25r7__meldung" role="alert" data-meldung hidden></p>
+      <button class="v25r7__knopf v25r7__zweit" type="button" data-nochmal disabled aria-disabled="true">Noch einmal schicken<span class="v25r7__frist"> (in <span data-zaehler>59</span> s)</span></button>
     </div>
+    <p class="postfach-konto">Schon ein Konto? <button class="v25r7__leise" type="button" data-umschalten="anmelden">Anmelden</button></p>
   </div>
 
   <div class="v25r7__innen" data-ansicht="vergessen" hidden>
@@ -3809,9 +3836,15 @@ SOFTWARE. --><symbol id="ls-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.
       <button class="v25r7__knopf v25r7__breit" type="submit">Link schicken</button>
     </form>
     <div class="v25r7__ok" data-erfolg hidden tabindex="-1">
+      <svg class="postfach-bild" viewBox="0 0 132 108" aria-hidden="true" focusable="false"><path d="M14 46 60.5 13.200a10 10 0 0 1 11 0L118 46v6H14z" fill="#c9674f"/><g class="postfach-brief"><rect x="27" y="4" width="78" height="76" rx="6" fill="#fffdf8"/><rect x="39" y="18" width="34" height="8" rx="2" fill="#f3cf5b"/><rect x="39" y="33" width="54" height="5" rx="2.5" fill="#ddd4c4"/></g><path d="M14 46v48a8 8 0 0 0 8 8h88a8 8 0 0 0 8-8V46L71 75.5a9 9 0 0 1-10 0z" fill="#e2735a"/><path d="m16.5 99.800 40-28.300 4.5 4a9 9 0 0 0 10 0l4.5-4 40 28.300A8 8 0 0 1 110 102H22a8 8 0 0 1-5.5-2.200z" fill="#ee8d73"/></svg>
       <h3 class="v25r7__h3">Schau in dein Postfach</h3>
-      <p>Wenn es zu <strong class="v25r7__mail" data-mail></strong> ein Konto gibt, haben wir dir einen Link geschickt. Der Link gilt eine Stunde.</p>
-      <p class="v25r7__klein">Keine Mail da? Schau im Spam-Ordner nach und prüf, ob die Adresse richtig geschrieben ist.</p>
+      <p class="postfach-satz">Gibt es ein Konto, findest du dort einen Link für ein neues Passwort.</p>
+      <div class="postfach-adresse"><strong class="v25r7__mail" data-mail></strong></div>
+      <div class="postfach-hilfe">
+        <h3>Keine Mail da?</h3>
+        <p data-outlook="nein">Schau auch im Spam-Ordner und prüf deine Adresse.</p>
+        <p data-outlook="ja" hidden>Schau auch im Ordner „Junk-E-Mail“ und prüf deine Adresse.</p>
+      </div>
     </div>
     <div class="v25r7__aktionen"><button class="v25r7__leise v25r7__zurueck" type="button" data-umschalten="anmelden">Zurück zur Anmeldung</button></div>
   </div>

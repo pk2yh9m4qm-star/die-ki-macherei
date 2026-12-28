@@ -623,6 +623,8 @@
   function fuellen(ansicht, mail) {
     var v = schritte[ansicht]; if (!v) return;
     v.querySelectorAll('[data-mail]').forEach(function (x) { x.textContent = mail; });
+    var outlook = /@(outlook|hotmail|live|msn|windowslive)\.[a-z.]+$/i.test(mail);   // dort heißt der Spam-Ordner „Junk-E-Mail“ (Yannis 28.12.2026)
+    v.querySelectorAll('[data-outlook]').forEach(function (x) { x.hidden = (x.getAttribute('data-outlook') === 'ja') !== outlook; });
     v.querySelectorAll('[data-satz]').forEach(function (x) { var t = satz(x.getAttribute('data-satz'), { mail: mail }); if (t !== null) { x.textContent = t; x.hidden = false; } });
   }
   var MAILFORM = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
