@@ -877,6 +877,9 @@ html [tabindex="-1"]:not(#\#):focus { outline: none !important; box-shadow: none
 /* Erfolg nach dem Einreichen (Yannis 04.12.2026): Haken wie nach Bewertung und Kommentar, ohne Konfetti. */
 .ein-fenster .geschafft { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 12px 4px 4px; outline: none; }
 .ein-fenster .geschafft p { color: var(--soft); max-width: 34ch; }
+.ein-fenster .geschafft .woche { display: flex; align-items: flex-start; gap: 12px; justify-self: stretch; margin-top: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; font: 400 16px/23px var(--font); color: var(--ink); text-align: left; cursor: pointer; }
+.ein-fenster .geschafft .woche[hidden] { display: none; }
+.ein-fenster .geschafft .woche input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
 .ein-fenster .geschafft .btn { margin-top: 8px; justify-self: stretch; text-decoration: none; }
 .ein-fenster .okhaken { width: 80px; height: 80px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ein-fenster .okhaken circle { fill: #e3ecd9; stroke: #4f8a3c; stroke-width: 2.5; }
@@ -3433,9 +3436,17 @@ Die Idee:`;function s(n){const r=n.zutaten.map(e=>`- ${e.name}${e.zusatz?` (${e.
       fenster('<div class="geschafft" tabindex="-1"><svg class="okhaken" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>' +
         (m.aend   /* Änderung (Yannis 08.12.2026, 14:32): eigener Titel, Text sagt, wann sie online gehen */
           ? '<h2 id="ft">Änderungen eingereicht</h2><p>Sie gehen online, sobald sie freigegeben sind. Den Status siehst du in deinem Bereich.</p>'
-          : '<h2 id="ft">Danke fürs Teilen!</h2><p>Deine Idee ist eingereicht und wartet auf Freigabe. Verfolge den Status in deinem Bereich.</p>') +
+          : '<h2 id="ft">Danke fürs Teilen!</h2><p>Deine Idee ist eingereicht und wartet auf Freigabe. Verfolge den Status in deinem Bereich.</p>' +
+            '<label class="woche" hidden><input type="checkbox" data-woche checked><span>Schick mir eine Mail bei Meilensteinen, zum Beispiel wenn meine Idee 100\u2011mal angesehen wurde</span></label>') +
         '<button class="btn gross haupt" type="button" data-zu>Zu „Meine Ideen“</button></div>');   /* Wortlaut von Yannis 04.12.2026; man ist schon dort, der Knopf schließt */
-      var g = FIN.querySelector(".geschafft");
+      var g = FIN.querySelector(".geschafft"), wo = g.querySelector("[data-woche]");
+      /* Mail bei Meilensteinen (Yannis 30.12.2026): Das Häkchen ist gesetzt, wer die Mail nicht möchte, nimmt es weg. Es erscheint nur, solange sich die
+         Person noch nicht entschieden hat. Gespeichert wird beim Schließen des Fensters, nie ohne dass es jemand gesehen hat. */
+      if (wo && window.KIMail) window.KIMail.lesen().then(function (d) {
+        if (typeof d.mail_woche === "boolean") return;
+        wo.closest("label").hidden = false;
+        F.addEventListener("close", function () { window.KIMail.setzen("mail_woche", wo.checked).catch(function () { toast("Die Mail bei Meilensteinen ließ sich nicht einstellen. Du findest sie in deinem Konto."); }); }, { once: true });
+      }, function () { /* dann ohne Häkchen */ });
       requestAnimationFrame(function () { g.classList.add("spielt"); g.focus({ preventScroll: true }); });
     })();
   }
